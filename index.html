@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Higher Business Management Revision Hub</title>
+  <meta name="description" content="Qualifications Scotland (SQA) Higher Business Management Revision Hub (SCQF Level 6) — 32 Video Lessons, Command Word Drills, Past Papers, 30-Mark Case Studies, Ratio Analysis, Monthly Homework & Higher Assignment Guide." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Higher Business" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="manifest" href="./manifest.json?v=1" />
+  <link rel="icon" type="image/png" href="./higher-app-icon.png?v=1" />
+  <link rel="apple-touch-icon" href="./higher-app-icon.png?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <div id="app"></div>
+  <script src="./hubData.js?v=1"></script>
+  <script src="./app.js?v=1"></script>
+  <script>
+    (function () {
+      const appScript = document.querySelector('script[src*="app.js?v="]');
+      const curMatch = appScript ? appScript.getAttribute("src").match(/\?v=(\d+)/) : null;
+      const CURRENT_V = curMatch ? curMatch[1] : "";
+      let reloading = false;
+      function reloadOnce() {
+        const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (!reloading) {
+          reloading = true;
+          window.location.reload();
+        }
+      }
+      function checkLatestVersion() {
+        if (!CURRENT_V) return;
+        fetch("./index.html?t=" + Date.now(), { cache: "no-store" })
+          .then(r => r.ok ? r.text() : "")
+          .then(html => {
+            const m = html.match(/app\.js\?v=(\d+)/);
+            if (m && m[1] !== CURRENT_V) reloadOnce();
+          })
+          .catch(() => {});
+      }
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("controllerchange", reloadOnce);
+        navigator.serviceWorker.register("./sw.js?v=1", { updateViaCache: "none" }).then(reg => {
+          reg.update();
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") {
+              reg.update();
+              checkLatestVersion();
+            }
+          });
+        }).catch(() => {});
+      }
+      setTimeout(checkLatestVersion, 3000);
+    })();
+  </script>
+</body>
+</html>

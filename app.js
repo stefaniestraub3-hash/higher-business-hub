@@ -1,0 +1,5029 @@
+(function () {
+  const DATA = window.HIGHER_HUB_DATA;
+  const STORAGE_KEY = "higher_bus_hub_state_v1";
+
+  // Client-side Synonym & SQA Auto-Marking Engine (instant fallback & identical to server)
+  const SYNONYM_GROUPS = [
+    ["profit", "surplus", "earnings", "net income", "return"],
+    ["sales", "revenue", "turnover", "takings", "income", "custom"],
+    ["customers", "consumers", "buyers", "clients", "shoppers", "target market"],
+    ["employees", "staff", "workers", "workforce", "personnel", "labour"],
+    ["costs", "expenses", "outflows", "spending", "expenditure", "overheads"],
+    ["reputation", "brand image", "public image", "goodwill", "prestigious"],
+    ["motivate", "motivated", "motivation", "morale", "job satisfaction", "happier", "valued"],
+    ["productivity", "output", "efficiency", "efficient", "produce more", "work faster"],
+    ["turnover", "retention", "absenteeism", "leaving", "stay with the business", "loyal"],
+    ["quality", "standard", "defect", "fault", "error", "mistake", "waste", "scrap"],
+    ["loan", "bank loan", "borrowing", "lender", "installments", "instalments"],
+    ["overdraft", "bank overdraft", "short term deficit"],
+    ["grant", "government grant", "funding"],
+    ["shareholders", "investors", "shares", "dividends", "limited liability"],
+    ["unlimited liability", "personal assets", "lose personal possessions", "sole trader"],
+    ["questionnaire", "survey", "poll", "online survey"],
+    ["focus group", "consumer panel", "group interview"],
+    ["overstocking", "too much stock", "too much inventory", "storage costs", "obsolete", "deteriorate", "perish"],
+    ["understocking", "too little stock", "run out of stock", "stockout", "halted production"],
+    ["just in time", "jit", "ordered as needed", "no buffer stock"],
+    ["job production", "one-off", "custom", "bespoke", "unique", "tailor-made"],
+    ["batch production", "groups", "batches", "similar items"],
+    ["flow production", "mass production", "continuous", "assembly line", "conveyor"],
+    ["skimming", "price skimming", "high initial price", "early adopters"],
+    ["penetration", "market penetration", "low initial price", "attract customers away"],
+    ["spreadsheet", "excel", "formula", "formulae", "=sum", "=average", "=if", "what-if"],
+    ["land", "natural resources", "raw materials", "earth", "farmland", "oil", "coal", "timber", "water"],
+    ["capital", "machinery", "equipment", "buildings", "premises", "finance", "tools", "vehicles"],
+    ["enterprise", "entrepreneur", "business idea", "risk taker", "combines factors"],
+    ["primary sector", "extracting", "harvesting", "farming", "fishing", "mining", "forestry"],
+    ["secondary sector", "manufacturing", "construction", "making goods", "factory", "processing"],
+    ["tertiary sector", "services", "retail", "banking", "transport", "hospitality", "shops"],
+    ["private sector", "private individuals", "shareholders", "make a profit", "profit maximisation"],
+    ["public sector", "government", "taxpayers", "taxation", "council", "nhs", "state"],
+    ["third sector", "charity", "charities", "voluntary", "social enterprise", "donations", "non-profit"],
+    ["mortgage", "long term loan", "secured against property", "buy property", "buy buildings", "premises"],
+    ["retained profit", "retained profits", "saved profit", "ploughed back", "reinvested profit"],
+    ["hire purchase", "hp", "deposit and instalments", "monthly instalments"],
+    ["leasing", "renting equipment", "renting vehicles", "lease"],
+    ["trade credit", "buy now pay later", "30 days", "pay suppliers later"],
+    ["venture capital", "business angel", "dragon", "equity finance", "crowdfunding"],
+    ["primary research", "field research", "first hand", "new data", "questionnaire", "survey", "interview", "observation"],
+    ["secondary research", "desk research", "already exists", "existing data", "internet", "government statistics", "competitor websites"],
+    ["teleworking", "homeworking", "working from home", "remote working", "wfh"],
+    ["flexitime", "flexible hours", "core hours", "flexible working", "job share", "compressed hours", "zero hours"],
+    ["tqm", "total quality management", "quality assurance", "quality control", "quality circles", "mystery shopper", "benchmarking"],
+    ["epos", "barcodes", "till", "electronic point of sale", "stock levels", "inventory"],
+    ["cad", "cam", "computer aided design", "computer aided manufacture", "automation", "robotics"],
+    ["competitors", "rivals", "competition", "other businesses", "market share"],
+    ["legislation", "law", "equality act", "health and safety", "minimum wage", "national living wage", "gdpr", "data protection"],
+    ["quaternary", "knowledge based", "research and development", "r&d", "data analytics", "it consultancy"],
+    ["plc", "public limited company", "stock exchange", "flotation", "hostile takeover", "divorce of ownership"],
+    ["multinational", "mnc", "global corporation", "host country", "repatriated profits", "inward investment"],
+    ["horizontal integration", "takeover competitor", "merger competitor", "same stage"],
+    ["vertical integration", "backward vertical", "forward vertical", "acquire supplier", "acquire retailer"],
+    ["conglomerate", "diversification", "unrelated industry", "spread risk"],
+    ["divestment", "demerger", "outsourcing", "contracting out", "sell subsidiary"],
+    ["delayering", "downsizing", "flatten hierarchy", "remove middle management"],
+    ["matrix structure", "project team", "cross functional", "dual authority", "two managers"],
+    ["centralised", "centralized", "head office control", "decentralised", "decentralized", "local autonomy"],
+    ["span of control", "chain of command", "tall structure", "flat structure", "narrow span", "wide span"],
+    ["corporate culture", "shared values", "mission statement", "way things are done"],
+    ["pestec", "political", "economic", "social", "technological", "environmental", "competitive", "interest rates", "inflation", "exchange rate"],
+    ["boston matrix", "cash cow", "star", "problem child", "question mark", "dog", "product portfolio"],
+    ["extension strategy", "rebranding", "new packaging", "new markets", "new flavours"],
+    ["into the pipeline", "trade discount", "wholesalers and retailers", "pos display", "push"],
+    ["out of the pipeline", "final consumers", "coupons", "bogof", "free samples", "pull"],
+    ["extended marketing mix", "7ps", "people", "process", "physical evidence"],
+    ["kaizen", "continuous improvement", "incremental improvements"],
+    ["benchmarking", "best in class", "industry leader", "best practice"],
+    ["kanban", "visual card", "automatic replenishment", "edi", "electronic data interchange"],
+    ["assessment centre", "psychometric", "aptitude test", "group exercise", "role play", "in tray"],
+    ["appraisal", "360 degree", "peer appraisal", "self appraisal", "one to one"],
+    ["empowerment", "job enrichment", "job enlargement", "job rotation", "prp", "performance related pay"],
+    ["autocratic", "democratic", "laissez faire", "leadership style"],
+    ["acas", "conciliation", "arbitration", "pendulum arbitration", "collective bargaining", "works council", "single union", "no strike"],
+    ["work to rule", "go slow", "overtime ban", "lock out", "strike", "picketing", "sit in", "industrial action"],
+    ["debenture", "rights issue", "ordinary shares", "debt factoring", "factoring", "invoice discounting"],
+    ["income statement", "cost of sales", "gross profit", "profit for the year", "operating expenses"],
+    ["statement of financial position", "balance sheet", "non current assets", "current assets", "current liabilities", "working capital", "equity", "trade receivables", "trade payables"],
+    ["roee", "return on equity", "gross profit ratio", "current ratio", "acid test", "inventory turnover", "liquidity", "profitability", "window dressing"]
+  ];
+
+  function normalizeText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[£$,.%()•\-–—/\\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getStems(text) {
+    const stopWords = new Set([
+      "the", "and", "for", "that", "this", "with", "from", "are", "was", "were",
+      "will", "would", "could", "should", "can", "may", "might", "have", "has",
+      "had", "not", "but", "such", "into", "their", "they", "them", "there",
+      "which", "when", "where", "what", "who", "how", "why", "more", "less",
+      "than", "also", "very", "some", "any", "each", "other", "about", "over",
+      "under", "between", "through", "during", "before", "after", "above", "below",
+      "business", "organisation", "organization", "company", "firm", "use", "used",
+      "using", "make", "makes", "making", "help", "helps", "way", "ways", "point"
+    ]);
+    return normalizeText(text)
+      .split(" ")
+      .filter(w => w.length >= 3 && !stopWords.has(w))
+      .map(w => w.replace(/(ing|ed|es|s|tion|ment|ity|ly)$/, ""));
+  }
+
+  function expandWithSynonyms(normText) {
+    let expanded = normText;
+    for (const group of SYNONYM_GROUPS) {
+      if (group.some(term => normText.includes(term))) {
+        expanded += " " + group.join(" ");
+      }
+    }
+    return expanded;
+  }
+
+  function markSqaClient(question, rawAnswer) {
+    const answer = String(rawAnswer || "").trim();
+    const normAnswer = normalizeText(answer);
+    const expandedAnswer = expandWithSynonyms(normAnswer);
+    const answerStems = new Set(getStems(expandedAnswer));
+
+    const maxMarks = Number(question.marks) || 1;
+    const accepted = question.acceptedPoints || [];
+    const primaryCmd = (question.primaryCommand || "describe").toLowerCase();
+
+    const awardedPoints = [];
+    const missingPoints = [];
+
+    for (const pt of accepted) {
+      const normPt = normalizeText(pt);
+      const ptStems = getStems(normPt);
+      const numbersInPt = pt.match(/\d[\d,.]*/g) || [];
+      const formulaInPt = pt.match(/=[a-z]+/gi) || [];
+
+      let matched = false;
+      if (formulaInPt.length > 0) {
+        matched = formulaInPt.some(f => normAnswer.includes(f.toLowerCase().replace("=", "")));
+      } else if (numbersInPt.length > 0 && primaryCmd.includes("calculate")) {
+        const cleanNums = numbersInPt.map(n => n.replace(/,/g, ""));
+        matched = cleanNums.every(n => answer.replace(/,/g, "").includes(n));
+      } else if (ptStems.length > 0) {
+        const ansWords = expandedAnswer.split(/\s+/).filter(Boolean);
+        const matchesStem = (stem) => {
+          if (answerStems.has(stem) || expandedAnswer.includes(stem)) return true;
+          // SQA spelling tolerance: match first 5 characters for words >= 6 chars (e.g. "entrepruner" -> "entrepreneur")
+          if (stem.length >= 5) {
+            const pref = stem.slice(0, 5);
+            if (ansWords.some(w => w.length >= 5 && w.startsWith(pref))) return true;
+          }
+          return false;
+        };
+        const hitCount = ptStems.filter(matchesStem).length;
+        const dashParts = pt.split(/—| - |:|\(/);
+        let keyTermMatched = false;
+        const isIdentifyCmd = primaryCmd.includes("identify") || primaryCmd.includes("state") || primaryCmd.includes("name");
+        if (dashParts.length >= 2) {
+          const leadPhrase = normalizeText(dashParts[0]);
+          const genericLabelWords = new Set(["factor", "factors", "method", "methods", "type", "types", "sector", "sectors", "using", "use", "used", "business", "businesses", "system", "systems", "source", "sources", "way", "ways", "feature", "features"]);
+          const rawLeadStems = getStems(leadPhrase);
+          const coreLeadStems = rawLeadStems.filter(s => !genericLabelWords.has(s));
+          const leadToCheck = (isIdentifyCmd && coreLeadStems.length > 0) ? coreLeadStems : rawLeadStems;
+          if (isIdentifyCmd && leadPhrase.length >= 3 && (normAnswer.includes(leadPhrase) || expandedAnswer.includes(leadPhrase))) {
+            keyTermMatched = true;
+          } else if (leadToCheck.length > 0 && leadToCheck.every(matchesStem)) {
+            keyTermMatched = isIdentifyCmd || hitCount >= Math.min(2, ptStems.length);
+          }
+        }
+        // Fair SQA threshold: 1 stem for short points (<=2 stems), 2 stems for full descriptive/explain points
+        const threshold = ptStems.length <= 2 ? 1 : 2;
+        matched = keyTermMatched || hitCount >= threshold;
+      }
+
+      if (matched) {
+        awardedPoints.push(pt);
+      } else {
+        missingPoints.push(pt);
+      }
+    }
+
+    let commandPassed = true;
+    let commandAdvice = "";
+    const wordCount = normAnswer.split(" ").filter(Boolean).length;
+    const hasExplainConnectors = /\b(which means|meaning that|leads to|leading to|so that|therefore|as a result|resulting in|because|consequently|allows the|enables the|reduces|increases|improves|prevents|saves)\b/i.test(answer);
+    const hasCompareConnectors = /\b(whereas|while|whilst|compared to|on the other hand|unlike|however|both|similarly|in contrast)\b/i.test(answer);
+
+    if (primaryCmd.includes("explain")) {
+      if (!hasExplainConnectors && wordCount < 14) {
+        commandPassed = false;
+        commandAdvice = "Command Word Check (EXPLAIN): You identified a relevant point, but SQA 'Explain' questions require you to link the point to its consequence/impact on the business using a connector like 'which means that…', 'leading to…', or 'therefore…'.";
+      } else {
+        commandAdvice = "Command Word Check (EXPLAIN): Good job linking your points to a business impact/consequence!";
+      }
+    } else if (primaryCmd.includes("compare") || primaryCmd.includes("distinguish")) {
+      if (!hasCompareConnectors) {
+        commandPassed = false;
+        commandAdvice = "Command Word Check (COMPARE): Use comparative words like 'whereas' or 'on the other hand' for differences, and 'both' for similarities in the same sentence.";
+      } else {
+        commandAdvice = "Command Word Check (COMPARE): Great use of comparative language ('whereas' / 'both')!";
+      }
+    } else if (primaryCmd.includes("describe") || primaryCmd.includes("outline")) {
+      if (wordCount < 5 * Math.min(maxMarks, Math.max(1, awardedPoints.length))) {
+        commandPassed = false;
+        commandAdvice = "Command Word Check (DESCRIBE): Avoid writing 1-word labels. Write a full sentence stating what each point is and how it works.";
+      } else {
+        commandAdvice = "Command Word Check (DESCRIBE): Good descriptive detail provided.";
+      }
+    } else if (primaryCmd.includes("+")) {
+      const parts = primaryCmd.split("+").map(s => s.trim());
+      if (wordCount < 10) {
+        commandPassed = false;
+        commandAdvice = `Command Word Check (${parts.join(" & ").toUpperCase()}): Remember this is a two-part command question! Clearly label both '${parts[0]}' and '${parts[1]}' so you earn marks for both parts.`;
+      } else {
+        commandAdvice = `Command Word Check (${parts.join(" & ").toUpperCase()}): Good effort addressing both parts of the question.`;
+      }
+    } else {
+      commandAdvice = `Command Word Check (${primaryCmd.toUpperCase()}): Direct, distinct points credited in line with SQA marking instructions.`;
+    }
+
+    let marks = Math.min(maxMarks, awardedPoints.length);
+    if (marks > 0 && !commandPassed && (primaryCmd === "explain" || primaryCmd === "compare") && wordCount < 8) {
+      marks = Math.max(0, marks - 1);
+    }
+
+    const percentage = Math.round((marks / maxMarks) * 100);
+    const improvements = [];
+    if (!commandPassed && commandAdvice) {
+      improvements.push(commandAdvice);
+    }
+    for (const mp of missingPoints.slice(0, Math.max(1, maxMarks - marks + 1))) {
+      improvements.push(`Include: ${mp}`);
+    }
+
+    let feedback = "";
+    if (marks === maxMarks) {
+      feedback = `Full marks (${marks}/${maxMarks})! Your answer matches the SQA marking instructions and applies the '${primaryCmd.toUpperCase()}' command word effectively.`;
+    } else if (marks > 0) {
+      feedback = `You scored ${marks} out of ${maxMarks} (${percentage}%). ${commandAdvice} Review the missing marking points below to reach full marks.`;
+    } else {
+      feedback = `0 out of ${maxMarks} awarded. ${commandAdvice} Compare your response with the accepted SQA marking points and model answer below.`;
+    }
+
+    return {
+      marks,
+      maxMarks,
+      marksAvailable: maxMarks,
+      percentage,
+      awardedPoints,
+      improvements,
+      commandPassed,
+      commandAdvice,
+      feedback,
+      provisional: false,
+      modelAnswer: question.solution || (accepted.map(p => `• ${p} (1)`).join("\n"))
+    };
+  }
+
+  function loadLocalState() {
+    const init = DATA.initialDb || {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && Array.isArray(parsed.classes)) {
+          return parsed;
+        }
+      }
+    } catch {}
+    return {
+      user: null,
+      classes: init.classes || [
+        { id: "cls-5hbm1", name: "5HBM1", code: "5HBM1", aliases: ["5HBM", "5HBM1"], createdBy: "Mrs Straub" },
+        { id: "cls-5hbm2", name: "5HBM2", code: "5HBM2", aliases: ["5HBM2"], createdBy: "Mrs Straub" },
+        { id: "cls-6hbm1", name: "6HBM1", code: "6HBM1", aliases: ["6HBM", "6HBM1"], createdBy: "Mrs Straub" },
+        { id: "cls-hbm1", name: "Higher BM", code: "HBM1", aliases: ["HBM", "HBM1", "HIGHER"], createdBy: "Mrs Straub" }
+      ],
+      teachers: init.teachers || [
+        { id: "teacher-mrs-straub", name: "Mrs Straub", pin: "2026", isOwner: true, assignedClasses: ["ALL"] }
+      ],
+      pupils: init.pupils || [],
+      attempts: init.attempts || [],
+      caseAttempts: init.caseAttempts || [],
+      homeworkSubmissions: init.homeworkSubmissions || [],
+      trackingRecords: init.trackingRecords || {},
+      reviseTerms: [],
+      masteredTerms: [],
+      assignmentChecklist: {},
+      streakData: { days: 1, lastDate: new Date().toISOString().slice(0, 10) },
+      cloudSyncUrl: "",
+      customVideos: {}
+    };
+  }
+
+  function saveLocalState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        user: state.user,
+        classes: state.classes,
+        teachers: state.teachers,
+        pupils: state.pupils,
+        attempts: state.attempts,
+        caseAttempts: state.caseAttempts,
+        homeworkSubmissions: state.homeworkSubmissions,
+        trackingRecords: state.trackingRecords || {},
+        reviseTerms: state.reviseTerms,
+        masteredTerms: state.masteredTerms || [],
+        assignmentChecklist: state.assignmentChecklist || {},
+        streakData: state.streakData || { days: 1, lastDate: new Date().toISOString().slice(0, 10) },
+        cloudSyncUrl: state.cloudSyncUrl || "",
+        customVideos: state.customVideos,
+        rememberedPupil: state.rememberedPupil
+      }));
+    } catch {}
+  }
+
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  const saved = loadLocalState();
+
+  const isStandaloneApp = Boolean(
+    window.navigator?.standalone || window.matchMedia?.("(display-mode: standalone)")?.matches
+  );
+
+  const isTeacherUrl = new URLSearchParams(window.location.search).has("teacher");
+
+  // Clear any legacy cached teacher login (e.g. Mrs Martin) that did not unlock with the new Teacher PIN,
+  // and if the user is opening the pupil link (without ?teacher=1), never auto-open the Teacher session!
+  if (saved.user?.role === "admin") {
+    if (!saved.user.pinVerified || !isTeacherUrl) {
+      saved.user = null;
+    } else if (saved.user.name?.includes("Martin")) {
+      saved.user.name = "Mrs Straub (Business Teacher)";
+    }
+  }
+
+  function isTeacherUser(u) {
+    return Boolean(
+      u?.role === "admin" ||
+      u?.role === "teacher" ||
+      u?.teacher ||
+      u?.classCode === "TEACHER"
+    );
+  }
+
+  const initialUser = isTeacherUrl ? null : (saved.user || null);
+
+  const state = {
+    user: initialUser,
+    rememberedPupil: saved.rememberedPupil || (saved.user && !isTeacherUser(saved.user) ? saved.user : null),
+    showPhoneAppModal: !isStandaloneApp,
+    loginName: "",
+    loginCode: "",
+    loginError: "",
+    showTeacherLogin: isTeacherUrl,
+    teacherNameInput: "Mrs Straub (Business Teacher)",
+    teacherPinInput: "",
+    teacherPinError: "",
+    teacherUnlocked: isTeacherUser(initialUser),
+    activeTab: isTeacherUser(initialUser) ? "teacher" : "dashboard",
+    // Timed SQA Mini-Exam Sprint state
+    examQuestions: [],
+    examAnswers: {},
+    examResults: null,
+    examSecondsLeft: 900,
+    examTimerId: null,
+    examRunning: false,
+    speakingText: "",
+ // 'dashboard' | 'drills' | 'lessons' | 'practice' | 'cases' | 'homework' | 'progress' | 'teacher'
+
+    // Command Word Drills state
+    drillCategory: "identify", // 'identify' | 'describe' | 'explain' | 'compare' | 'justify' | 'multicommand'
+    drillTopic: "All topics",
+    drillLevel: "All levels",
+    drillIndex: 0,
+    drillAnswer: "",
+    drillResult: null,
+    drillShowHint: false,
+    drillShowSolution: false,
+    drillShowBlueprint: false,
+    drillShowVideo: false,
+    drillEmptyError: "",
+
+    // Lessons & Flashcards state
+    lessonTopic: "Understanding Business",
+    lessonTitle: "Role of business in society",
+    flashcardIdx: 0,
+    flashcardFlipped: false,
+    reviseTerms: saved.reviseTerms || [],
+    lessonTaskAnswers: {},
+    lessonTaskRevealed: {},
+    customVideoUrlInput: "",
+
+    // Practice state
+    practiceTopic: "Understanding Business",
+    practiceSubtopic: "All subtopics",
+    practiceLevel: "B",
+    practiceYear: "All years",
+    practiceIdx: 0,
+    practiceAnswer: "",
+    practiceResult: null,
+    practiceHint: false,
+    practiceSolution: false,
+    practiceEmptyError: "",
+
+    // Case studies state
+    activeCaseId: DATA.caseStudies[0]?.id || "cs-caledonia",
+    caseAnswers: {},
+    caseResults: {},
+    caseEmptyErrors: {},
+
+    // Homework state
+    activeHwMonth: DATA.homeworkMonths[0] || "October 2026",
+    hwAnswers: {},
+    hwResults: {},
+    hwEmptyErrors: {},
+
+    // Teacher Dashboard state
+    newClassName: "",
+    newClassCode: "",
+    teacherClassFilter: "ALL",
+    importCsvText: "",
+    importStatusMsg: "",
+    selectedPupilInspect: null,
+
+    // Synced DB collections
+    classes: saved.classes,
+    teachers: (saved.teachers && saved.teachers.length)
+      ? saved.teachers
+      : [{ id: "teacher-mrs-straub", name: "Mrs Straub", pin: "2026", isOwner: true, assignedClasses: ["ALL"] }],
+    pupils: saved.pupils,
+    attempts: saved.attempts,
+    caseAttempts: saved.caseAttempts,
+    homeworkSubmissions: saved.homeworkSubmissions,
+    trackingRecords: saved.trackingRecords || {},
+    trackingClassFilter: 'All',
+    customVideos: saved.customVideos || {},
+    // Flashcards state
+    flashcardTopic: "All",
+    flashcardIndex: 0,
+    flashcardFlipped: false,
+    masteredTerms: saved.masteredTerms || [],
+    // N5 Assignment Helper checklist
+    assignmentChecklist: saved.assignmentChecklist || {},
+    // Daily Revision Streak
+    streakData: saved.streakData || { days: 1, lastDate: new Date().toISOString().slice(0, 10) },
+    // Full 70-Mark Timed SQA Mock Exam
+    mockPaper: null,
+    mockAnswers: {},
+    mockResults: null,
+    mockSecondsLeft: 8100,
+    mockTimerId: null,
+    // Optional Firebase/Cloud Sync URL
+    cloudSyncUrl: saved.cloudSyncUrl || ""
+  };
+
+  function matchTeacherAccount(rawName, rawPin) {
+    const name = (rawName || "").trim();
+    const pin = (rawPin || "").trim().toUpperCase();
+    if (!pin) return null;
+    const ownerPins = ["2026", "STRAUB", "HBM", "HIGHERBM", "N5BM", "TEACHER2026"];
+    // Check Mrs Straub (owner) master PINs
+    if (ownerPins.includes(pin) && (!name || name.toLowerCase().includes("straub") || name.toLowerCase() === "teacher")) {
+      const ownerRec = (state.teachers || []).find(t => t.isOwner) || {
+        id: "teacher-mrs-straub", name: "Mrs Straub", pin: "2026", isOwner: true, assignedClasses: ["ALL"]
+      };
+      return {
+        userId: ownerRec.id,
+        name: name || ownerRec.name || "Mrs Straub (Business Teacher)",
+        role: "admin",
+        teacher: true,
+        owner: true,
+        pinVerified: true,
+        assignedClasses: ["ALL"],
+        classCode: "TEACHER",
+        className: "Business Teacher"
+      };
+    }
+    // Check custom teacher accounts created by Mrs Straub
+    const matched = (state.teachers || []).find(t => {
+      const pinMatch = String(t.pin || "").trim().toUpperCase() === pin;
+      if (!pinMatch) return false;
+      if (!name) return true;
+      const tNameLower = String(t.name || "").trim().toLowerCase();
+      const inputLower = name.toLowerCase();
+      return tNameLower === inputLower || tNameLower.includes(inputLower) || inputLower.includes(tNameLower);
+    });
+    if (matched) {
+      return {
+        userId: matched.id,
+        name: matched.name,
+        role: matched.isOwner ? "admin" : "teacher",
+        teacher: true,
+        owner: Boolean(matched.isOwner),
+        pinVerified: true,
+        assignedClasses: Array.isArray(matched.assignedClasses) ? matched.assignedClasses : [],
+        classCode: "TEACHER",
+        className: matched.isOwner ? "Business Teacher" : "Teacher"
+      };
+    }
+    return null;
+  }
+
+  function getVisibleClassesForTeacher() {
+    const assigned = state.user?.assignedClasses;
+    if (!assigned || assigned.includes("ALL") || state.user?.owner) {
+      return state.classes;
+    }
+    const allowedSet = new Set(assigned.map(c => String(c).toUpperCase()));
+    return state.classes.filter(c => allowedSet.has(String(c.code || "").toUpperCase()) || allowedSet.has(String(c.name || "").toUpperCase()));
+  }
+
+  const CORE_CLASS_CODES = new Set(["5HBM", "5HBM1", "5HBM2", "6HBM", "6HBM1", "HBM", "HBM1", "HIGHER"]);
+  const BUILTIN_CLASS_ALIASES = {
+    "5HBM": ["5HBM", "5HBM1"],
+    "5HBM1": ["5HBM", "5HBM1"],
+    "5HBM2": ["5HBM2"],
+    "6HBM": ["6HBM", "6HBM1"],
+    "6HBM1": ["6HBM", "6HBM1"],
+    "HBM": ["HBM", "HBM1", "HIGHER"],
+    "HBM1": ["HBM", "HBM1", "HIGHER"],
+    "HIGHER": ["HBM", "HBM1", "HIGHER"]
+  };
+
+  function findValidClassByCode(rawCode) {
+    const norm = String(rawCode || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!norm) return null;
+    const allowedSet = new Set(BUILTIN_CLASS_ALIASES[norm] || [norm]);
+    return (state.classes || []).find(c => {
+      const cCode = String(c.code || "").trim().toUpperCase().replace(/\s+/g, "");
+      const cName = String(c.name || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (allowedSet.has(cCode) || allowedSet.has(cName)) return true;
+      if (Array.isArray(c.aliases) && c.aliases.some(a => allowedSet.has(String(a || "").trim().toUpperCase().replace(/\s+/g, "")))) {
+        return true;
+      }
+      return false;
+    }) || null;
+  }
+
+  function getCurrentTeacherDisplayName() {
+    return String(state.user?.name || "Teacher")
+      .replace(/\s*\(Business Teacher\)\s*$/i, "")
+      .trim() || "Teacher";
+  }
+
+  function getClassAddedByLabel(c) {
+    if (c && c.createdBy) {
+      return String(c.createdBy).replace(/\s*\(Business Teacher\)\s*$/i, "").trim() || "Teacher";
+    }
+    const code = String(c?.code || "").trim().toUpperCase();
+    if (CORE_CLASS_CODES.has(code)) return "Mrs Straub";
+    return "Unknown";
+  }
+
+  // Live Firebase Realtime Database Cloud Sync (verified endpoint)
+  const FIREBASE_CANDIDATES = [
+    "https://n5-business-hub-default-rtdb.firebaseio.com",
+    "https://n5-business-hub-default-rtdb.europe-west1.firebasedatabase.app"
+  ];
+  let resolvedCloudBase = "https://n5-business-hub-default-rtdb.firebaseio.com";
+
+  async function getCloudBaseUrl() {
+    if (resolvedCloudBase) return resolvedCloudBase;
+    for (const base of FIREBASE_CANDIDATES) {
+      try {
+        const r = await fetch(base + "/.json?shallow=true", { cache: "no-store" });
+        if (r.ok) {
+          resolvedCloudBase = base;
+          state.cloudSyncUrl = base;
+          state.cloudSyncError = "";
+          saveLocalState();
+          return base;
+        } else if (r.status === 401 || r.status === 403) {
+          state.cloudSyncError = "Firebase Locked (401) — open Firebase → Realtime Database → Rules and set read & write to true";
+        }
+      } catch {}
+    }
+    return "";
+  }
+
+  function safeFirebaseKey(str) {
+    return String(str || "id").replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 80);
+  }
+
+  const CLOUD_NAMESPACE = "higher";
+
+  async function cloudPut(path, value) {
+    try {
+      const base = await getCloudBaseUrl();
+      if (!base) return false;
+      const r = await fetch(`${base}/${CLOUD_NAMESPACE}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(value)
+      });
+      return r.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function cloudDelete(path) {
+    try {
+      const base = await getCloudBaseUrl();
+      if (!base) return;
+      await fetch(`${base}/${CLOUD_NAMESPACE}/${path}.json`, { method: "DELETE" });
+    } catch {}
+  }
+
+  function mergeById(localArr, cloudObj, idKey = "id") {
+    const map = new Map();
+    (localArr || []).forEach(item => {
+      if (item && item[idKey]) map.set(String(item[idKey]).toLowerCase(), item);
+    });
+    if (cloudObj && typeof cloudObj === "object") {
+      Object.values(cloudObj).forEach(item => {
+        if (item && item[idKey]) map.set(String(item[idKey]).toLowerCase(), item);
+      });
+    }
+    return Array.from(map.values());
+  }
+
+  const EXCLUDED_PUPIL_NAMES = new Set(["lee morgan", "mr m", "craig stephenson", "mrs straub", "rebecca"]);
+
+  const BLOCKED_CELEBRITY_FULL_NAMES = new Set([
+    // Footballers & athletes
+    "cristiano ronaldo", "cristaino ronaldo", "christiano ronaldo", "lionel messi", "leo messi",
+    "kylian mbappe", "neymar jr", "neymar junior", "erling haaland", "jude bellingham",
+    "mohamed salah", "mo salah", "harry kane", "bukayo saka", "cole palmer", "lamine yamal",
+    "marcus rashford", "wayne rooney", "david beckham", "zlatan ibrahimovic", "virgil van dijk",
+    "kevin de bruyne", "vinicius junior", "vinicius jr", "robert lewandowski", "karim benzema",
+    "diego maradona", "scott mctominay", "andy robertson", "john mcginn", "kieran tierney",
+    "lebron james", "michael jordan", "kobe bryant", "stephen curry", "usain bolt",
+    "conor mcgregor", "tyson fury", "anthony joshua", "lewis hamilton", "max verstappen",
+    "lando norris", "tiger woods", "serena williams", "roger federer", "novak djokovic",
+    "rafael nadal", "andy murray", "simone biles", "tom brady",
+    // Musicians, pop stars & rappers
+    "taylor swift", "beyonce knowles", "ariana grande", "billie eilish", "olivia rodrigo",
+    "sabrina carpenter", "dua lipa", "ed sheeran", "harry styles", "justin bieber",
+    "selena gomez", "kanye west", "travis scott", "kendrick lamar", "marshall mathers",
+    "snoop dogg", "ice spice", "nicki minaj", "cardi b", "doja cat", "lady gaga", "katy perry",
+    "bruno mars", "the weeknd", "post malone", "bad bunny", "michael jackson", "elvis presley",
+    "lewis capaldi", "calvin harris", "gerry cinnamon", "paolo nutini", "adele adkins",
+    "rihanna fenty", "shawn mendes", "charli xcx", "chappell roan", "central cee",
+    "playboi carti", "lil wayne", "tupac shakur", "miley cyrus", "lizzo", "sam smith",
+    "elton john", "paul mccartney", "john lennon", "freddie mercury", "kurt cobain",
+    // YouTubers, streamers & influencers
+    "mr beast", "jimmy donaldson", "kai cenat", "logan paul", "jake paul", "jj olatunji",
+    "felix kjellberg", "andrew tate", "tristan tate", "kim kardashian", "kylie jenner",
+    "kendall jenner", "khloe kardashian", "kourtney kardashian", "charli damelio", "addison rae",
+    "bella poarch", "duke dennis", "adin ross", "niko omilana", "beta squad", "darren watkins",
+    // Actors, TV & public figures
+    "dwayne johnson", "the rock", "john cena", "tom holland", "timothee chalamet",
+    "leonardo dicaprio", "brad pitt", "johnny depp", "tom cruise", "will smith",
+    "ryan reynolds", "ryan gosling", "margot robbie", "emma watson", "daniel radcliffe",
+    "scarlett johansson", "robert downey", "chris hemsworth", "chris evans", "chris pratt",
+    "keanu reeves", "morgan freeman", "samuel jackson", "jack black", "adam sandler",
+    "jim carrey", "kevin hart", "jenna ortega", "millie bobby brown", "pedro pascal",
+    "cillian murphy", "florence pugh", "sydney sweeney", "jacob elordi", "gordon ramsay",
+    "simon cowell", "david attenborough", "mr bean", "rowan atkinson", "angelina jolie",
+    "jennifer aniston", "jennifer lopez", "robert pattinson", "zendaya coleman",
+    // Politicians & billionaires
+    "donald trump", "joe biden", "barack obama", "elon musk", "jeff bezos", "mark zuckerberg",
+    "bill gates", "keir starmer", "boris johnson", "rishi sunak", "nicola sturgeon",
+    "john swinney", "king charles", "prince william", "prince harry", "queen elizabeth",
+    "vladimir putin", "kim jong", "oprah winfrey", "greta thunberg", "nigel farage",
+    // Fictional characters & prank/meme names
+    "harry potter", "hermione granger", "ron weasley", "darth vader", "luke skywalker",
+    "spider man", "peter parker", "bruce wayne", "clark kent", "iron man", "tony stark",
+    "homer simpson", "bart simpson", "peter griffin", "stewie griffin", "patrick star",
+    "mickey mouse", "donald duck", "super mario", "walter white", "jesse pinkman",
+    "saul goodman", "thomas shelby", "patrick bateman", "john wick", "james bond",
+    "sherlock holmes", "santa claus", "father christmas", "easter bunny", "tooth fairy",
+    "skibidi toilet", "sigma male", "john pork", "p diddy", "sean combs", "jeffrey epstein",
+    "ben dover", "mike oxlong", "hugh jass", "seymour butts", "anita bath", "joe mama",
+    "deez nuts", "test pupil", "test user", "fake name", "your mum", "your mom", "ur mum", "ur mom"
+  ]);
+
+  // Unique unmistakable celebrity/fictional/meme words (catches misspellings like "cristaino ronaldo")
+  const BLOCKED_CELEBRITY_TOKENS = new Set([
+    "ronaldo", "ronaldinho", "cristiano", "cristaino", "christiano", "messi", "mbappe", "neymar",
+    "haaland", "bellingham", "ibrahimovic", "maradona", "lewandowski", "benzema", "beyonce",
+    "rihanna", "eminem", "kanye", "zendaya", "bieber", "kardashian", "mrbeast", "ishowspeed",
+    "kaicenat", "pewdiepie", "caseoh", "jynxzi", "spongebob", "spiderman", "batman", "superman",
+    "voldemort", "shrek", "skibidi", "rizzler", "gyatt", "diddy", "epstein", "trump", "putin",
+    "oprah", "stormzy", "shakira", "madonna", "snoop", "tupac", "chalamet", "dicaprio",
+    "schwarzenegger", "stallone", "pikachu", "vader", "goku", "naruto", "ligma"
+  ]);
+
+  function normalizeNameForCheck(rawName) {
+    return String(rawName || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  function isWithinOneEdit(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) {
+        i++; j++;
+      } else {
+        edits++;
+        if (edits > 1) return false;
+        if (a.length > b.length) i++;
+        else if (b.length > a.length) j++;
+        else { i++; j++; }
+      }
+    }
+    if (i < a.length || j < b.length) edits++;
+    return edits <= 1;
+  }
+
+  const FUZZY_CELEBRITY_TOKENS = ["ronaldo", "cristiano", "messi", "mbappe", "neymar", "haaland", "beyonce", "kardashian", "mrbeast", "ishowspeed", "spongebob", "skibidi"];
+
+  function isBlockedCelebrityOrFakeName(rawName) {
+    const norm = normalizeNameForCheck(rawName);
+    if (!norm) return false;
+    const collapsed = norm.replace(/\s+/g, "");
+    if (BLOCKED_CELEBRITY_FULL_NAMES.has(norm) || BLOCKED_CELEBRITY_TOKENS.has(collapsed)) return true;
+    const words = norm.split(" ").filter(Boolean);
+    if (words.some(w => BLOCKED_CELEBRITY_TOKENS.has(w))) return true;
+    // Catch 1-letter typos on the most common celebrity/meme names (e.g. "cristaino", "ronlado", "mesii")
+    if (words.some(w => w.length >= 5 && FUZZY_CELEBRITY_TOKENS.some(t => isWithinOneEdit(w, t)))) return true;
+    return false;
+  }
+
+  function isExcludedPupil(p) {
+    const n = String(p?.name || "").trim().toLowerCase();
+    return EXCLUDED_PUPIL_NAMES.has(n) || isBlockedCelebrityOrFakeName(p?.name);
+  }
+  function cleanPupilList(arr) {
+    const kept = [];
+    (arr || []).forEach(p => {
+      if (isExcludedPupil(p)) {
+        if (p?.userId) cloudDelete("pupils/" + safeFirebaseKey(p.userId));
+      } else {
+        kept.push(p);
+      }
+    });
+    return kept;
+  }
+
+  async function syncCurrentPupilToCloud() {
+    if (!state.user || state.user.role !== "user" || isExcludedPupil(state.user)) return;
+    const uid = state.user.userId || ("pupil-" + String(state.user.name || "").toLowerCase().replace(/\s+/g, "-"));
+    const pupilRec = {
+      userId: uid,
+      name: state.user.name,
+      classCode: String(state.user.classCode || "").toUpperCase(),
+      className: state.user.className || state.user.classCode || "",
+      lastActiveAt: new Date().toISOString()
+    };
+    await cloudPut("pupils/" + safeFirebaseKey(uid), pupilRec);
+    // Also push any recent local attempts for this pupil so teachers see them live
+    const myAtts = (state.attempts || []).filter(a => a.userId === uid || a.userName?.toLowerCase() === state.user.name?.toLowerCase()).slice(0, 25);
+    for (const att of myAtts) {
+      if (att && att.id) await cloudPut("attempts/" + safeFirebaseKey(att.id), att);
+    }
+  }
+
+  // Sync with Firebase Realtime Database (and local backend if present)
+  async function syncFromServer() {
+    try {
+      const base = await getCloudBaseUrl();
+      if (base) {
+        await syncCurrentPupilToCloud();
+        const res = await fetch(`${base}/${CLOUD_NAMESPACE}.json`, { cache: "no-store" });
+        if (res.ok) {
+          const db = (await res.json()) || {};
+          if (db.classes) state.classes = mergeById(state.classes, db.classes, "code");
+          if (db.teachers) state.teachers = mergeById(state.teachers, db.teachers, "id");
+          if (db.pupils) state.pupils = cleanPupilList(mergeById(state.pupils, db.pupils, "userId"));
+          else state.pupils = cleanPupilList(state.pupils);
+          if (db.attempts) {
+            state.attempts = mergeById(state.attempts, db.attempts, "id")
+              .filter(a => {
+                if (isBlockedCelebrityOrFakeName(a?.userName)) {
+                  if (a?.id) cloudDelete("attempts/" + safeFirebaseKey(a.id));
+                  return false;
+                }
+                return true;
+              })
+              .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          }
+          if (db.caseAttempts) {
+            state.caseAttempts = mergeById(state.caseAttempts, db.caseAttempts, "id")
+              .filter(a => !isBlockedCelebrityOrFakeName(a?.userName));
+          }
+          if (db.homeworkSubmissions) {
+            state.homeworkSubmissions = mergeById(state.homeworkSubmissions, db.homeworkSubmissions, "id")
+              .filter(a => !isBlockedCelebrityOrFakeName(a?.userName));
+          }
+          if (db.trackingRecords && typeof db.trackingRecords === "object") {
+            const mergedTrack = { ...(state.trackingRecords || {}), ...db.trackingRecords };
+            Object.keys(mergedTrack).forEach(k => {
+              if (isBlockedCelebrityOrFakeName(k) || isBlockedCelebrityOrFakeName(mergedTrack[k]?.name)) {
+                delete mergedTrack[k];
+              }
+            });
+            state.trackingRecords = mergedTrack;
+          }
+          state.cloudPupilCount = db.pupils ? Object.keys(db.pupils).length : 0;
+          state.cloudLastSynced = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+          saveLocalState();
+          // Never interrupt a pupil or teacher while actively typing in an input/textarea
+          const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+          if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+            render();
+          }
+        }
+      } else if (!state.cloudSyncError) {
+        state.cloudSyncError = "Could not reach Firebase database — check your internet connection or Firebase Realtime Database URL.";
+      }
+    } catch {}
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function extractYouTubeId(input) {
+    const s = String(input || "").trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function getUserAttempts() {
+    if (!state.user) return [];
+    if (state.user.role === "admin") return state.attempts;
+    return state.attempts.filter(
+      a => a.userId === state.user.userId || (a.userName?.toLowerCase() === state.user.name?.toLowerCase() && a.classCode?.toUpperCase() === state.user.classCode?.toUpperCase())
+    );
+  }
+
+  function getUserHwSubmissions() {
+    if (!state.user) return [];
+    return state.homeworkSubmissions.filter(
+      s => s.userId === state.user.userId || (s.userName?.toLowerCase() === state.user.name?.toLowerCase() && s.classCode?.toUpperCase() === state.user.classCode?.toUpperCase())
+    );
+  }
+
+  // Helper: map question to drill category
+  function getQuestionDrillCategory(q) {
+    const cmd = (q.primaryCommand || "describe").toLowerCase();
+    if (cmd.includes("+") || cmd === "multicommand" || cmd === "calculate") return "multicommand";
+    if (["identify", "state", "name"].includes(cmd)) return "identify";
+    if (["describe", "outline", "define"].includes(cmd)) return "describe";
+    if (cmd === "explain") return "explain";
+    if (["compare", "distinguish"].includes(cmd)) return "compare";
+    if (["justify", "discuss"].includes(cmd)) return "justify";
+    return "describe";
+  }
+
+  function getDrillQuestions() {
+    return DATA.questions.filter(q => {
+      if (getQuestionDrillCategory(q) !== state.drillCategory) return false;
+      if (state.drillTopic !== "All topics" && q.topic !== state.drillTopic) return false;
+      if (state.drillLevel !== "All levels" && (q.computedLevel || q.level) !== state.drillLevel) return false;
+      return true;
+    });
+  }
+
+  function getPracticeQuestions() {
+    return DATA.questions.filter(q => {
+      if (q.topic !== state.practiceTopic) return false;
+      if (state.practiceSubtopic !== "All subtopics" && q.subtopic !== state.practiceSubtopic) return false;
+      if ((q.computedLevel || q.level) !== state.practiceLevel) return false;
+      if (state.practiceYear !== "All years" && String(q.sourceYear) !== String(state.practiceYear)) return false;
+      return true;
+    });
+  }
+
+  // Compute Analytics & Areas to Improve for current pupil
+  function computeAnalytics() {
+    const myAttempts = getUserAttempts();
+    const totalAttempts = myAttempts.length;
+    const avgPct = totalAttempts
+      ? Math.round(myAttempts.reduce((acc, a) => acc + (Number(a.percentage) || 0), 0) / totalAttempts)
+      : 0;
+
+    // By Subtopic
+    const subMap = new Map();
+    myAttempts.forEach(a => {
+      const q = DATA.questions.find(item => item.id === a.questionId);
+      const topic = a.topic || q?.topic || "Understanding Business";
+      const subtopic = a.subtopic || q?.subtopic || "General";
+      const key = `${topic}||${subtopic}`;
+      const entry = subMap.get(key) || { topic, subtopic, scores: [], attempts: 0 };
+      entry.scores.push(Number(a.percentage) || 0);
+      entry.attempts++;
+      subMap.set(key, entry);
+    });
+
+    const subtopicStats = Array.from(subMap.values())
+      .map(s => ({
+        ...s,
+        average: Math.round(s.scores.reduce((x, y) => x + y, 0) / s.scores.length)
+      }))
+      .sort((a, b) => a.average - b.average);
+
+    // By Command Word Category
+    const cmdMap = new Map();
+    const categories = [
+      { key: "identify", label: "Identify / State" },
+      { key: "describe", label: "Describe / Outline" },
+      { key: "explain", label: "Explain" },
+      { key: "compare", label: "Compare / Distinguish" },
+      { key: "justify", label: "Justify / Discuss" },
+      { key: "multicommand", label: "Multi-Command (Identify & Justify)" }
+    ];
+    categories.forEach(c => cmdMap.set(c.key, { ...c, scores: [], attempts: 0 }));
+
+    myAttempts.forEach(a => {
+      const q = DATA.questions.find(item => item.id === a.questionId);
+      const cat = q ? getQuestionDrillCategory(q) : "describe";
+      const entry = cmdMap.get(cat);
+      if (entry) {
+        entry.scores.push(Number(a.percentage) || 0);
+        entry.attempts++;
+      }
+    });
+
+    const commandStats = Array.from(cmdMap.values()).map(c => ({
+      ...c,
+      average: c.scores.length ? Math.round(c.scores.reduce((x, y) => x + y, 0) / c.scores.length) : null
+    }));
+
+    const attemptedCommands = commandStats
+      .filter(c => c.attempts > 0)
+      .sort((a, b) => a.average - b.average);
+
+    return {
+      totalAttempts,
+      avgPct,
+      uniqueQuestionsCount: new Set(myAttempts.map(a => a.questionId)).size,
+      subtopicStats,
+      commandStats,
+      weakestCommands: attemptedCommands
+    };
+  }
+
+  function findExistingPupilByName(rawName, rawCode = "") {
+    const normName = String(rawName || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (normName.length < 2) return null;
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (code) {
+      const exact = state.pupils.find(
+        p => p.name.toLowerCase().replace(/\s+/g, " ") === normName &&
+             (p.classCode.toUpperCase() === code || (p.className && p.className.toUpperCase() === code))
+      );
+      if (exact) return exact;
+    }
+    return state.pupils.find(p => p.name.toLowerCase().replace(/\s+/g, " ") === normName) || null;
+  }
+
+  function renderLogin() {
+    // Dedicated Private Teacher Login Screen (ONLY shown when opening ?teacher=1)
+    if (state.showTeacherLogin) {
+      return `
+        <main class="login-page">
+          <section class="login-panel">
+            <div class="login-logo">H</div>
+            <p class="kicker">HIGHER BUSINESS MANAGEMENT · PRIVATE TEACHER PORTAL</p>
+            <h1>🔒 Teacher Dashboard Sign-In</h1>
+            <p class="login-lead">
+              This private portal is only accessible via your personal teacher link (<code>?teacher=1</code>) and does <strong>not</strong> appear on the pupils' login page.
+            </p>
+
+            <div class="teacher-area" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;padding:18px;border-radius:14px;background:#f8fafc;border:2px solid #1d4ed8;">
+              <div style="font-weight:800;font-size:16px;color:#1d4ed8;">🎓 ${escapeHtml(state.teacherNameInput || "Teacher")} — Teacher Dashboard &amp; Class Records</div>
+              <p style="margin:0;font-size:13.5px;color:var(--text-muted);">Enter your Teacher PIN below to unlock individual pupil records, saved answers, practice marks, and monthly homework results.</p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <label style="font-size:13px;font-weight:700;color:var(--text);">Teacher Display Name
+                  <input type="text" id="teacher-name-field" value="${escapeHtml(state.teacherNameInput)}" placeholder="Mrs Straub (Business Teacher)" style="width:100%;margin-top:4px;padding:11px;border-radius:8px;border:1.5px solid #cbd5e1;font-size:14.5px;" />
+                </label>
+                <label style="font-size:13px;font-weight:700;color:var(--text);">Teacher Password / PIN
+                  <input type="password" id="teacher-pin-field" value="${escapeHtml(state.teacherPinInput)}" placeholder="Enter Teacher PIN" autofocus style="width:100%;margin-top:4px;padding:11px;border-radius:8px;border:1.5px solid #1d4ed8;font-size:15px;" />
+                </label>
+              </div>
+              ${state.teacherPinError ? `<div style="color:#dc2626;font-size:13.5px;font-weight:700;padding:8px 10px;background:#fef2f2;border-radius:8px;border:1px solid #fecaca;">${escapeHtml(state.teacherPinError)}</div>` : ""}
+              <button type="button" class="btn btn-primary" id="btn-teacher-login" style="width:100%;padding:13px;font-size:15px;font-weight:700;">
+                🎓 Unlock Teacher Dashboard
+              </button>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    // Pupil Login Page (Zero Teacher Login elements or buttons anywhere on this page)
+    const matchedPupil = findExistingPupilByName(state.loginName, state.loginCode);
+    const rem = state.rememberedPupil;
+    return `
+      <main class="login-page">
+        <section class="login-panel">
+          <div class="login-logo">H</div>
+          <p class="kicker">HIGHER BUSINESS MANAGEMENT</p>
+          <h1>Welcome to your Revision Hub</h1>
+
+          ${rem ? `
+            <div style="background:#eff6ff;border:2px solid #60a5fa;border-radius:14px;padding:12px 14px;margin-bottom:14px;">
+              <div style="font-size:12px;font-weight:800;color:#1e40af;text-transform:uppercase;letter-spacing:0.04em;">Saved on This Phone / Device</div>
+              <button type="button" class="btn btn-primary" id="btn-continue-remembered" style="width:100%;margin-top:6px;padding:13px;font-size:15.5px;">
+                👋 Tap to Continue as ${escapeHtml(rem.name)} (${escapeHtml(rem.className || rem.classCode)})
+              </button>
+            </div>
+          ` : ""}
+
+          <p class="login-lead">
+            <strong>Returning pupils:</strong> just type your <strong>full name</strong> to log straight back in!<br/>
+            <span style="font-size:13.5px;">First-time pupils: enter your name and class code (<strong>5HBM1</strong>, <strong>5HBM2</strong>, <strong>6HBM1</strong>, or <strong>HBM1</strong>) once.</span>
+          </p>
+
+          <form class="pupil-form" id="pupil-login-form">
+            <label for="pupil-name">Your full name</label>
+            <input
+              id="pupil-name"
+              type="text"
+              autocomplete="name"
+              placeholder="e.g. Callum Reid"
+              value="${escapeHtml(state.loginName)}"
+              required
+              minlength="2"
+              maxlength="100"
+            />
+
+            <div id="pupil-recognition-hint" style="font-size:13px;font-weight:600;min-height:20px;color:${matchedPupil ? "var(--success)" : "var(--text-muted)"};">
+              ${matchedPupil
+                ? `✓ Returning pupil recognised: ${escapeHtml(matchedPupil.name)} (${escapeHtml(matchedPupil.className || matchedPupil.classCode)} · Code ${escapeHtml(matchedPupil.classCode)}) — no class code needed!`
+                : "Already logged in before? Leave the class code box blank."}
+            </div>
+
+            <label for="class-code">Class code <span style="font-weight:500;color:var(--text-muted);">(First time only — leave blank if you've logged in before)</span></label>
+            <input
+              id="class-code"
+              type="text"
+              autocomplete="off"
+              placeholder="Optional for returning pupils (5HBM1, 5HBM2, 6HBM1, HBM1)"
+              value="${escapeHtml(state.loginCode)}"
+              maxlength="20"
+            />
+
+            ${state.loginError ? `<p role="alert" style="color:var(--danger);font-size:13.5px;margin:0;font-weight:600;">${escapeHtml(state.loginError)}</p>` : ""}
+
+            <button type="submit" class="btn btn-primary" style="margin-top:4px;width:100%;padding:12px;">
+              Enter Revision Hub (Pupil)
+            </button>
+          </form>
+
+          <!-- ADD TO PHONE HOME SCREEN APP ICON BUTTON -->
+          <div style="margin-top:14px;padding:12px;border-radius:12px;background:#eff6ff;border:1.5px solid #93c5fd;">
+            <button type="button" class="btn btn-primary" id="btn-install-phone-app" style="width:100%;padding:11px;background:#1d4ed8;font-size:14px;">
+              📲 Add "Higher Business" App Button to My Phone Screen
+            </button>
+            ${state.showPhoneAppModal ? `
+              <div style="margin-top:10px;padding:12px;background:#ffffff;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;line-height:1.5;color:var(--text);">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                  <div style="width:42px;height:42px;border-radius:10px;background:#1d4ed8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">
+                    <span style="font-size:17px;line-height:1;">H</span>
+                    <span style="font-size:6px;">BUSINESS</span>
+                  </div>
+                  <div>
+                    <strong>How to put this App Icon on your Phone Screen (takes 5 seconds):</strong>
+                  </div>
+                </div>
+                <div style="margin-bottom:6px;">🍎 <strong>On iPhone (Safari):</strong><br/>1. Tap the <strong>Share</strong> button <strong>(square with arrow ↑)</strong> at the bottom of Safari.<br/>2. Scroll down and tap <strong>"Add to Home Screen" (➕)</strong>, then tap <strong>Add</strong>.</div>
+                <div>🤖 <strong>On Android (Chrome):</strong><br/>1. Tap the <strong>3 dots (⋮)</strong> in the top-right corner of Chrome.<br/>2. Tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</div>
+                <div style="margin-top:8px;color:#1d4ed8;font-weight:700;">✓ Once added, tapping the Higher Business icon on your phone opens straight into your account!</div>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="login-features">
+            <div>✓ <strong>Returning Pupils:</strong> Sign in with <strong>just your name</strong> — your Higher progress syncs automatically!</div>
+            <div>✓ <strong>First-Time Class Codes:</strong> <code>5HBM1</code> · <code>5HBM2</code> · <code>6HBM1</code> · <code>HBM1</code> (or your teacher's class code)</div>
+            <div>✓ <strong>2026–27 HIGHER HUB:</strong> 32 Video Lessons · 180 Higher Drills · Ratio Practice · 70-Mark Mock &amp; Assignment Guide</div>
+          </div>
+        </section>
+      </main>
+    `;
+  }
+
+  function renderFeedbackCard(res, q) {
+    if (!res) return "";
+    const statusClass = res.marks === res.maxMarks ? "full-marks" : res.marks > 0 ? "partial-marks" : "zero-marks";
+    return `
+      <div class="feedback-box ${statusClass}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:16px;">SQA Auto-Marker Result: ${res.marks} / ${res.maxMarks} marks (${res.percentage}%)</strong>
+          <span class="badge ${res.commandPassed ? "badge-success" : "badge-warning"}">
+            ${res.commandPassed ? "✓ Command Word Applied" : "⚠ Command Word Tip"}
+          </span>
+        </div>
+        <p style="margin:0 0 10px 0;font-size:14px;">${escapeHtml(res.feedback)}</p>
+
+        ${res.awardedPoints && res.awardedPoints.length > 0 ? `
+          <div style="margin-top:10px;">
+            <strong style="color:var(--success);font-size:13.5px;">✓ Credited SQA Marking Points:</strong>
+            <ul class="point-list" style="color:var(--text);">
+              ${res.awardedPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+
+        ${res.improvements && res.improvements.length > 0 ? `
+          <div style="margin-top:10px;">
+            <strong style="color:var(--warning);font-size:13.5px;">→ How to Improve / Missing SQA Points:</strong>
+            <ul class="point-list" style="color:var(--text);">
+              ${res.improvements.map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(15,23,42,0.12);">
+          <strong style="font-size:13.5px;display:block;margin-bottom:4px;">SQA Model Answer:</strong>
+          <div class="no-copy-model" oncopy="return false;" oncut="return false;" oncontextmenu="return false;" style="white-space:pre-line;font-size:13.5px;background:rgba(255,255,255,0.75);padding:10px 12px;border-radius:8px;border:1px solid var(--border);">
+            ${escapeHtml(res.modelAnswer || q?.solution || "")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDrillsTab(analytics) {
+    const drillCats = [
+      { key: "identify", title: "1. Identify Drill", sub: "Identify · State · Name", desc: "Fast 1-mark recall points" },
+      { key: "describe", title: "2. Describe Drill", sub: "Describe · Outline · Define", desc: "Full descriptive sentences" },
+      { key: "explain", title: "3. Explain Drill", sub: "Explain (Cause → Impact)", desc: "'which means that / leading to'" },
+      { key: "compare", title: "4. Compare Drill", sub: "Compare · Distinguish", desc: "Use 'whereas' & 'both'" },
+      { key: "justify", title: "5. Discuss & Justify", sub: "Discuss · Justify", desc: "Balanced pros, cons & reasons" },
+      { key: "multicommand", title: "6. Multi & Ratios", sub: "Calculate · Identify & Justify", desc: "Ratios & multi-part questions" }
+    ];
+
+    const guide = DATA.commandWordGuides[state.drillCategory] || DATA.commandWordGuides.identify;
+    const questions = getDrillQuestions();
+    const safeIdx = questions.length ? Math.min(state.drillIndex, questions.length - 1) : 0;
+    const currentQ = questions[safeIdx];
+    const activeCatMeta = drillCats.find(c => c.key === state.drillCategory) || drillCats[0];
+
+    return `
+      <section class="section-panel">
+        <div class="drill-header-row">
+          <div>
+            <p class="kicker">SQA HIGHER COMMAND WORD DRILL HUB · ${DATA.questions.length} PAST-PAPER QUESTIONS</p>
+            <h2 style="margin-bottom:4px;">Targeted Command Word Drills — Instant Marking &amp; Feedback</h2>
+            <p style="margin:0;color:var(--text-secondary);font-size:13.5px;">
+              Tap any Higher command word below (<strong>Identify</strong>, <strong>Describe</strong>, <strong>Explain</strong>, <strong>Compare</strong>, <strong>Discuss &amp; Justify</strong>, or <strong>Multi-Command &amp; Ratios</strong>) to drill authentic Qualifications Scotland Higher questions right away.
+            </p>
+          </div>
+          <div class="drill-filter-bar">
+            <select id="drill-topic-select" aria-label="Filter drill by course area">
+              <option value="All topics" ${state.drillTopic === "All topics" ? "selected" : ""}>All 5 Course Areas</option>
+              ${Object.keys(DATA.courseAreas).map(t => `<option value="${escapeHtml(t)}" ${state.drillTopic === t ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+            </select>
+            <select id="drill-level-select" aria-label="Filter drill by difficulty level">
+              <option value="All levels" ${state.drillLevel === "All levels" ? "selected" : ""}>All Difficulty Levels (A/B/C)</option>
+              <option value="C" ${state.drillLevel === "C" ? "selected" : ""}>Level C — Support</option>
+              <option value="B" ${state.drillLevel === "B" ? "selected" : ""}>Level B — Standard Higher</option>
+              <option value="A" ${state.drillLevel === "A" ? "selected" : ""}>Level A — Challenge</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 6 COMMAND WORD DRILL BUTTONS (2-Column Mobile Grid / 6-Column Desktop) -->
+        <div class="drill-selector-grid">
+          ${drillCats.map(c => {
+            const isActive = state.drillCategory === c.key;
+            const count = DATA.questions.filter(q => getQuestionDrillCategory(q) === c.key).length;
+            const stat = analytics.commandStats.find(s => s.key === c.key);
+            const avgBadge = stat && stat.attempts > 0 ? `${stat.average}% avg · ${count} Qs` : `${count} SQA Qs`;
+            return `
+              <button type="button" class="drill-pill-card ${isActive ? "active" : ""}" data-drill-cat="${c.key}" aria-pressed="${isActive}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+                  <span class="badge ${isActive ? "badge-active-pill" : ""}">${escapeHtml(avgBadge)}</span>
+                  ${isActive ? `<span style="font-size:11px;font-weight:800;color:#ffffff;">✓ ACTIVE</span>` : ""}
+                </div>
+                <h4>${escapeHtml(c.title)}</h4>
+                <p><strong>${escapeHtml(c.sub)}</strong><span class="drill-desc-text"> · ${escapeHtml(c.desc)}</span></p>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="two-col-layout">
+          <div id="drill-question-card">
+            ${!currentQ ? `
+              <div class="question-card">
+                <p style="margin:0 0 10px 0;">No drill questions match that exact filter combination.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-reset-drill-filters">
+                  ↺ Reset Filters to Show All ${DATA.questions.filter(q => getQuestionDrillCategory(q) === state.drillCategory).length} ${escapeHtml(activeCatMeta.title)} Questions
+                </button>
+              </div>
+            ` : `
+              <!-- ACTIVE DRILL QUESTION CARD (Placed FIRST so mobile users see it immediately!) -->
+              <div class="question-card" style="border:2px solid var(--primary);box-shadow:var(--shadow-md);">
+                <!-- TOP QUICK-SWITCH BAR: Prev / Jump to Question Dropdown / Next -->
+                <div class="question-nav-bar">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-top-prev-drill">
+                    ← Prev
+                  </button>
+                  <select id="drill-question-jump" aria-label="Jump to drill question" style="flex:1;min-width:160px;font-weight:700;border-color:var(--primary);background:#eff6ff;">
+                    ${questions.map((qItem, qIdx) => `
+                      <option value="${qIdx}" ${qIdx === safeIdx ? "selected" : ""}>
+                        Q${qIdx + 1} of ${questions.length} · ${escapeHtml(String(qItem.sourceYear))} Q${escapeHtml(String(qItem.sourceQuestion).replace(/^Q/i, ""))} (${escapeHtml(qItem.subtopic)})
+                      </option>
+                    `).join("")}
+                  </select>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-top-next-drill">
+                    Next →
+                  </button>
+                </div>
+
+                <!-- COMPACT COMMAND WORD BLUEPRINT & YOUTUBE GUIDE TOGGLE BAR -->
+                <div style="margin:10px 0;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <div style="font-size:13px;">
+                      <strong style="color:#1d4ed8;">🎯 ${escapeHtml(guide.command.toUpperCase())} Rule:</strong>
+                      <span>${escapeHtml(guide.formula)}</span>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-drill-blueprint" style="background:#fff;">
+                        📖 ${state.drillShowBlueprint ? "Hide Example" : "Full-Mark Example"}
+                      </button>
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-drill-video" style="background:#fff;">
+                        ▶ ${state.drillShowVideo ? "Hide Video" : "YouTube Guide"}
+                      </button>
+                    </div>
+                  </div>
+
+                  ${state.drillShowBlueprint ? `
+                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #93c5fd;">
+                      <p style="margin:0 0 8px 0;font-size:13px;color:var(--text-secondary);">${escapeHtml(guide.rule)}</p>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:12.5px;">
+                        <div style="background:#dcfce7;border:1px solid #86efac;padding:9px;border-radius:8px;">
+                          <strong style="color:#15803d;">✓ Full-Mark Example (${escapeHtml(guide.examplePrompt)}):</strong>
+                          <div style="white-space:pre-line;margin-top:4px;">${escapeHtml(guide.goodAnswer)}</div>
+                        </div>
+                        <div style="background:#fee2e2;border:1px solid #fca5a5;padding:9px;border-radius:8px;">
+                          <strong style="color:#b91c1c;">✗ Common Mistake to Avoid:</strong>
+                          <div style="white-space:pre-line;margin-top:4px;">${escapeHtml(guide.badAnswer)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  ${state.drillShowVideo ? `
+                    <div class="video-card" style="margin-top:10px;margin-bottom:2px;">
+                      <div class="video-header">
+                        <h4>▶ ${escapeHtml(guide.videoTitle)}</h4>
+                        <a href="https://www.youtube.com/watch?v=${escapeHtml(guide.videoId)}" target="_blank" rel="noopener" class="btn btn-soft btn-sm">
+                          Open on YouTube ↗
+                        </a>
+                      </div>
+                      <div class="video-frame-wrap">
+                        <iframe
+                          src="https://www.youtube-nocookie.com/embed/${escapeHtml(guide.videoId)}"
+                          title="${escapeHtml(guide.videoTitle)}"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowfullscreen
+                        ></iframe>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+
+                <!-- QUESTION METADATA BADGES -->
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <span class="badge badge-primary">Command: ${escapeHtml(currentQ.primaryCommand.toUpperCase())}</span>
+                    <span class="badge" style="font-weight:700;">${currentQ.marks} ${currentQ.marks === 1 ? "mark" : "marks"}</span>
+                    <span class="badge">Level ${escapeHtml(currentQ.computedLevel || currentQ.level || "B")}</span>
+                    <span class="badge">${escapeHtml(currentQ.topic)} · ${escapeHtml(currentQ.subtopic)}</span>
+                    <span class="badge">SQA ${escapeHtml(String(currentQ.sourceYear))} · Q${escapeHtml(String(currentQ.sourceQuestion).replace(/^Q/i, ""))}</span>
+                  </div>
+                </div>
+
+                ${currentQ.paperUrl || currentQ.markingUrl ? `
+                  <div style="font-size:12.5px;margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;">
+                    ${currentQ.paperUrl ? `<a href="${escapeHtml(currentQ.paperUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">📄 Open SQA ${escapeHtml(String(currentQ.sourceYear))} paper ↗</a>` : ""}
+                    ${currentQ.markingUrl ? `<a href="${escapeHtml(currentQ.markingUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">✓ Official SQA marking instructions ↗</a>` : ""}
+                  </div>
+                ` : ""}
+
+                <h3 style="font-size:17.5px;margin:8px 0 12px 0;line-height:1.45;">
+                  ${escapeHtml(currentQ.text)}
+                </h3>
+
+                <label for="drill-answer-box" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px;">
+                  Your answer (aim for ${currentQ.marks} distinct ${currentQ.marks === 1 ? "point" : "points"}):
+                </label>
+                <textarea
+                  id="drill-answer-box"
+                  rows="4"
+                  placeholder="Write your SQA answer here using bullet points…"
+                >${escapeHtml(state.drillAnswer)}</textarea>
+
+                ${state.drillEmptyError ? `
+                  <div role="alert" style="margin-top:8px;padding:10px 12px;border-radius:8px;background:#fffbeb;border:1.5px solid #f59e0b;color:#b45309;font-size:13.5px;font-weight:600;">
+                    ${escapeHtml(state.drillEmptyError)}
+                  </div>
+                ` : ""}
+
+                <div class="drill-action-buttons">
+                  <button type="button" class="btn btn-primary" id="btn-mark-drill">
+                    ✓ Mark Straight Away
+                  </button>
+                  <button type="button" class="btn btn-outline" id="btn-drill-hint">
+                    💡 ${state.drillShowHint ? "Hide Hint" : "Show Hint"}
+                  </button>
+                  <button type="button" class="btn btn-outline" id="btn-drill-solution">
+                    👁 ${state.drillShowSolution ? "Hide Model Answer" : "SQA Model Answer"}
+                  </button>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-prev-drill" style="flex:1;">
+                    ← Previous Question
+                  </button>
+                  <button type="button" class="btn btn-soft btn-sm" id="btn-next-drill" style="flex:1;">
+                    Next Drill Question →
+                  </button>
+                </div>
+
+                ${state.drillShowHint ? `
+                  <div style="margin-top:12px;padding:12px;background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:8px;font-size:13.5px;">
+                    <strong>💡 SQA Hint:</strong> ${escapeHtml(currentQ.hint)}
+                    <div style="margin-top:4px;color:var(--text-secondary);"><strong>Marking Rule:</strong> ${escapeHtml(currentQ.markingRule)}</div>
+                  </div>
+                ` : ""}
+
+                ${state.drillShowSolution ? `
+                  <div style="margin-top:12px;padding:14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-size:13.5px;">
+                    <strong style="color:#15803d;display:block;margin-bottom:6px;">✓ Official SQA Model Answer &amp; Marking Points (${currentQ.marks} marks):</strong>
+                    <div style="white-space:pre-line;background:#ffffff;padding:10px 12px;border-radius:8px;border:1px solid #bbf7d0;margin-bottom:8px;">${escapeHtml(currentQ.solution || (currentQ.acceptedPoints || []).map(p => `• ${p} (1)`).join("\n"))}</div>
+                    <div style="font-size:12.5px;color:#166534;"><strong>SQA Marking Rule:</strong> ${escapeHtml(currentQ.markingRule)}</div>
+                  </div>
+                ` : ""}
+
+                ${renderFeedbackCard(state.drillResult, currentQ)}
+              </div>
+            `}
+          </div>
+
+          <!-- Right Sidebar: Live Command Word Mastery & Areas to Improve -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="side-card">
+              <h3 style="font-size:16px;margin-bottom:8px;">Command Word Mastery</h3>
+              <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px 0;">
+                Your live score across every SQA command word type. Tap any row to switch to that drill:
+              </p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${analytics.commandStats.map(c => {
+                  const pct = c.average ?? 0;
+                  const barColor = c.attempts === 0 ? "#cbd5e1" : pct >= 70 ? "#15803d" : pct >= 50 ? "#d97706" : "#b91c1c";
+                  const isCurrent = state.drillCategory === c.key;
+                  return `
+                    <button type="button" class="mastery-row-btn ${isCurrent ? "active" : ""}" data-drill-cat="${c.key}">
+                      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;width:100%;">
+                        <span>${isCurrent ? "▶ " : ""}${escapeHtml(c.label)}</span>
+                        <span>${c.attempts === 0 ? "Tap to drill →" : `${pct}% (${c.attempts})`}</span>
+                      </div>
+                      <div style="height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;width:100%;">
+                        <div style="height:100%;width:${c.attempts === 0 ? 0 : pct}%;background:${barColor};"></div>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h3 style="font-size:16px;margin-bottom:8px;">Areas to Improve (Tracked Automatically)</h3>
+              ${analytics.subtopicStats.length === 0 ? `
+                <p style="font-size:13px;color:var(--text-muted);margin:0;">
+                  Mark your first drill question and your weakest topics &amp; command words will appear here automatically.
+                </p>
+              ` : `
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  ${analytics.subtopicStats.slice(0, 4).map(s => `
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong style="font-size:13.5px;">${escapeHtml(s.subtopic)}</strong>
+                        <span class="badge ${s.average >= 70 ? "badge-success" : s.average >= 50 ? "badge-warning" : "badge-danger"}">
+                          ${s.average}% avg
+                        </span>
+                      </div>
+                      <p style="margin:3px 0 8px 0;font-size:12px;color:var(--text-muted);">
+                        ${escapeHtml(s.topic)} · ${s.attempts} ${s.attempts === 1 ? "attempt" : "attempts"}
+                      </p>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" data-open-lesson="${escapeHtml(s.topic)}||${escapeHtml(s.subtopic)}">
+                          Watch Video &amp; Notes
+                        </button>
+                        <button type="button" class="btn btn-soft btn-sm" data-drill-topic="${escapeHtml(s.topic)}">
+                          Drill Topic
+                        </button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderLessonsTab() {
+    const topicLessons = DATA.lessons.filter(l => l.topic === state.lessonTopic);
+    const activeLesson = topicLessons.find(l => l.title === state.lessonTitle) || topicLessons[0] || DATA.lessons[0];
+    const customVid = state.customVideos[activeLesson.title];
+    const videoId = customVid?.videoId || activeLesson.video?.videoId || "";
+    const videoTitle = customVid?.title || activeLesson.video?.title || activeLesson.title;
+    const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent("SQA Higher Business Management " + activeLesson.title)}`;
+
+    const defs = activeLesson.definitions || [];
+    const safeCardIdx = defs.length ? state.flashcardIdx % defs.length : 0;
+    const activeCard = defs[safeCardIdx];
+
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <p class="kicker">COURSE NOTES, FLASHCARDS & YOUTUBE VIDEO LESSONS</p>
+            <h2 style="margin-bottom:4px;">${DATA.lessons.length} Qualifications Scotland Higher Lessons with Matched YouTube Videos</h2>
+            <p style="margin:0;color:var(--text-secondary);font-size:14px;">
+              Select a course area and subtopic to watch the matched revision video, study catch-up notes, flip key-term flashcards, and test yourself.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" data-drill-topic="${escapeHtml(activeLesson.topic)}">
+              ⚡ Drill ${escapeHtml(activeLesson.topic)} Questions
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">
+              🖨 Print Catch-Up Notes
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Course Area Filter Buttons -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          ${Object.keys(DATA.courseAreas).map(topic => `
+            <button
+              type="button"
+              class="btn ${state.lessonTopic === topic ? "btn-primary" : "btn-outline"} btn-sm"
+              data-select-lesson-topic="${escapeHtml(topic)}"
+            >
+              ${escapeHtml(topic)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="lesson-layout">
+          <!-- Left Lesson Navigation -->
+          <aside class="side-card" style="display:flex;flex-direction:column;gap:6px;">
+            <strong style="font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">
+              ${escapeHtml(state.lessonTopic)} (${topicLessons.length} Lessons)
+            </strong>
+            ${topicLessons.map((l, idx) => `
+              <button
+                type="button"
+                class="btn ${activeLesson.title === l.title ? "btn-primary" : "btn-outline"}"
+                style="justify-content:flex-start;text-align:left;padding:9px 12px;font-size:13.5px;"
+                data-select-lesson-title="${escapeHtml(l.title)}"
+              >
+                <span>${idx + 1}. ${escapeHtml(l.title)}</span>
+              </button>
+            `).join("")}
+          </aside>
+
+          <!-- Main Lesson Content + Matched YouTube Video + Flashcards -->
+          <article class="question-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="badge badge-primary">${escapeHtml(activeLesson.topic)}</span>
+              <span class="badge">${defs.length} Key Terms · Video Lesson Included</span>
+            </div>
+
+            <h2 style="margin:8px 0 8px 0;font-size:22px;">${escapeHtml(activeLesson.title)}</h2>
+            <p style="font-size:15px;color:var(--text-secondary);margin-top:0;">
+              ${escapeHtml(activeLesson.overview)}
+            </p>
+
+            <!-- MATCHED YOUTUBE VIDEO PLAYER -->
+            <div class="video-card">
+              <div class="video-header">
+                <div>
+                  <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#93c5fd;font-weight:700;display:block;">
+                    MATCHED YOUTUBE REVISION VIDEO
+                  </span>
+                  <h4>▶ ${escapeHtml(videoTitle)}</h4>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${videoId ? `
+                    <a href="https://www.youtube.com/watch?v=${escapeHtml(videoId)}" target="_blank" rel="noopener" class="btn btn-soft btn-sm">
+                      Watch on YouTube ↗
+                    </a>
+                  ` : ""}
+                  <a href="https://www.youtube.com/results?search_query=Your+Business+Tutor+Higher+Business+Management+${encodeURIComponent(activeLesson.title)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="background:#1e3a8a;color:#fff;border-color:#1d4ed8;">
+                    Your Business Tutor (Higher) ↗
+                  </a>
+                </div>
+              </div>
+              ${videoId ? `
+                <div class="video-frame-wrap">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}"
+                    title="${escapeHtml(videoTitle)}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              ` : `
+                <div style="padding:20px 16px;background:linear-gradient(135deg,#172554 0%,#1e3a8a 100%);text-align:center;">
+                  <p style="margin:0 0 12px 0;color:#dbeafe;font-size:14px;">Watch Scottish Higher Business Management videos for <strong>${escapeHtml(activeLesson.title)}</strong>:</p>
+                  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <a href="https://www.youtube.com/@ScottishEducationalVideos/videos" target="_blank" rel="noopener" class="btn btn-primary btn-sm">▶ @ScottishEducationalVideos ↗</a>
+                    <a href="https://www.youtube.com/results?search_query=Your+Business+Tutor+Higher+Business+Management+${encodeURIComponent(activeLesson.title)}" target="_blank" rel="noopener" class="btn btn-soft btn-sm">▶ Your Business Tutor (Higher) ↗</a>
+                  </div>
+                </div>
+              `}
+              <div class="video-footer">
+                <span>${escapeHtml(activeLesson.video?.summary || "Watch this video alongside the key points below for missed classes or exam revision.")}</span>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;width:100%;">
+                  <a href="https://www.youtube.com/@ScottishEducationalVideos/videos" target="_blank" rel="noopener" style="color:#bfdbfe;font-weight:700;text-decoration:underline;">▶ @ScottishEducationalVideos ↗</a>
+                  <a href="https://www.youtube.com/results?search_query=Your+Business+Tutor+Higher+Business+Management+${encodeURIComponent(activeLesson.title)}" target="_blank" rel="noopener" style="color:#bfdbfe;font-weight:700;text-decoration:underline;">▶ Your Business Tutor (${escapeHtml(activeLesson.title)}) ↗</a>
+                </div>
+                ${isTeacherUser(state.user) ? `
+                  <div style="display:flex;gap:6px;align-items:center;width:100%;margin-top:6px;">
+                    <input type="text" id="custom-video-input" placeholder="Teacher: Paste any YouTube link or ID for this lesson…" style="flex:1;padding:6px 10px;font-size:12.5px;" />
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-save-custom-video" data-lesson-title="${escapeHtml(activeLesson.title)}">
+                      Set Lesson Video
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+
+            <!-- DETAILED CATCH-UP NOTES & KEY POINTS -->
+            <div style="margin-top:18px;">
+              <h3 style="font-size:17px;margin-bottom:8px;">Core Knowledge & Catch-Up Notes (For Revision & Missed Classes)</h3>
+              <ul class="point-list">
+                ${(activeLesson.points || []).map(pt => `<li style="margin-bottom:7px;">${escapeHtml(pt)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- WORKED BUSINESS EXAMPLE & EXAM TECHNIQUE -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px;">
+              <div class="side-card" style="background:var(--surface-tint);border-color:#bfdbfe;">
+                <strong style="color:var(--primary);display:block;margin-bottom:4px;">Scottish Business Example</strong>
+                <p style="margin:0;font-size:13.5px;">${escapeHtml(activeLesson.example)}</p>
+              </div>
+              <div class="side-card" style="background:var(--success-bg);border-color:var(--success-border);">
+                <strong style="color:var(--success);display:block;margin-bottom:4px;">SQA Exam Technique Tip</strong>
+                <p style="margin:0;font-size:13.5px;">${escapeHtml(activeLesson.examTip)}</p>
+              </div>
+            </div>
+
+            <!-- ADVANTAGES & DISADVANTAGES (EXTRAS) -->
+            ${activeLesson.extras ? `
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px;">
+                ${activeLesson.extras.benefits ? `
+                  <div class="side-card">
+                    <strong style="color:var(--success);">✓ Advantages / Benefits (with Business Impacts)</strong>
+                    <ul class="point-list" style="font-size:13.5px;">
+                      ${activeLesson.extras.benefits.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+                    </ul>
+                  </div>
+                ` : ""}
+                ${activeLesson.extras.limitations ? `
+                  <div class="side-card">
+                    <strong style="color:var(--danger);">✗ Disadvantages / Drawbacks (with Business Impacts)</strong>
+                    <ul class="point-list" style="font-size:13.5px;">
+                      ${activeLesson.extras.limitations.map(d => `<li>${escapeHtml(d)}</li>`).join("")}
+                    </ul>
+                  </div>
+                ` : ""}
+              </div>
+              ${activeLesson.extras.worked ? `
+                <div class="side-card" style="margin-top:12px;background:#fefce8;border-color:#fde047;">
+                  <strong>Worked Calculation / Example:</strong>
+                  <p style="margin:4px 0 0 0;font-size:13.5px;">${escapeHtml(activeLesson.extras.worked)}</p>
+                </div>
+              ` : ""}
+            ` : ""}
+
+            <!-- COMMON EXAM MISTAKES & MODEL SHORT ANSWER (Original Floot Sections) -->
+            ${(activeLesson.mistakes && activeLesson.mistakes.length) || activeLesson.model ? `
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px;">
+                ${activeLesson.mistakes && activeLesson.mistakes.length ? `
+                  <div class="side-card" style="background:#fff7ed;border-color:#fed7aa;">
+                    <strong style="color:#c2410c;display:block;margin-bottom:4px;">⚠️ Common Exam Mistakes to Avoid</strong>
+                    <ul class="point-list" style="font-size:13.5px;margin:0;">
+                      ${activeLesson.mistakes.map(m => `<li>${escapeHtml(m)}</li>`).join("")}
+                    </ul>
+                  </div>
+                ` : ""}
+                ${activeLesson.model ? `
+                  <div class="side-card" style="background:#f0fdf4;border-color:#bbf7d0;">
+                    <strong style="color:#15803d;display:block;margin-bottom:4px;">✓ Model Short Answer</strong>
+                    <p style="margin:0;font-size:13.5px;">${escapeHtml(activeLesson.model)}</p>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+
+            <!-- KEY TERMS & DEFINITIONS FULL GLOSSARY DISCLOSURE -->
+            ${defs.length ? `
+              <details style="margin-top:14px;padding:12px 14px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;">
+                <summary style="font-weight:700;cursor:pointer;font-size:14px;">📖 All Key Terms &amp; Definitions in This Lesson (${defs.length})</summary>
+                <div style="margin-top:10px;display:grid;gap:8px;">
+                  ${defs.map(d => `
+                    <div style="font-size:13.5px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;">
+                      <strong>${escapeHtml(d.term)}:</strong> ${escapeHtml(d.definition)}
+                    </div>
+                  `).join("")}
+                </div>
+              </details>
+            ` : ""}
+
+            <!-- INTERACTIVE KEY-TERM FLASHCARDS -->
+            ${activeCard ? `
+              <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  <h3 style="font-size:17px;margin:0;">Interactive Key-Term Flashcards (${safeCardIdx + 1} of ${defs.length})</h3>
+                  <span class="badge badge-warning">${state.reviseTerms.length} flagged for revision</span>
+                </div>
+
+                <div class="flashcard-box" id="flashcard-flip-box">
+                  <div>
+                    <span class="kicker">${state.flashcardFlipped ? "SQA DEFINITION (CLICK CARD TO FLIP)" : "KEY TERM (CLICK CARD TO REVEAL DEFINITION)"}</span>
+                    <h4 style="font-size:20px;margin:8px 0;">
+                      ${escapeHtml(state.flashcardFlipped ? activeCard.definition : activeCard.term)}
+                    </h4>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                    <span style="font-size:12.5px;color:var(--text-muted);">Click anywhere on card to flip</span>
+                    <div style="display:flex;gap:8px;">
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-card-need-revise">
+                        Flag "Need to revise"
+                      </button>
+                      <button type="button" class="btn btn-success btn-sm" id="btn-card-know-this">
+                        ✓ I know this
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+
+            <!-- SIMPLE LESSON TASKS & CHECK YOUR UNDERSTANDING (Original Floot Sections) -->
+            ${activeLesson.tasks && activeLesson.tasks.length ? `
+              <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+                <h3 style="font-size:17px;margin:0 0 10px 0;">✍️ Simple Lesson Tasks</h3>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  ${activeLesson.tasks.map((t, idx) => {
+                    const tKey = `${activeLesson.topic}|${activeLesson.title}|${idx}`;
+                    const tAns = state.lessonTaskAnswers[tKey] || "";
+                    const tRev = state.lessonTaskRevealed[tKey];
+                    return `
+                      <div class="side-card" style="background:#f8fafc;">
+                        <strong style="font-size:13.5px;color:#1d4ed8;">Task ${idx + 1}: ${escapeHtml(t.prompt)}</strong>
+                        <textarea rows="2" data-lesson-task-input="${escapeHtml(tKey)}" placeholder="Write your answer first…" style="margin-top:6px;">${escapeHtml(tAns)}</textarea>
+                        <div style="margin-top:6px;">
+                          <button type="button" class="btn btn-outline btn-sm" data-check-lesson-task="${escapeHtml(tKey)}">
+                            ${tRev ? "Hide Suggested Answer" : "Check Answer"}
+                          </button>
+                        </div>
+                        ${tRev ? `
+                          <div style="margin-top:8px;padding:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:13.5px;">
+                            <strong>Suggested answer:</strong> ${escapeHtml(t.answer)}
+                          </div>
+                        ` : ""}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${activeLesson.check && activeLesson.check.length ? `
+              <div style="margin-top:16px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);">
+                <h4 style="margin:0 0 8px 0;font-size:15px;">✅ Check Your Understanding</h4>
+                <ol style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.6;">
+                  ${activeLesson.check.map(c => `<li>${escapeHtml(c)}</li>`).join("")}
+                </ol>
+              </div>
+            ` : ""}
+          </article>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderMonthlyHomeworkSummaryTable(submissions) {
+    const months = DATA.homeworkMonths || [];
+    return `
+      <div class="data-table-wrap" style="margin-bottom:16px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Completed</th>
+              <th>Marks earned / total</th>
+              <th>Accuracy on submitted work</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${months.map(m => {
+              const mQs = DATA.homework.filter(h => h.month === m);
+              const doneQs = mQs.filter(h => submissions.some(s => s.questionId === h.id));
+              const earned = doneQs.reduce((sum, h) => {
+                const sub = submissions.find(s => s.questionId === h.id);
+                return sum + Math.max(0, Math.min(Number(sub?.marks) || 0, Number(sub?.marksAvailable) || h.marks, h.marks));
+              }, 0);
+              const subMax = doneQs.reduce((sum, h) => sum + h.marks, 0);
+              const totalMonthMax = mQs.reduce((sum, h) => sum + h.marks, 0);
+              const acc = subMax ? Math.min(100, Math.round((earned / subMax) * 100)) : null;
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(m)}</strong></td>
+                  <td>${doneQs.length}/${mQs.length}</td>
+                  <td><strong>${earned}/${totalMonthMax}</strong></td>
+                  <td>${acc === null ? `<span style="color:var(--text-muted);">Not submitted</span>` : `<span class="badge ${acc >= 70 ? "badge-success" : acc >= 50 ? "badge-warning" : "badge-danger"}">${acc}%</span>`}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderPracticeTab() {
+    const subtopics = ["All subtopics", ...(DATA.courseAreas[state.practiceTopic] || [])];
+    const allYears = ["All years", ...[...new Set(DATA.questions.filter(q => q.topic === state.practiceTopic).map(q => String(q.sourceYear)))].sort()];
+    const questions = getPracticeQuestions();
+    const safeIdx = questions.length ? Math.min(state.practiceIdx, questions.length - 1) : 0;
+    const currentQ = questions[safeIdx];
+    const matchingLesson = currentQ
+      ? DATA.lessons.find(l => l.topic === currentQ.topic && (l.title.toLowerCase() === (currentQ.subtopic || "").toLowerCase() || l.title.toLowerCase().includes((currentQ.subtopic || "").toLowerCase().split(" ")[0]))) || DATA.lessons.find(l => l.topic === currentQ.topic)
+      : null;
+
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <p class="kicker">TOPIC-ORGANISED SQA PAST-PAPER PRACTICE (2018–2026)</p>
+            <h2 style="margin-bottom:4px;">Past-Paper &amp; Exam-Style Questions by Topic, Year &amp; Level</h2>
+            <p style="margin:0;color:var(--text-secondary);font-size:14px;">
+              Filter by course area, subtopic, past paper year, and difficulty level (<strong>A — Challenge</strong>, <strong>B — Standard</strong>, <strong>C — Support</strong>).
+            </p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:16px;">
+          <div>
+            <label style="font-size:12.5px;font-weight:600;">Course Area</label>
+            <select id="prac-topic-select">
+              ${Object.keys(DATA.courseAreas).map(t => `<option value="${escapeHtml(t)}" ${state.practiceTopic === t ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px;font-weight:600;">Subtopic</label>
+            <select id="prac-subtopic-select">
+              ${subtopics.map(s => `<option value="${escapeHtml(s)}" ${state.practiceSubtopic === s ? "selected" : ""}>${escapeHtml(s)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px;font-weight:600;">Past Paper Year</label>
+            <select id="prac-year-select">
+              ${allYears.map(y => `<option value="${escapeHtml(y)}" ${state.practiceYear === y ? "selected" : ""}>${escapeHtml(y === "All years" ? "All available years" : y)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px;font-weight:600;">Difficulty Level</label>
+            <select id="prac-level-select">
+              <option value="C" ${state.practiceLevel === "C" ? "selected" : ""}>Level C — Support</option>
+              <option value="B" ${state.practiceLevel === "B" ? "selected" : ""}>Level B — Standard</option>
+              <option value="A" ${state.practiceLevel === "A" ? "selected" : ""}>Level A — Challenge</option>
+            </select>
+          </div>
+        </div>
+
+        ${!currentQ ? `
+          <div class="question-card">
+            <p>No questions in this exact level/subtopic/year filter. Try switching Difficulty Level (A, B, or C), Year ("All available years"), or selecting "All subtopics".</p>
+          </div>
+        ` : `
+          <div class="question-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-primary">Command word: ${escapeHtml(currentQ.primaryCommand.toUpperCase())}</span>
+                <span class="badge">${currentQ.marks} ${currentQ.marks === 1 ? "mark" : "marks"}</span>
+                <span class="badge">Level ${escapeHtml(currentQ.computedLevel || currentQ.level)}</span>
+                <span class="badge">${escapeHtml(currentQ.subtopic)}</span>
+                <span class="badge">Adapted practice · ${escapeHtml(String(currentQ.sourceYear))} · Q${escapeHtml(currentQ.sourceQuestion)}</span>
+              </div>
+              <span style="font-size:13px;font-weight:600;color:var(--text-muted);">
+                Question ${safeIdx + 1} of ${questions.length}
+              </span>
+            </div>
+
+            ${currentQ.paperUrl || currentQ.markingUrl ? `
+              <div style="font-size:12.5px;margin-bottom:8px;">
+                ${currentQ.paperUrl ? `<a href="${escapeHtml(currentQ.paperUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">Open original SQA paper ↗</a>` : ""}
+                ${currentQ.paperUrl && currentQ.markingUrl ? " · " : ""}
+                ${currentQ.markingUrl ? `<a href="${escapeHtml(currentQ.markingUrl)}" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">Open official SQA marking instructions ↗</a>` : ""}
+              </div>
+            ` : ""}
+
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:8px 0 12px 0;"><h3 style="font-size:18px;margin:0;flex:1;">${escapeHtml(currentQ.text)}</h3><button type="button" class="btn btn-outline btn-sm" data-read-text="${escapeHtml(currentQ.text)}" title="Read question aloud">🔊 Read</button></div>
+
+            <textarea
+              id="prac-answer-box"
+              rows="5"
+              placeholder="Type your own SQA exam answer here…"
+            >${escapeHtml(state.practiceAnswer)}</textarea>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btn-mark-prac">
+                  ✓ Submit Answer (SQA Auto-Marker)
+                </button>
+                <button type="button" class="btn btn-outline" id="btn-prac-hint">
+                  ${state.practiceHint ? "Hide Hint" : "💡 Give me a hint"}
+                </button>
+                <button type="button" class="btn btn-outline" id="btn-prac-catchup">
+                  ${state.practiceCatchup ? "Close catch-up lesson" : "📖 Catch up on this lesson"}
+                </button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-prac">
+                  ← Previous
+                </button>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-next-prac">
+                  Another Question →
+                </button>
+              </div>
+            </div>
+
+            ${state.practiceEmptyError ? `
+              <div style="margin-top:10px;padding:10px 12px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;font-size:13.5px;font-weight:600;">
+                ${escapeHtml(state.practiceEmptyError)}
+              </div>
+            ` : ""}
+
+            ${state.practiceHint ? `
+              <div style="margin-top:12px;padding:12px;background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:8px;font-size:13.5px;">
+                <strong>Hint:</strong> ${escapeHtml(currentQ.hint)}
+              </div>
+            ` : ""}
+
+            ${state.practiceCatchup && matchingLesson ? `
+              <div style="margin-top:14px;padding:16px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;">
+                <span class="kicker">CATCH-UP MINI LESSON</span>
+                <h4 style="margin:4px 0 6px 0;font-size:17px;">${escapeHtml(matchingLesson.title)}</h4>
+                <p style="margin:0 0 10px 0;font-size:13.5px;color:var(--text-secondary);">${escapeHtml(matchingLesson.overview)}</p>
+                <strong style="font-size:13px;">What you need to know:</strong>
+                <ul class="point-list" style="font-size:13px;margin-top:4px;">
+                  ${(matchingLesson.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}
+                </ul>
+                ${matchingLesson.example ? `<div style="margin-top:8px;font-size:13px;"><strong>Worked example:</strong> ${escapeHtml(matchingLesson.example)}</div>` : ""}
+                ${matchingLesson.examTip ? `<div style="margin-top:6px;font-size:13px;color:#1d4ed8;"><strong>Exam technique:</strong> ${escapeHtml(matchingLesson.examTip)}</div>` : ""}
+              </div>
+            ` : ""}
+
+            ${renderFeedbackCard(state.practiceResult, currentQ)}
+          </div>
+        `}
+      </section>
+    `;
+  }
+
+  function renderCasesTab() {
+    const activeCase = DATA.caseStudies.find(c => c.id === state.activeCaseId) || DATA.caseStudies[0];
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <p class="kicker">SQA-STYLE CASE STUDY PRACTICE</p>
+            <h2 style="margin-bottom:4px;">Apply Knowledge to a Business Scenario</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Original 30-mark Section 1 scenarios aligned to 2026–27 Qualifications Scotland Higher content, financial exhibits, and command words.</p>
+          </div>
+          <span class="badge badge-primary">${DATA.caseStudies.length} Case Study Sets</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          ${DATA.caseStudies.map(c => `
+            <button
+              type="button"
+              class="btn ${activeCase.id === c.id ? "btn-primary" : "btn-outline"} btn-sm"
+              data-select-case="${escapeHtml(c.id)}"
+            >
+              ${escapeHtml(c.title)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="side-card" style="margin-bottom:16px;background:var(--surface-tint);border-color:#bfdbfe;">
+          <span class="badge badge-primary">${escapeHtml(activeCase.focus)}</span>
+          <h3 style="margin:8px 0 6px 0;">${escapeHtml(activeCase.title)}</h3>
+          <p style="margin:0;font-size:14.5px;line-height:1.6;white-space:pre-line;">${escapeHtml(activeCase.scenario)}</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${(activeCase.questions || []).map((q, idx) => {
+            const key = `${activeCase.id}-${idx}`;
+            const res = state.caseResults[key];
+            const qText = q.text || q.q || "";
+            const qGuidance = q.guidance || q.points || [];
+            const myCaseAttempts = state.caseAttempts.filter(c => c.caseId === activeCase.id && c.questionIndex === idx && (c.userId === state.user?.userId || c.userName?.toLowerCase() === state.user?.name?.toLowerCase()));
+            return `
+              <div class="question-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                  <strong style="font-size:16px;">${idx + 1}. ${escapeHtml(qText)}</strong>
+                  <span class="badge badge-primary">${q.marks} marks</span>
+                </div>
+                ${q.hint ? `
+                  <div style="margin-bottom:8px;">
+                    <button type="button" class="btn btn-outline btn-sm" data-case-hint="${escapeHtml(key)}">
+                      ${state.caseHints?.[key] ? "Hide hint" : "💡 Give me a hint"}
+                    </button>
+                    ${state.caseHints?.[key] ? `
+                      <div style="margin-top:6px;padding:10px;background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:8px;font-size:13px;">
+                        <strong>Hint:</strong> ${escapeHtml(q.hint)}
+                      </div>
+                    ` : ""}
+                  </div>
+                ` : ""}
+                <textarea
+                  rows="4"
+                  data-case-input="${escapeHtml(key)}"
+                  placeholder="Type your case-study answer linked to ${escapeHtml(activeCase.title)}…"
+                >${escapeHtml(state.caseAnswers[key] || "")}</textarea>
+                <div style="margin-top:8px;">
+                  <button type="button" class="btn btn-primary btn-sm" data-mark-case="${escapeHtml(activeCase.id)}||${idx}">
+                    ✓ ${myCaseAttempts.length ? "Submit Another Attempt" : "Mark This Attempt"}
+                  </button>
+                </div>
+                ${state.caseEmptyErrors?.[key] ? `
+                  <div style="margin-top:8px;padding:8px 10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;font-size:13px;font-weight:600;">
+                    ${escapeHtml(state.caseEmptyErrors[key])}
+                  </div>
+                ` : ""}
+                ${renderFeedbackCard(res, { marks: q.marks, acceptedPoints: qGuidance, solution: q.solution || qGuidance.map(g => `• ${g} (1)`).join("\n") })}
+                ${myCaseAttempts.length > 0 ? `
+                  <details style="margin-top:10px;padding:10px;background:#f8fafc;border-radius:8px;border:1px solid var(--border);font-size:13px;">
+                    <summary style="font-weight:700;cursor:pointer;">Attempt history (${myCaseAttempts.length})</summary>
+                    <div style="margin-top:8px;display:grid;gap:8px;">
+                      ${myCaseAttempts.map((att, i) => `
+                        <div style="padding-bottom:6px;border-bottom:1px solid #e2e8f0;">
+                          <strong>Attempt ${myCaseAttempts.length - i}: ${att.marks}/${att.marksAvailable}</strong>
+                          <small style="color:var(--text-muted);margin-left:8px;">${escapeHtml(att.createdAt)}</small>
+                          <div style="margin-top:2px;">${escapeHtml(att.answer)}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </details>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderHomeworkTab() {
+    const subs = getUserHwSubmissions();
+    const monthQuestions = DATA.homework.filter(h => h.month === state.activeHwMonth);
+    const monthTotalMarks = monthQuestions.reduce((s, h) => s + (Number(h.marks) || 0), 0);
+    const monthDeadline = monthQuestions[0]?.deadline || "";
+
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div>
+            <p class="kicker">HOMEWORK BOOKLET 2026–27</p>
+            <h2 style="margin-bottom:4px;">Monthly Homework — Self Marking</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Complete the 35 progressive Higher Business Management monthly homework questions (Oct 2026 – Apr 2027). Answer from memory, submit each response, and review instant Qualifications Scotland model answers.</p>
+          </div>
+          <span class="badge badge-primary">${DATA.homework.length} questions · ${DATA.homework.reduce((s, h) => s + (Number(h.marks) || 0), 0)} marks</span>
+        </div>
+
+        ${renderMonthlyHomeworkSummaryTable(subs)}
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          ${DATA.homeworkMonths.map(m => `
+            <button
+              type="button"
+              class="btn ${state.activeHwMonth === m ? "btn-primary" : "btn-outline"} btn-sm"
+              data-select-hw-month="${escapeHtml(m)}"
+            >
+              ${escapeHtml(m)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;font-size:13.5px;">
+          <strong>${escapeHtml(state.activeHwMonth)}</strong>
+          <span>Deadline: <strong>${escapeHtml(monthDeadline)}</strong></span>
+          <span>Total: <strong>${monthTotalMarks} marks</strong></span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${monthQuestions.map(hw => {
+            const existingSub = subs.find(s => s.questionId === hw.id);
+            const ans = existingSub ? existingSub.answer : (state.hwAnswers[hw.id] || "");
+            const qText = hw.text || hw.question || "";
+            const qAccepted = hw.acceptedPoints || hw.points || [];
+            const res = state.hwResults[hw.id] || (existingSub ? {
+              marks: existingSub.marks,
+              maxMarks: existingSub.marksAvailable || hw.marks,
+              percentage: existingSub.percentage,
+              feedback: existingSub.feedback,
+              commandPassed: true,
+              awardedPoints: existingSub.awardedPoints || [],
+              improvements: existingSub.improvements || [],
+              modelAnswer: hw.solution || qAccepted.map(p => `• ${p} (1)`).join("\n")
+            } : null);
+
+            return `
+              <div class="question-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                  <div>
+                    <span class="badge badge-primary">QUESTION ${hw.number} · ${escapeHtml(hw.topic)}</span>
+                    <span class="badge">${hw.marks} marks</span>
+                    ${hw.year || hw.ref ? `<span class="badge">${escapeHtml(String(hw.year || ""))} ${escapeHtml(hw.ref || "")} ${hw.slide ? `· Slide ${hw.slide}` : ""}</span>` : ""}
+                  </div>
+                  ${existingSub ? `<span class="badge badge-success">✓ Submitted — Answer Locked (${existingSub.marks}/${hw.marks})</span>` : ""}
+                </div>
+                <h4 style="margin:8px 0;font-size:16.5px;">${escapeHtml(qText)}</h4>
+                ${hw.context ? `
+                  <div class="side-card" style="margin-bottom:10px;background:var(--surface-tint);border-color:#bfdbfe;font-size:13.5px;">
+                    <strong>Case study extract:</strong>
+                    <p style="margin:4px 0 0 0;">${escapeHtml(hw.context)}</p>
+                  </div>
+                ` : ""}
+                ${qText.startsWith("Draw and label") ? `
+                  <p style="font-size:12.5px;color:#b45309;background:#fffbeb;padding:8px 10px;border-radius:8px;border:1px solid #fde68a;">
+                    Draw the diagram on paper first. Type the features and labels you included for an indicative online checklist, then ask your teacher to check the actual drawing.
+                  </p>
+                ` : ""}
+                <textarea
+                  rows="4"
+                  data-hw-input="${escapeHtml(hw.id)}"
+                  ${existingSub ? "disabled" : ""}
+                  placeholder="Type your homework answer here…"
+                >${escapeHtml(ans)}</textarea>
+                ${!existingSub ? `
+                  <div style="margin-top:8px;">
+                    <button type="button" class="btn btn-primary btn-sm" data-submit-hw="${escapeHtml(hw.id)}">
+                      ✓ Mark My Homework
+                    </button>
+                  </div>
+                  ${state.hwEmptyErrors?.[hw.id] ? `
+                    <div style="margin-top:8px;padding:8px 10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;font-size:13px;font-weight:600;">
+                      ${escapeHtml(state.hwEmptyErrors[hw.id])}
+                    </div>
+                  ` : ""}
+                ` : ""}
+                ${renderFeedbackCard(res, { marks: hw.marks, acceptedPoints: qAccepted, markingRule: hw.markingRule, solution: hw.solution || qAccepted.map(p => `• ${p} (1)`).join("\n") })}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderProgressTab(analytics) {
+    const myAttempts = getUserAttempts();
+    const myHw = getUserHwSubmissions();
+    return `
+      <section class="section-panel">
+        <p class="kicker">YOUR PROGRESS</p>
+        <h2 style="margin-bottom:6px;">See Where You Are Improving</h2>
+
+        <div class="dashboard-top-grid" style="margin-bottom:18px;">
+          <div class="stat-card">
+            <span class="kicker">OVERALL PRACTICE AVERAGE</span>
+            <h3 style="font-size:28px;margin:4px 0;">${analytics.avgPct}%</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">Across ${analytics.totalAttempts} marked practice &amp; drill attempts</p>
+          </div>
+          <div class="stat-card">
+            <span class="kicker">WEAKEST COMMAND WORD</span>
+            <h3 style="font-size:20px;margin:4px 0;">
+              ${analytics.weakestCommands[0] ? `${escapeHtml(analytics.weakestCommands[0].label)} (${analytics.weakestCommands[0].average}%)` : "Complete a drill to diagnose"}
+            </h3>
+            ${analytics.weakestCommands[0] ? `
+              <button type="button" class="btn btn-primary btn-sm" data-goto-drill="${analytics.weakestCommands[0].key}">
+                Practise ${escapeHtml(analytics.weakestCommands[0].label)} Drill Now
+              </button>
+            ` : ""}
+          </div>
+          <div class="stat-card">
+            <span class="kicker">WEAKEST SUBTOPIC</span>
+            <h3 style="font-size:20px;margin:4px 0;">
+              ${analytics.subtopicStats[0] ? `${escapeHtml(analytics.subtopicStats[0].subtopic)} (${analytics.subtopicStats[0].average}%)` : "No weak subtopics yet"}
+            </h3>
+            ${analytics.subtopicStats[0] ? `
+              <button type="button" class="btn btn-outline btn-sm" data-open-lesson="${escapeHtml(analytics.subtopicStats[0].topic)}||${escapeHtml(analytics.subtopicStats[0].subtopic)}">
+                Open Video &amp; Lesson Notes
+              </button>
+            ` : ""}
+          </div>
+        </div>
+
+        <h3 style="font-size:17px;margin-bottom:8px;">Homework Marks by Month</h3>
+        ${renderMonthlyHomeworkSummaryTable(myHw)}
+
+        <h3 style="font-size:17px;margin-bottom:8px;">Course Areas Progress</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:20px;">
+          ${Object.keys(DATA.courseAreas).map(topic => {
+            const tAtt = myAttempts.filter(a => a.topic === topic);
+            const tAvg = tAtt.length ? Math.round(tAtt.reduce((s, a) => s + (Number(a.percentage) || 0), 0) / tAtt.length) : 0;
+            return `
+              <div class="side-card" style="padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:14px;">${escapeHtml(topic)}</strong>
+                  <span class="badge ${tAtt.length ? (tAvg >= 75 ? "badge-success" : tAvg >= 55 ? "badge-warning" : "badge-danger") : ""}">${tAtt.length ? tAvg + "%" : "Not started"}</span>
+                </div>
+                <div style="height:8px;border-radius:6px;background:#e2e8f0;overflow:hidden;margin-bottom:6px;">
+                  <div style="height:100%;width:${tAvg}%;background:#1d4ed8;"></div>
+                </div>
+                <small style="color:var(--text-muted);">${tAtt.length ? (tAvg < 60 ? "Priority for practice" : tAvg >= 80 ? "Strong area" : "Keep practising") : "Choose this topic to begin"}</small>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <h3 style="font-size:17px;margin-bottom:8px;">Recent Marked Answers (${myAttempts.length})</h3>
+        ${myAttempts.length === 0 ? `<p style="color:var(--text-muted);">No attempts recorded yet.</p>` : `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Topic &amp; Subtopic</th>
+                  <th>Command Word</th>
+                  <th>Score</th>
+                  <th>Your Answer &amp; Feedback</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myAttempts.slice(0, 25).map(a => `
+                  <tr>
+                    <td><strong>${escapeHtml(a.subtopic || a.topic)}</strong><br/><small style="color:var(--text-muted);">${escapeHtml(a.topic)}</small></td>
+                    <td><span class="badge badge-primary">${escapeHtml((a.primaryCommand || "describe").toUpperCase())}</span></td>
+                    <td><strong>${a.marks}/${a.marksAvailable}</strong> (${a.percentage}%)</td>
+                    <td>
+                      <div style="font-size:13px;"><strong>Answer:</strong> ${escapeHtml(a.answer)}</div>
+                      ${a.improvements?.length ? `<div style="font-size:12.5px;color:var(--warning);margin-top:3px;"><strong>To improve:</strong> ${escapeHtml(a.improvements[0])}</div>` : ""}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </section>
+    `;
+  }
+
+  function renderTeacherTab() {
+    const visibleClasses = getVisibleClassesForTeacher();
+    const visibleClassCodes = new Set(visibleClasses.map(c => String(c.code || "").toUpperCase()));
+    const isOwnerTeacher = Boolean(
+      state.user?.owner ||
+      state.user?.role === "admin" ||
+      (state.user?.name || "").toLowerCase().includes("straub")
+    );
+    const teacherScopedPupils = isOwnerTeacher || (state.user?.assignedClasses || []).includes("ALL")
+      ? state.pupils
+      : state.pupils.filter(p => visibleClassCodes.has(String(p.classCode || "").toUpperCase()));
+
+    const searchQuery = (state.teacherSearchQuery || "").trim().toLowerCase();
+    const classFilteredPupils = teacherScopedPupils.filter(p => {
+      if (state.teacherClassFilter === "ALL") return true;
+      const f = String(state.teacherClassFilter || "").toUpperCase();
+      const pc = String(p.classCode || "").toUpperCase();
+      const pn = String(p.className || "").toUpperCase();
+      return pc === f || pn === f || pc.startsWith(f) || f.startsWith(pc) || pn.includes(f);
+    });
+    const filteredPupils = classFilteredPupils.filter(p =>
+      !searchQuery || p.name?.toLowerCase().includes(searchQuery) || p.classCode?.toLowerCase().includes(searchQuery)
+    );
+
+    const totalHwQuestions = DATA.homework.length || 35;
+
+    // Enrich each pupil record with their exact practice, homework, and case study metrics (matching original Floot uu() dashboard)
+    const enrichedPupils = filteredPupils.map(p => {
+      const pAtt = state.attempts.filter(a => a.userId === p.userId || (a.userName?.toLowerCase() === p.name.toLowerCase()));
+      const pHw = state.homeworkSubmissions.filter(s => s.userId === p.userId || (s.userName?.toLowerCase() === p.name.toLowerCase()));
+      const pCs = state.caseAttempts.filter(c => c.userId === p.userId || (c.userName?.toLowerCase() === p.name.toLowerCase()));
+      const avg = pAtt.length ? Math.round(pAtt.reduce((x, y) => x + (Number(y.percentage) || 0), 0) / pAtt.length) : (p.practiceAverage ?? null);
+      const hwEarned = pHw.reduce((x, y) => x + Math.max(0, Math.min(Number(y.marks) || 0, Number(y.marksAvailable) || 0)), 0);
+      const hwAvail = pHw.reduce((x, y) => x + (Number(y.marksAvailable) || 0), 0);
+      const hwAvg = hwAvail > 0 ? Math.round((hwEarned / hwAvail) * 100) : (pHw.length ? Math.round(pHw.reduce((x, y) => x + (Number(y.percentage) || 0), 0) / pHw.length) : (p.homeworkAverage ?? null));
+      const caseBest = pCs.length ? Math.max(...pCs.map(c => Math.round(((Number(c.marks) || 0) / Math.max(1, Number(c.marksAvailable) || 1)) * 100))) : null;
+      const caseLatest = pCs.length ? Math.round(((Number(pCs[0].marks) || 0) / Math.max(1, Number(pCs[0].marksAvailable) || 1)) * 100) : null;
+      const weakest = [...pAtt].sort((a, b) => a.percentage - b.percentage)[0];
+      const weakSub = weakest ? (weakest.subtopic || weakest.topic) : (p.weakestSubtopic || "—");
+      const weakCmd = weakest ? (weakest.primaryCommand || "describe") : (p.weakestCommand || "—");
+      const lastAct = p.lastActiveAt || p.lastActivity || (pAtt[0]?.createdAt ? pAtt[0].createdAt : (pHw[0]?.submittedAt || "Not started"));
+      return {
+        ...p,
+        pAtt,
+        pHw,
+        pCs,
+        avg,
+        hwAvg,
+        caseBest,
+        caseLatest,
+        weakSub,
+        weakCmd,
+        lastAct
+      };
+    });
+
+    const allFilteredAttempts = enrichedPupils.flatMap(p => p.pAtt);
+    const avgPracticeAll = allFilteredAttempts.length
+      ? Math.round(allFilteredAttempts.reduce((s, a) => s + (Number(a.percentage) || 0), 0) / allFilteredAttempts.length)
+      : 0;
+    const totalHwCount = enrichedPupils.reduce((s, p) => s + p.pHw.length, 0);
+    const totalCsCount = enrichedPupils.reduce((s, p) => s + p.pCs.length, 0);
+    const below50Count = enrichedPupils.filter(p => p.avg !== null && p.avg < 50).length;
+    const notStartedCount = enrichedPupils.filter(p => p.pAtt.length === 0 && p.pHw.length === 0 && p.pCs.length === 0 && !p.practiceAttempts).length;
+
+    const inspectedPupil = state.selectedPupilInspect && state.selectedPupilInspect !== "ALL"
+      ? enrichedPupils.find(p => p.userId === state.selectedPupilInspect || p.name === state.selectedPupilInspect) ||
+        (() => {
+          const rawP = state.pupils.find(p => p.userId === state.selectedPupilInspect || p.name === state.selectedPupilInspect);
+          if (!rawP) return null;
+          const pAtt = state.attempts.filter(a => a.userId === rawP.userId || a.userName?.toLowerCase() === rawP.name.toLowerCase());
+          const pHw = state.homeworkSubmissions.filter(s => s.userId === rawP.userId || s.userName?.toLowerCase() === rawP.name.toLowerCase());
+          const pCs = state.caseAttempts.filter(c => c.userId === rawP.userId || c.userName?.toLowerCase() === rawP.name.toLowerCase());
+          const avg = pAtt.length ? Math.round(pAtt.reduce((x, y) => x + (Number(y.percentage) || 0), 0) / pAtt.length) : (rawP.practiceAverage ?? null);
+          const hwAvg = pHw.length ? Math.round(pHw.reduce((x, y) => x + (Number(y.percentage) || 0), 0) / pHw.length) : (rawP.homeworkAverage ?? null);
+          return { ...rawP, pAtt, pHw, pCs, avg, hwAvg, caseBest: null, weakSub: rawP.weakestSubtopic || "—", weakCmd: rawP.weakestCommand || "—" };
+        })()
+      : null;
+
+    return `
+      <section class="section-panel">
+        <!-- ORIGINAL FLOOT TEACHER DASHBOARD HEADER & CONTROLS -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <p class="kicker">TEACHER DASHBOARD · SIGNED IN AS ${escapeHtml((state.user?.name || "Mrs Straub").toUpperCase())}</p>
+            <h2 style="margin-bottom:4px;">${isOwnerTeacher ? "Teacher dashboard — class and pupil records" : `${escapeHtml(state.user?.name || "Teacher")}'s Class Dashboard`}</h2>
+            <p style="margin:0;color:var(--text-secondary);font-size:13.5px;">
+              ${isOwnerTeacher
+                ? "Each pupil appears once, linked to their signed-in account. Choose a class, then select a pupil from the dropdown (or click their name in the table) to inspect every saved answer, practice mark, and monthly homework result."
+                : `Showing only your allocated &amp; added classes: <strong>${visibleClasses.map(c => escapeHtml(c.name)).join(", ") || "None yet"}</strong>. Select a pupil to inspect their saved answers, practice marks, and monthly homework.`}
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-sync-cloud-now" style="border-color:#16a34a;color:#15803d;font-weight:700;">
+              🔄 Refresh Live Scores${state.cloudLastSynced ? ` (☁️ ${state.cloudPupilCount ?? 0} synced · ${escapeHtml(state.cloudLastSynced)})` : ""}
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('manage-classes-teachers-panel')?.scrollIntoView({behavior:'smooth'})" style="border-color:#1d4ed8;color:#1e40af;font-weight:700;">
+              ${isOwnerTeacher ? "🏫 Manage Classes &amp; Teachers" : "🏫 My Classes (+ Add Class)"}
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-export-csv">
+              ⬇ Download selected class report (CSV)
+            </button>
+          </div>
+        </div>
+        ${state.cloudSyncError ? `
+          <div style="margin-bottom:12px;padding:10px 14px;border-radius:10px;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;font-size:13px;font-weight:700;">
+            ⚠️ ${escapeHtml(state.cloudSyncError)}
+          </div>
+        ` : ""}
+
+        <!-- CLASS & PUPIL DROPDOWN SELECTORS (Exact Original Floot Controls + Search) -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;padding:14px;background:#f8fafc;border-radius:12px;border:1px solid var(--border);">
+          <div style="min-width:200px;flex:1;">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Class</label>
+            <select id="teacher-class-filter" style="width:100%;padding:9px 11px;">
+              <option value="ALL" ${state.teacherClassFilter === "ALL" ? "selected" : ""}>All my classes (${teacherScopedPupils.length} pupils)</option>
+              ${visibleClasses.map(c => `<option value="${escapeHtml(c.code)}" ${state.teacherClassFilter === c.code ? "selected" : ""}>${escapeHtml(c.name)} (Code: ${escapeHtml(c.code)})</option>`).join("")}
+            </select>
+          </div>
+          <div style="min-width:240px;flex:1.5;">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Pupil (Select to inspect all saved answers &amp; homework marks)</label>
+            <select id="teacher-pupil-select" style="width:100%;padding:9px 11px;border-color:#1d4ed8;font-weight:600;">
+              <option value="ALL" ${!inspectedPupil ? "selected" : ""}>All pupils — Select a pupil to inspect individual answers…</option>
+              ${classFilteredPupils.map(p => `<option value="${escapeHtml(p.userId)}" ${inspectedPupil?.userId === p.userId ? "selected" : ""}>${escapeHtml(p.name)} — ${escapeHtml(p.className || p.classCode)} (${escapeHtml(p.classCode)})</option>`).join("")}
+            </select>
+          </div>
+          <div style="min-width:200px;flex:1;">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Search Pupil Name</label>
+            <input
+              type="text"
+              id="teacher-pupil-search"
+              placeholder="🔍 Type pupil name..."
+              value="${escapeHtml(state.teacherSearchQuery || "")}"
+              style="width:100%;padding:9px 11px;font-size:13.5px;"
+            />
+          </div>
+        </div>
+
+        <!-- CLASS OVERVIEW STATUS BANNER & SUMMARY METRICS (Original Floot Layout) -->
+        <div role="status" style="padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;margin-bottom:12px;font-size:13.5px;">
+          <strong>Class overview:</strong> ${below50Count} pupil${below50Count === 1 ? "" : "s"} currently average below 50% on practice questions; ${notStartedCount} pupil${notStartedCount === 1 ? " has" : "s have"} not started. These are indicators for teacher review, not predictions of exam grades.
+        </div>
+
+        <div style="display:flex;gap:24px;flex-wrap:wrap;padding:12px 16px;background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;margin-bottom:18px;font-size:14px;">
+          <strong>👥 ${enrichedPupils.length} pupils</strong>
+          <strong>📝 ${allFilteredAttempts.length} practice attempts</strong>
+          <strong>📊 ${allFilteredAttempts.length ? avgPracticeAll + "%" : "—"} practice average</strong>
+          <strong>📅 ${totalHwCount} homework submissions</strong>
+          <strong>🏢 ${totalCsCount} case attempts</strong>
+        </div>
+
+        ${inspectedPupil ? `
+          <!-- INDIVIDUAL PUPIL FULL RECORD (Exact Original Floot Pupil Inspector + Monthly Homework Table + Expandable Answers) -->
+          <div style="margin-bottom:24px;padding:20px;border-radius:14px;background:#eff6ff;border:2px solid #1d4ed8;box-shadow:0 6px 20px rgba(15,118,110,0.12);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div>
+                <span class="badge badge-primary" style="margin-bottom:4px;">INDIVIDUAL PUPIL RECORD &amp; SAVED ANSWERS</span>
+                <h3 style="margin:0;font-size:21px;color:#0f172a;">
+                  👤 ${escapeHtml(inspectedPupil.name)} — ${escapeHtml(inspectedPupil.className || inspectedPupil.classCode)} <span style="font-size:14px;font-weight:600;color:#1d4ed8;">(Class Code: ${escapeHtml(inspectedPupil.classCode)})</span>
+                </h3>
+                <p style="margin:6px 0 0 0;font-size:14px;color:var(--text-secondary);">
+                  Practice average: <strong>${inspectedPupil.avg === null ? "—" : inspectedPupil.avg + "%"}</strong> ·
+                  Homework submitted: <strong>${inspectedPupil.pHw.length}/${totalHwQuestions}</strong> (${inspectedPupil.hwAvg === null ? "—" : inspectedPupil.hwAvg + "%"}) ·
+                  Case-study best: <strong>${inspectedPupil.caseBest === null ? "—" : inspectedPupil.caseBest + "%"}</strong> ·
+                  Priority area: <strong>${escapeHtml(inspectedPupil.weakSub)} (${escapeHtml(inspectedPupil.weakCmd)})</strong>.
+                  All saved answers are shown below.
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-close-pupil-inspect" style="background:#fff;">
+                ✕ Close Pupil Record
+              </button>
+            </div>
+
+            <!-- 1. MONTHLY HOMEWORK RESULTS BY MONTH TABLE (Original Floot is() table) -->
+            <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #cbd5e1;margin-bottom:14px;">
+              <h4 style="margin:0 0 8px 0;font-size:16px;">📅 Monthly Homework Results (${escapeHtml(inspectedPupil.name)})</h4>
+              ${renderMonthlyHomeworkSummaryTable(inspectedPupil.pHw)}
+              <p style="margin:0 0 12px 0;font-size:12.5px;color:var(--text-muted);">
+                Every saved homework answer is listed below with the question, mark, feedback and suggested improvements.
+              </p>
+
+              <h4 style="margin:0 0 8px 0;font-size:15px;">Locked Homework Submissions (${inspectedPupil.pHw.length})</h4>
+              ${inspectedPupil.pHw.length === 0 ? `
+                <p style="margin:0;font-size:13px;color:var(--text-muted);">No homework submissions recorded for ${escapeHtml(inspectedPupil.name)} yet.</p>
+              ` : `
+                <div style="display:grid;gap:8px;">
+                  ${inspectedPupil.pHw.map(h => {
+                    const hwObj = DATA.homework.find(item => item.id === h.questionId);
+                    const qTitle = hwObj ? `Q${hwObj.number} (${hwObj.month} · ${hwObj.topic})` : (h.month ? `${h.month} · ${h.topic || h.questionId}` : h.questionId);
+                    const qPrompt = hwObj?.text || hwObj?.question || "";
+                    return `
+                      <details open style="padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13.5px;">
+                        <summary style="font-weight:700;cursor:pointer;">
+                          ${escapeHtml(qTitle)} — <span class="badge ${(h.percentage || 0) >= 70 ? "badge-success" : (h.percentage || 0) >= 50 ? "badge-warning" : "badge-danger"}">${h.marks ?? 0}/${h.marksAvailable ?? hwObj?.marks ?? "—"} (${h.percentage ?? 0}%)</span> — <span style="font-weight:400;color:var(--text-muted);font-size:12px;">${escapeHtml(h.submittedAt || "—")}</span>
+                        </summary>
+                        ${qPrompt ? `<p style="margin:6px 0 4px 0;"><strong>Question:</strong> ${escapeHtml(qPrompt)}</p>` : ""}
+                        <p style="margin:6px 0;padding:8px 10px;background:#ffffff;border-left:3px solid #1d4ed8;border-radius:6px;white-space:pre-wrap;"><strong>Saved pupil answer:</strong><br/>${escapeHtml(h.answer || "—")}</p>
+                        ${Array.isArray(h.awardedPoints) && h.awardedPoints.length > 0 ? `<p style="margin:4px 0;color:#15803d;"><strong>✓ Credited points:</strong> ${escapeHtml(h.awardedPoints.join(" · "))}</p>` : ""}
+                        ${h.feedback ? `<p style="margin:4px 0;color:#1d4ed8;"><strong>Feedback:</strong> ${escapeHtml(h.feedback)}</p>` : ""}
+                        ${Array.isArray(h.improvements) && h.improvements.length > 0 ? `<p style="margin:4px 0;color:#b45309;background:#fffbeb;padding:6px 8px;border-radius:6px;border:1px solid #fde68a;"><strong>→ What to improve / Next steps:</strong> ${escapeHtml(h.improvements.join(" "))}</p>` : ""}
+                      </details>
+                    `;
+                  }).join("")}
+                </div>
+              `}
+            </div>
+
+            <!-- 2. PRACTICE & COMMAND DRILL ANSWERS -->
+            <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #cbd5e1;margin-bottom:14px;">
+              <h4 style="margin:0 0 10px 0;font-size:16px;">📝 Practice &amp; Command Drill Answers (${inspectedPupil.pAtt.length})</h4>
+              ${inspectedPupil.pAtt.length === 0 ? `
+                <p style="margin:0;font-size:13px;color:var(--text-muted);">No practice attempts recorded for ${escapeHtml(inspectedPupil.name)} yet.</p>
+              ` : `
+                <div style="display:grid;gap:8px;max-height:420px;overflow-y:auto;">
+                  ${inspectedPupil.pAtt.map(a => {
+                    const qObj = DATA.questions.find(q => q.id === a.questionId);
+                    return `
+                      <details open style="padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13.5px;">
+                        <summary style="font-weight:700;cursor:pointer;">
+                          ${escapeHtml(qObj?.topic || a.topic || "Topic")} / ${escapeHtml(a.subtopic || qObj?.subtopic || a.questionId)} — <span class="badge ${(a.percentage || 0) >= 70 ? "badge-success" : (a.percentage || 0) >= 50 ? "badge-warning" : "badge-danger"}">${a.marks}/${a.marksAvailable} (${a.percentage}%)</span> — <span style="font-weight:400;color:var(--text-muted);font-size:12px;">${escapeHtml(a.createdAt || "—")}</span>
+                        </summary>
+                        <p style="margin:6px 0 4px 0;"><strong>Question:</strong> ${escapeHtml(qObj?.text || a.questionId)}</p>
+                        <p style="margin:4px 0;"><strong>Command word:</strong> <span class="badge badge-primary">${escapeHtml((a.primaryCommand || qObj?.primaryCommand || "describe").toUpperCase())}</span> · <strong>Hint used:</strong> ${a.hintUsed ? "Yes" : "No"}</p>
+                        <p style="margin:6px 0;padding:8px 10px;background:#ffffff;border-left:3px solid #1d4ed8;border-radius:6px;white-space:pre-wrap;"><strong>Saved pupil answer:</strong><br/>${escapeHtml(a.answer || "")}</p>
+                        ${Array.isArray(a.awardedPoints) && a.awardedPoints.length > 0 ? `<p style="margin:4px 0;color:#15803d;"><strong>✓ Credited points:</strong> ${escapeHtml(a.awardedPoints.join(" · "))}</p>` : ""}
+                        ${a.feedback ? `<p style="margin:4px 0;color:#1d4ed8;"><strong>Feedback:</strong> ${escapeHtml(a.feedback)}</p>` : ""}
+                        ${a.improvements?.length ? `<p style="margin:4px 0;color:#b45309;background:#fffbeb;padding:6px 8px;border-radius:6px;border:1px solid #fde68a;"><strong>→ What to improve / Next steps:</strong> ${escapeHtml(a.improvements.join(" "))}</p>` : ""}
+                      </details>
+                    `;
+                  }).join("")}
+                </div>
+              `}
+            </div>
+
+            <!-- 3. CASE-STUDY RETRIES -->
+            <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #cbd5e1;">
+              <h4 style="margin:0 0 8px 0;font-size:16px;">🏢 Case-Study Retries (${inspectedPupil.pCs.length})</h4>
+              ${inspectedPupil.pCs.length === 0 ? `
+                <p style="margin:0;font-size:13px;color:var(--text-muted);">No case-study attempts recorded for ${escapeHtml(inspectedPupil.name)} yet.</p>
+              ` : `
+                <div style="display:grid;gap:8px;">
+                  ${inspectedPupil.pCs.map(c => {
+                    const csObj = DATA.caseStudies.find(item => item.id === c.caseId);
+                    const csQ = csObj?.questions?.[c.questionIndex];
+                    return `
+                      <details open style="padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13.5px;">
+                        <summary style="font-weight:700;cursor:pointer;">
+                          ${escapeHtml(csObj?.title || c.caseId)} Q${(c.questionIndex || 0) + 1} — ${c.marks}/${c.marksAvailable} — ${escapeHtml(c.createdAt || "—")}
+                        </summary>
+                        ${csQ ? `<p style="margin:6px 0 4px 0;"><strong>Question:</strong> ${escapeHtml(csQ.text || csQ.q || "")}</p>` : ""}
+                        <p style="margin:4px 0;white-space:pre-wrap;"><strong>Saved answer:</strong> ${escapeHtml(c.answer || "")}</p>
+                      </details>
+                    `;
+                  }).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+        ` : ""}
+
+        <!-- PUPIL ROSTER TABLE (Exact 6 Original Columns + Action Button) -->
+        <div class="data-table-wrap" style="margin-bottom:24px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pupil / class</th>
+                <th>Practice</th>
+                <th>Homework</th>
+                <th>Case studies</th>
+                <th>Priority / command</th>
+                <th>Last activity</th>
+                <th>Inspect Pupil</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${enrichedPupils.length === 0 ? `
+                <tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No pupils in this class yet. Pupils appear after joining with their class code.</td></tr>
+              ` : enrichedPupils.map(p => {
+                const isSelected = inspectedPupil?.userId === p.userId;
+                const hintsCount = p.pAtt.filter(v => v.hintUsed).length;
+                return `
+                  <tr style="${isSelected ? "background:#ccfbf1;" : ""}">
+                    <td>
+                      <button type="button" data-inspect-pupil="${escapeHtml(p.userId)}" style="background:none;border:none;padding:0;color:#1d4ed8;font-weight:800;font-size:14.5px;cursor:pointer;text-decoration:underline;text-align:left;">
+                        ${escapeHtml(p.name)}
+                      </button>
+                      <small style="display:block;color:var(--text-muted);">${escapeHtml(p.className || p.classCode)} (${escapeHtml(p.classCode)})</small>
+                    </td>
+                    <td>
+                      <strong>${p.pAtt.length} attempts</strong> · ${p.avg !== null ? `<span class="badge ${p.avg >= 70 ? "badge-success" : p.avg >= 50 ? "badge-warning" : "badge-danger"}">${p.avg}%</span>` : "—"}
+                      <small style="display:block;color:var(--text-muted);">${hintsCount} hints</small>
+                    </td>
+                    <td>
+                      <strong>${p.pHw.length}/${totalHwQuestions}</strong> · ${p.hwAvg !== null ? `<span class="badge ${p.hwAvg >= 70 ? "badge-success" : p.hwAvg >= 50 ? "badge-warning" : "badge-danger"}">${p.hwAvg}%</span>` : "—"}
+                    </td>
+                    <td>
+                      ${p.pCs.length} attempts · best ${p.caseBest === null ? "—" : p.caseBest + "%"}
+                      <small style="display:block;color:var(--text-muted);">Latest ${p.caseLatest === null ? "—" : p.caseLatest + "%"}</small>
+                    </td>
+                    <td>
+                      <strong>${escapeHtml(p.weakSub)}</strong>
+                      <small style="display:block;color:var(--text-muted);">${escapeHtml(p.weakCmd)}</small>
+                    </td>
+                    <td style="font-size:12px;color:var(--text-muted);">${escapeHtml(p.lastAct)}</td>
+                    <td>
+                      <button type="button" class="btn btn-soft btn-sm" data-inspect-pupil="${escapeHtml(p.userId)}" style="white-space:nowrap;">
+                        ${isSelected ? "✓ Viewing Record" : "📋 View Answers & Marks"}
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- MANAGE CLASSES, CLASS LISTS & ROSTER IMPORT (Original Floot Sections) -->
+        <div class="two-col-layout">
+          <div class="side-card">
+            <h3 style="font-size:16px;margin-bottom:6px;">Manage Classes &amp; Class Lists</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin:0 0 10px 0;">
+              Signed in as <strong>${escapeHtml(state.user?.name || "Mrs Straub")}</strong>. Create classes or expand a class below to view its join code and pupil list:
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <input type="text" id="new-class-name" placeholder="Class name, e.g. 4B1" value="${escapeHtml(state.newClassName)}" style="flex:1;" />
+              <input type="text" id="new-class-code" placeholder="Unique class code" value="${escapeHtml(state.newClassCode)}" style="flex:1;" />
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-class">Save new class</button>
+            </div>
+            <div style="display:grid;gap:8px;">
+              ${state.classes.map(c => {
+                const cCodeUpper = String(c.code || "").toUpperCase();
+                const cNameUpper = String(c.name || "").toUpperCase();
+                const clsPupils = state.pupils.filter(p => {
+                  const pc = String(p.classCode || "").toUpperCase();
+                  const pn = String(p.className || "").toUpperCase();
+                  return pc === cCodeUpper || pn === cNameUpper || (cNameUpper && pc.startsWith(cNameUpper));
+                });
+                const addedBy = getClassAddedByLabel(c);
+                return `
+                  <details style="padding:8px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;font-size:13.5px;">
+                    <summary style="font-weight:700;cursor:pointer;">${escapeHtml(c.name)} · ${clsPupils.length} pupils <span style="font-weight:500;color:var(--text-muted);font-size:12px;">(Added by: ${escapeHtml(addedBy)})</span></summary>
+                    <p style="margin:6px 0;">Join code: <strong>${escapeHtml(c.code)}</strong> · Added by: <strong>${escapeHtml(addedBy)}</strong> (share privately with this class)</p>
+                    <ul style="margin:0;padding-left:18px;">
+                      ${clsPupils.map(p => `<li><button type="button" data-inspect-pupil="${escapeHtml(p.userId)}" style="background:none;border:none;padding:0;color:#1d4ed8;text-decoration:underline;cursor:pointer;">${escapeHtml(p.name)}</button></li>`).join("")}
+                    </ul>
+                  </details>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h3 style="font-size:16px;margin-bottom:6px;">Import Additional Pupils &amp; Class Codes</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin:0 0 8px 0;">
+              Paste lines of <code>Pupil Name, Class Code</code> to add more pupils to your class lists:
+            </p>
+            <textarea
+              id="import-csv-box"
+              rows="3"
+              placeholder="Callum Reid, 5HBM1&#10;Eilidh Fraser, 6HBM1"
+            >${escapeHtml(state.importCsvText)}</textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-import-roster">
+                ✓ Import Class Codes &amp; Pupils
+              </button>
+              ${state.importStatusMsg ? `<span style="font-size:12.5px;color:var(--success);font-weight:600;">${escapeHtml(state.importStatusMsg)}</span>` : ""}
+            </div>
+          </div>
+        </div>
+        <!-- CLASS FULL TRACKING SHEET (CSV IMPORT / LIVE EDIT / EXPORT) -->
+        <div class="side-card" style="margin-top:20px;background:#ffffff;border:2px solid var(--border-strong);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <p class="kicker" style="margin:0;">CLASS TRACKING &amp; MONITORING</p>
+              <h3 style="margin:2px 0 0 0;">📋 Full Class Tracking Sheet (Import, Update &amp; Export)</h3>
+              <p style="margin:4px 0 0 0;font-size:13px;color:var(--text-muted);">Import your Excel / Google Sheets tracking CSV, update grades, prelims, assignment marks &amp; notes right here (auto-saves), and export back to CSV anytime.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;margin:0;">
+                📥 Import Tracking CSV
+                <input type="file" id="tracking-csv-file" accept=".csv,text/csv" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-export-tracking-csv">📤 Export CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-add-tracking-row">➕ Add Pupil</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;" class="no-print">
+            <label style="font-size:13px;font-weight:700;">Filter Class:</label>
+            <select id="tracking-class-filter" style="width:auto;min-width:140px;padding:6px 10px;">
+              <option value="All" ${state.trackingClassFilter === "All" ? "selected" : ""}>All My Classes</option>
+              ${visibleClasses.map(c => `<option value="${escapeHtml(c.name)}" ${state.trackingClassFilter === c.name ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}
+            </select>
+            <span id="tracking-save-status" style="font-size:12.5px;color:var(--primary);font-weight:600;">✓ Auto-saved on this device</span>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pupil Name</th>
+                  <th>Class</th>
+                  <th>Target</th>
+                  <th>Working</th>
+                  <th>Prelim %</th>
+                  <th>Assignment /30</th>
+                  <th>Effort</th>
+                  <th>Teacher Notes / Next Steps</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(() => {
+                  const basePupils = (state.pupils || []).map(p => ({
+                    key: (p.name || "").trim().toLowerCase(),
+                    name: p.name,
+                    className: p.className || p.classCode || ""
+                  }));
+                  const extraKeys = Object.keys(state.trackingRecords || {}).filter(k => !basePupils.some(p => p.key === k));
+                  const allRows = [
+                    ...basePupils,
+                    ...extraKeys.map(k => ({
+                      key: k,
+                      name: state.trackingRecords[k]?.name || k,
+                      className: state.trackingRecords[k]?.className || ""
+                    }))
+                  ].filter(r => {
+                    const clsUpper = (r.className || "").toUpperCase();
+                    const inTeacherScope = isOwnerTeacher || (state.user?.assignedClasses || []).includes("ALL") || [...visibleClassCodes].some(c => clsUpper.includes(c));
+                    const matchesFilter = state.trackingClassFilter === "All" || clsUpper.includes(state.trackingClassFilter);
+                    return inTeacherScope && matchesFilter;
+                  });
+
+                  return allRows.map(r => {
+                    const rec = (state.trackingRecords || {})[r.key] || {};
+                    const cls = rec.className || r.className || "";
+                    return `
+                      <tr>
+                        <td style="font-weight:700;white-space:nowrap;">${escapeHtml(rec.name || r.name)}</td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="className" value="${escapeHtml(cls)}" style="min-width:68px;padding:5px 7px;font-size:13px;" /></td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="target" value="${escapeHtml(rec.target || "")}" placeholder="A/B/C" style="min-width:58px;padding:5px 7px;font-size:13px;" /></td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="working" value="${escapeHtml(rec.working || "")}" placeholder="A/B/C" style="min-width:58px;padding:5px 7px;font-size:13px;" /></td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="prelim" value="${escapeHtml(rec.prelim || "")}" placeholder="%" style="min-width:64px;padding:5px 7px;font-size:13px;" /></td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="assignment" value="${escapeHtml(rec.assignment || "")}" placeholder="/30" style="min-width:64px;padding:5px 7px;font-size:13px;" /></td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="effort" value="${escapeHtml(rec.effort || "")}" placeholder="1-4" style="min-width:58px;padding:5px 7px;font-size:13px;" /></td>
+                        <td><input type="text" data-track-key="${escapeHtml(r.key)}" data-track-field="notes" value="${escapeHtml(rec.notes || "")}" placeholder="Notes / interventions..." style="min-width:170px;padding:5px 7px;font-size:13px;" /></td>
+                      </tr>
+                    `;
+                  }).join("");
+                })()}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MANAGE CLASSES & TEACHER ACCOUNTS -->
+        <div id="manage-classes-teachers-panel" style="margin-top:22px;padding:18px;border-radius:14px;background:#f8fafc;border:1.5px solid #cbd5e1;">
+          <h3 style="margin:0 0 6px 0;font-size:17px;color:#172554;">🏫 Manage Classes &amp; Teacher Accounts</h3>
+          <p style="margin:0 0 14px 0;font-size:13.5px;color:var(--text-secondary);">
+            Add new classes for pupils to join, and create personal teacher accounts so other Business teachers can sign in with their own name &amp; PIN to view their classes.
+          </p>
+
+          <!-- Add New Class -->
+          <div style="padding:14px;background:#fff;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:8px;">➕ Add a New Class</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="add-class-name" placeholder="Class name (e.g. 4HBM1)" style="flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+              <input type="text" id="add-class-code" placeholder="Join code (e.g. 4HBM1)" style="flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-class">➕ Add Class</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              ${visibleClasses.map(c => {
+                const addedBy = getClassAddedByLabel(c);
+                const isCoreClass = CORE_CLASS_CODES.has(String(c.code || "").trim().toUpperCase());
+                const canRemove = (isOwnerTeacher || (c.createdBy && (c.createdBy === state.user?.name || addedBy.toLowerCase() === getCurrentTeacherDisplayName().toLowerCase()))) && !isCoreClass;
+                return `
+                <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#eff6ff;border:1px solid #93c5fd;font-size:12.5px;font-weight:600;color:#1e3a8a;">
+                  <span>${escapeHtml(c.name)} (Code: ${escapeHtml(c.code)})</span>
+                  <span style="font-size:11.5px;font-weight:500;color:#1e40af;background:#dbeafe;padding:1px 7px;border-radius:999px;">Added by: ${escapeHtml(addedBy)}</span>
+                  ${canRemove ? `<button type="button" data-remove-class="${escapeHtml(c.id)}" style="border:none;background:none;color:#dc2626;cursor:pointer;font-weight:800;padding:0 2px;" title="Remove class">✕</button>` : ""}
+                </span>
+              `;
+              }).join("")}
+            </div>
+          </div>
+
+          ${isOwnerTeacher ? `
+            <!-- Manage Teacher Accounts (Owner Only) -->
+            <div style="padding:14px;background:#fff;border-radius:10px;border:1px solid var(--border);">
+              <div style="font-weight:700;font-size:14px;margin-bottom:6px;">👩‍🏫 Teacher Accounts (Give Other Teachers Their Own Login)</div>
+              <p style="margin:0 0 10px 0;font-size:12.5px;color:var(--text-secondary);">
+                Other teachers can sign in using the private teacher link (<code>?teacher=1</code>) <strong>or</strong> directly on the main app login screen by entering their Name and Personal PIN.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+                <input type="text" id="new-teacher-name" placeholder="Teacher name (e.g. Mr Smith)" style="flex:1.2;min-width:150px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+                <input type="text" id="new-teacher-pin" placeholder="Personal PIN (e.g. 4821)" style="flex:0.8;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+                <input type="text" id="new-teacher-class" placeholder="Starting class (optional, e.g. 4HBM1)" style="flex:1.1;min-width:170px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-teacher">➕ Add Teacher</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${(state.teachers || []).map(t => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;">
+                    <div>
+                      <strong>${escapeHtml(t.name)}</strong> ${t.isOwner ? `<span class="badge badge-primary" style="margin-left:4px;">Lead Teacher</span>` : ""}
+                      · PIN: <code>${escapeHtml(t.pin)}</code>
+                      · Classes: <strong>${(t.assignedClasses || []).includes("ALL") ? "All classes" : ((t.assignedClasses || []).length ? escapeHtml(t.assignedClasses.join(", ")) : "No classes yet (can add own)")}</strong>
+                    </div>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      ${!t.isOwner ? `<button type="button" class="btn btn-outline btn-sm" data-copy-teacher-link="${escapeHtml(t.id)}" style="color:#1d4ed8;border-color:#93c5fd;">📋 Copy Personal Link</button>` : ""}
+                      ${!t.isOwner ? `<button type="button" class="btn btn-outline btn-sm" data-remove-teacher="${escapeHtml(t.id)}" style="color:#dc2626;border-color:#fca5a5;">Remove</button>` : ""}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      </section>
+    `;
+  }
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Read-aloud is not supported on this browser.");
+      return;
+    }
+    if (window.speechSynthesis.speaking && state.speakingText === text) {
+      window.speechSynthesis.cancel();
+      state.speakingText = "";
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-GB";
+    utter.rate = 0.96;
+    state.speakingText = text;
+    utter.onend = () => { state.speakingText = ""; };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function startMiniExam() {
+    if (state.examTimerId) clearInterval(state.examTimerId);
+    const pool = [...(DATA.questions || [])].sort(() => Math.random() - 0.5);
+    const picked = [];
+    let totalM = 0;
+    for (const q of pool) {
+      if (picked.length >= 4 || totalM >= 10) break;
+      picked.push(q);
+      totalM += (Number(q.marks) || 1);
+    }
+    state.examQuestions = picked;
+    state.examAnswers = {};
+    state.examResults = null;
+    state.examSecondsLeft = 900; // 15 mins
+    state.examRunning = true;
+    state.activeTab = "exam";
+    state.examTimerId = setInterval(() => {
+      if (!state.examRunning) return;
+      state.examSecondsLeft = Math.max(0, state.examSecondsLeft - 1);
+      const el = document.getElementById("exam-timer-display");
+      if (el) {
+        const m = String(Math.floor(state.examSecondsLeft / 60)).padStart(2, "0");
+        const s = String(state.examSecondsLeft % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+      }
+      if (state.examSecondsLeft === 0) {
+        clearInterval(state.examTimerId);
+        state.examRunning = false;
+      }
+    }, 1000);
+    render();
+  }
+
+  function renderMiniExamTab() {
+    if (!state.examQuestions.length) {
+      return `
+        <section class="section-panel">
+          <p class="kicker">TIMED SQA MINI-EXAM SPRINT</p>
+          <h2>⏱️ 10-Mark Timed SQA Exam Sprint (15 Minutes)</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">Practise real SQA exam timing! You will get a random 10+ mark set of SQA past-paper questions with a 15-minute countdown timer, instant auto-marking, and an estimated SQA Grade Band (A–D).</p>
+          <button type="button" class="btn btn-primary" id="btn-start-mini-exam">⏱️ Start 15-Minute SQA Sprint</button>
+        </section>
+      `;
+    }
+    const mins = String(Math.floor(state.examSecondsLeft / 60)).padStart(2, "0");
+    const secs = String(state.examSecondsLeft % 60).padStart(2, "0");
+    const totalMarks = state.examQuestions.reduce((s, q) => s + (Number(q.marks) || 1), 0);
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <p class="kicker">TIMED SQA MINI-EXAM SPRINT</p>
+            <h2 style="margin:0;">⏱️ ${totalMarks}-Mark SQA Sprint</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge badge-primary" style="font-size:15px;padding:6px 14px;">⏱️ <span id="exam-timer-display">${mins}:${secs}</span></span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-start-mini-exam">↻ New Sprint</button>
+          </div>
+        </div>
+
+        ${state.examResults ? `
+          <div class="feedback-box ${state.examResults.pct >= 70 ? "full-marks" : state.examResults.pct >= 50 ? "partial-marks" : "zero-marks"}" style="margin-bottom:16px;">
+            <h3 style="margin:0 0 6px 0;">SQA Sprint Result: ${state.examResults.earned} / ${state.examResults.total} marks (${state.examResults.pct}%) — Estimated SQA Band: ${state.examResults.grade}</h3>
+            <p style="margin:0;font-size:13.5px;">Review your individual SQA model answers below to see how to push into Grade A (70%+).</p>
+          </div>
+        ` : ""}
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${state.examQuestions.map((q, idx) => {
+            const ans = state.examAnswers[q.id] || "";
+            const res = state.examResults?.items?.[idx] || null;
+            return `
+              <div class="question-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                  <div>
+                    <span class="badge badge-primary">Q${idx + 1} · ${escapeHtml((q.primaryCommand || "").toUpperCase())}</span>
+                    <span class="badge">${q.marks} ${q.marks === 1 ? "mark" : "marks"}</span>
+                    <span class="badge">${escapeHtml(q.topic)}</span>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-read-text="${escapeHtml(q.text)}">🔊 Read Aloud</button>
+                </div>
+                <h4 style="margin:6px 0 10px 0;font-size:16px;">${escapeHtml(q.text)}</h4>
+                <textarea rows="4" data-exam-input="${escapeHtml(q.id)}" placeholder="Type your SQA exam answer here...">${escapeHtml(ans)}</textarea>
+                ${res ? renderFeedbackCard(res, q) : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        ${!state.examResults ? `
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="btn-submit-mini-exam" style="width:100%;padding:13px;font-size:15px;">
+              ✓ Finish &amp; Mark My SQA Sprint
+            </button>
+          </div>
+        ` : ""}
+      </section>
+    `;
+  }
+
+  function getAllFlashcards() {
+    const cards = [];
+    (DATA.lessons || []).forEach(l => {
+      (l.definitions || []).forEach(d => {
+        const defText = d && (d.definition || d.meaning || d.text);
+        if (d && d.term && defText) {
+          cards.push({ topic: l.topic || "Understanding Business", subtopic: l.title || "", term: d.term, meaning: defText });
+        }
+      });
+    });
+    return cards;
+  }
+
+  function renderFlashcardsTab() {
+    const allCards = getAllFlashcards();
+    const filtered = state.flashcardTopic === "All"
+      ? allCards
+      : allCards.filter(c => c.topic === state.flashcardTopic);
+    const safeIdx = filtered.length ? Math.max(0, Math.min(state.flashcardIndex, filtered.length - 1)) : 0;
+    const card = filtered[safeIdx];
+    const masteredSet = new Set(state.masteredTerms || []);
+    const masteredCount = filtered.filter(c => masteredSet.has(c.term)).length;
+
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <p class="kicker">QUICK-FIRE SQA DEFINITIONS · TAP CARD TO FLIP</p>
+            <h2 style="margin:0 0 4px 0;">🃏 Key Term Flashcards</h2>
+            <p style="margin:0;color:var(--text-secondary);font-size:13.5px;">Master all essential Qualifications Scotland Higher Business Management key terms &amp; ratio formulae in 5-minute bursts.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="flashcard-topic-select" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);font-size:13.5px;">
+              <option value="All" ${state.flashcardTopic === "All" ? "selected" : ""}>All 5 Course Areas (${allCards.length})</option>
+              ${Object.keys(DATA.courseAreas).map(t => `<option value="${escapeHtml(t)}" ${state.flashcardTopic === t ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+            </select>
+            <span class="badge badge-success">✅ Mastered: ${masteredCount} / ${filtered.length}</span>
+          </div>
+        </div>
+
+        ${card ? `
+          <div id="flashcard-box" style="cursor:pointer;min-height:220px;padding:28px 22px;border-radius:18px;background:${state.flashcardFlipped ? "#eff6ff" : "linear-gradient(135deg,#1e40af,#1e3a8a)"};color:${state.flashcardFlipped ? "#172554" : "#ffffff"};border:2px solid #1d4ed8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 8px 24px rgba(30,64,175,0.16);transition:all 0.2s ease;">
+            <span style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.85;margin-bottom:10px;">
+              ${escapeHtml(card.topic)} · Card ${safeIdx + 1} of ${filtered.length} · ${state.flashcardFlipped ? "SQA DEFINITION" : "KEY TERM (TAP TO FLIP)"}
+            </span>
+            <div style="font-size:${state.flashcardFlipped ? "17px" : "24px"};font-weight:${state.flashcardFlipped ? "600" : "800"};line-height:1.45;max-width:620px;">
+              ${escapeHtml(state.flashcardFlipped ? card.meaning : card.term)}
+            </div>
+            ${masteredSet.has(card.term) ? `<span class="badge badge-success" style="margin-top:14px;">✅ Mastered</span>` : ""}
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-fc-prev">← Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-fc-revise" style="border-color:#f59e0b;color:#b45309;font-weight:700;">🔁 Revise Again</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fc-gotit" style="background:#16a34a;border-color:#16a34a;">✅ Got It! (+5 XP)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-fc-next">Next →</button>
+          </div>
+        ` : `<p>No flashcards found for this topic.</p>`}
+      </section>
+    `;
+  }
+
+  function renderAssignmentTab() {
+    const mk = (code, tip) => `<span style="display:inline-block;padding:1px 7px;margin:0 2px;border-radius:999px;background:#dcfce7;border:1px solid #86efac;color:#15803d;font-size:11.5px;font-weight:800;vertical-align:middle;" title="${escapeHtml(tip)}">✓ +${escapeHtml(code)}</span>`;
+    const mkZero = (reason) => `<span style="display:inline-block;padding:1px 7px;margin:0 2px;border-radius:999px;background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c;font-size:11.5px;font-weight:800;vertical-align:middle;">✗ 0 marks — ${escapeHtml(reason)}</span>`;
+
+    const sections = [
+      {
+        id: "introduction",
+        title: "Section 1: Introduction (2 marks)",
+        marks: "2 marks",
+        rule: "1 mark for clearly stating your chosen organisation AND the specific purpose of your report (1P) + 1 mark for relevant factual background information on the organisation (1B). Keep this concise so you save your 2,000-word allowance for Analysis & Conclusions!",
+        items: [
+          { id: "a1", text: "Clearly name the real private, public, or third-sector organisation and state the specific purpose/business issue being investigated (1P)." },
+          { id: "a2", text: "Provide relevant, concise factual background information (e.g. sector/ownership, main products/services, size/locations, or target market) (1B)." }
+        ],
+        sqaExampleTitle: "Official Qualifications Scotland Marked Example — 2/2 Marks Granted",
+        sqaExampleHtml: `
+          <p style="margin:0 0 8px 0;line-height:1.65;">
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;"><strong>The purpose of this report is to analyse the effectiveness of the extended marketing mix (7Ps) of</strong> Irn-Bru (AG Barr plc).</span> ${mk("1P", "Clear statement of purpose and chosen organisation")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">AG Barr plc is a Scottish public limited company headquartered in Cumbernauld operating in the secondary sector, manufacturing and selling soft drinks across the UK and export markets.</span> ${mk("1B", "Relevant factual background information")}
+          </p>
+        `,
+        zeroTrapHtml: `
+          <div><strong>Why marks are missed:</strong> Writing a 400-word history essay wastes your 2,000-word limit — there is a strict maximum of <strong>1 mark for background (1B)</strong>! Never forget to state your specific investigation purpose (1P).</div>
+        `,
+        tip: "Higher Golden Rule: Keep Section 1 short and sharp (around 60–100 words) to bank 2/2 marks immediately and save words for Sections 3 and 4!"
+      },
+      {
+        id: "research",
+        title: "Section 2: Research (4 marks)",
+        marks: "4 marks",
+        rule: "Award 1 mark for each EXPLAINED value (strength or limitation) of the research sources used (1V), up to 4 marks. You MUST use at least TWO different sources for 4/4 (max 3/4 if only 1 source is used). No marks for simply naming sources or repeating/flipping the same explanation across sources!",
+        items: [
+          { id: "a3", text: "Use at least TWO distinct research sources (e.g. company annual report/website, primary customer survey, Mintel/news article, TripAdvisor reviews) and record brief source details/URLs in the body or appendices." },
+          { id: "a4", text: "Write FOUR distinct, fully EXPLAINED values (strengths and/or limitations — explaining WHY each source is reliable, up to date, biased, or limited) (4 × 1V)." },
+          { id: "a5", text: "Check you have NOT flipped or repeated the same explanation across two sources (e.g. saying Source 1 is biased and Source 2 is unbiased earns only 1 mark!)." }
+        ],
+        sqaExampleTitle: "Official Qualifications Scotland Marked Example — 4/4 Marks Granted",
+        sqaExampleHtml: `
+          <p style="margin:0 0 8px 0;line-height:1.65;">
+            <strong>Source 1 (AG Barr Annual Report 2025, Appendix 1):</strong>
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">This source is highly reliable because as a Public Limited Company, AG Barr's annual financial figures are legally required to be independently audited.</span> ${mk("1V", "Explained strength — why reliable")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">However, the commentary sections may contain bias because directors want to reassure shareholders and maintain a strong share price.</span> ${mk("1V", "Explained limitation — why biased")}
+          </p>
+          <p style="margin:0;line-height:1.65;">
+            <strong>Source 2 (Primary Survey of 45 Scottish Consumers, Appendix 2):</strong>
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">This gave up-to-date, tailored data because I designed specific questions directly about AG Barr's 7Ps rather than relying on general news articles.</span> ${mk("1V", "Explained strength — specific & current")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">A limitation is that 45 respondents is a small local sample, so findings may not represent UK-wide consumer opinions accurately.</span> ${mk("1V", "Explained limitation — sample size")}
+          </p>
+        `,
+        zeroTrapHtml: `
+          <div><strong>Why marks are missed:</strong> Writing <em>"I used the website because it was quick, free, up to date and reliable"</em> earns ${mkZero("asserted without explaining WHY")}. Also, repeating 'biased' on two sources or flipping 'up to date' vs 'out of date' loses marks!</div>
+        `,
+        tip: "Higher Formula for 4/4: Pick your 2 strongest sources and give 1 distinct explained Strength + 1 distinct explained Limitation for each (using 4 completely different value criteria: reliability, bias, specificity, sample size)."
+      },
+      {
+        id: "analysis",
+        title: "Section 3: Analysis and Interpretation (13 marks)",
+        marks: "13 marks",
+        rule: "Award 1 mark for each relevant analytical or interpretative point (1A) based on SOURCED findings and linked directly to your report's purpose. Unlike National 5, Higher awards NO marks just for stating a finding — marks are ONLY awarded for your ANALYSIS/INTERPRETATION of what the finding shows, means, or causes!",
+        items: [
+          { id: "a6", text: "Reference the exact source for every finding (in text or Appendix) — unsourced claims earn zero marks." },
+          { id: "a7", text: "Write at least 13 distinct, sharp analytical/interpretative points using phrases like 'This shows that…', 'This means that…', 'This suggests that…', 'As a result…', 'The impact on [Organisation] is…' (13 × 1A)." },
+          { id: "a8", text: "Cross-reference and combine evidence from MULTIPLE sources (e.g. comparing your primary survey against published sales/profit figures) to build stronger Higher-level analysis." },
+          { id: "a9", text: "Keep every analytical point strictly focused on your stated investigation purpose — off-topic points cannot earn credit." }
+        ],
+        sqaExampleTitle: "Official Qualifications Scotland Marked Example — Where Higher Marks Are Earned",
+        sqaExampleHtml: `
+          <p style="margin:0 0 8px 0;line-height:1.65;">
+            According to the AG Barr Annual Report (Appendix 1), revenue grew 8% while operating profit margin dipped 1.2%, and my customer survey (Appendix 2) found 68% of respondents only buy Irn-Bru when on multi-buy promotion.
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;"><strong>This suggests that</strong> heavy reliance on promotional pricing is driving strong sales volume,</span> ${mk("1A", "Analytical link between two sources")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;"><strong>which means that</strong> gross profit margins are being squeezed as shoppers wait for discounts rather than paying full RRP.</span> ${mk("1A", "Developed financial interpretation")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;"><strong>If this trend continues,</strong> brand perception could weaken against premium rivals and long-term Profit for the Year may fall.</span> ${mk("1A", "Strategic business impact")}
+          </p>
+          <p style="margin:0;line-height:1.65;">
+            <span style="background:#fee2e2;padding:1px 4px;border-radius:4px;">AG Barr sells drinks in cans and bottles in Tesco and Asda.</span> ${mkZero("pure descriptive finding with zero analysis or interpretation")}
+          </p>
+        `,
+        zeroTrapHtml: `
+          <div><strong>Higher Alert:</strong> At Higher level, stating findings alone earns <strong>0 marks</strong>! You MUST interpret every finding with business theory and impact. Aim for 14–15 distinct analytical points across 5–7 findings so you securely hit 13/13.</div>
+        `,
+        tip: "Higher Golden Formula: [Source + Sourced Finding] → [This shows/means that… (1A)] → [Therefore the business impact is… (1A)]. Linking two sources together makes Higher analysis super strong!"
+      },
+      {
+        id: "conclusions",
+        title: "Section 4: Conclusions and Recommendations (10 marks)",
+        marks: "10 marks",
+        rule: "Award 1 mark per justified conclusion (1C) or justified recommendation (1R) STRICTLY based on points already analysed in Section 3, plus 1 mark for valid development/impact/limitation of a recommendation (1D). Maximum 1 mark for recommending the organisation 'continue doing' something it already does!",
+        items: [
+          { id: "a10", text: "Verify ZERO 'new' or 'off-topic' facts appear here — every conclusion and recommendation MUST tie directly back to a specific point in Section 3 Analysis & Interpretation." },
+          { id: "a11", text: "Open with 1–2 strong justified Conclusions synthesising multiple findings from Section 3 (using 'because…') (1C)." },
+          { id: "a12", text: "Focus the bulk of your 10 marks on concrete, justified Recommendations (1R) + developed business impacts AND potential drawbacks/costs of implementing each recommendation (1D)." },
+          { id: "a13", text: "Check you do NOT rely on 'continue doing X' (capped at max 1 mark total!) — instead recommend specific tweaks or new improvements." }
+        ],
+        sqaExampleTitle: "Official Qualifications Scotland Marked Example — 4/10 Marks Shown",
+        sqaExampleHtml: `
+          <p style="margin:0 0 8px 0;line-height:1.65;">
+            <strong>Synthesised Conclusion:</strong>
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">I conclude that AG Barr's extended marketing mix is effective at generating volume growth but faces margin pressure, because Annual Report figures show 8% sales growth alongside a 1.2% margin dip and 68% of surveyed buyers wait for promotions.</span> ${mk("1C", "Conclusion synthesising multiple Section 3 points")}
+          </p>
+          <p style="margin:0;line-height:1.65;">
+            <strong>Justified Recommendation + Impact + Drawback Development:</strong>
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">I recommend that AG Barr gradually reduces multi-buy price cuts and invests in limited-edition flavour extensions, because Section 3 showed heavy discounting is squeezing profit margins.</span> ${mk("1R", "Specific recommendation justified by Section 3")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">This should allow AG Barr to charge higher full-price margins and protect Profit for the Year.</span> ${mk("1D", "Positive business impact development")}
+            <span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">However, a drawback is that developing new flavours incurs R&amp;D and launch advertising costs and price-sensitive shoppers may initially switch to cheaper own-label colas.</span> ${mk("1D", "Evaluative drawback development — earns full Higher credit!")}
+          </p>
+        `,
+        zeroTrapHtml: `
+          <div><strong>Why marks are missed:</strong> (1) Recommending something never researched in Section 3 earns ${mkZero("new / unsupported information")}. (2) Writing 5 recommendations saying <em>"continue doing X"</em> is capped at <strong>max 1 mark total</strong>!</div>
+        `,
+        tip: "Qualifications Scotland Pro Tip: Recommendations are easier to score heavily on than conclusions! Write: Recommendation + 'because [Section 3 link]' (1R) + Benefit impact (1D) + Potential cost/risk drawback (1D) = 3 marks per recommendation!"
+      },
+      {
+        id: "collating",
+        title: "Section 5: Collating and Reporting (1 mark)",
+        marks: "1 mark",
+        rule: "1 mark for presenting a clear, coherent business report following the official Qualifications Scotland Higher template headings, logical structure, and appropriate display materials/appendices within the strict 2,000-word limit (+10% tolerance) and max 4 A4 pages of appendices.",
+        items: [
+          { id: "a14", text: "Use the official Qualifications Scotland Higher Business Management template and exact section headings: Introduction, Research, Analysis and Interpretation, Conclusions and Recommendations." },
+          { id: "a15", text: "Check word count is 2,000 words or fewer (excluding appendices, references & footnotes — penalty applies above 2,200 words!) and record an accurate word count on the flyleaf." },
+          { id: "a16", text: "Keep appendices to a maximum of 4 A4 pages with clear labelled charts, tables, and brief source details/URLs." }
+        ],
+        sqaExampleTitle: "Official Qualifications Scotland Format Checklist — 1/1 Mark Granted",
+        sqaExampleHtml: `
+          <ul style="margin:0;padding-left:18px;line-height:1.65;">
+            <li><span style="background:#dcfce7;padding:1px 4px;border-radius:4px;">Uses official Qualifications Scotland Higher template with all 4 required section headings, numbered pages, clear tables/charts, accurate word count (≤ 2,000 words), and max 4 A4 pages of appendices.</span> ${mk("1", "Appropriate business report format & collation")}</li>
+            <li style="margin-top:4px;"><span style="background:#fee2e2;padding:1px 4px;border-radius:4px;">Exceeding 2,200 words (2,000 + 10% tolerance) or attaching 6 pages of appendices</span> ${mkZero("triggers automatic Qualifications Scotland word-count penalty!")}</li>
+          </ul>
+        `,
+        zeroTrapHtml: `
+          <div><strong>Word Count Penalty Warning:</strong> The official Higher limit is <strong>2,000 words</strong> (excluding appendices, references, and footnotes; max <strong>4 A4 pages</strong> of appendices). Going over <strong>2,200 words</strong> triggers an automatic penalty!</div>
+        `,
+        tip: "Always use the official Qualifications Scotland Word template (scanned and marked from image), include clear tables/charts of your research in your 4-page appendices, and double-check your exact word count before submitting."
+      }
+    ];
+    const cl = state.assignmentChecklist || {};
+    const allItems = sections.flatMap(s => s.items);
+    const doneCount = allItems.filter(i => cl[i.id]).length;
+    const pct = Math.round((doneCount / allItems.length) * 100);
+
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <p class="kicker">QUALIFICATIONS SCOTLAND (SQA) HIGHER ASSIGNMENT · 30 RAW MARKS (SCALED TO 20 = 22% OF GRADE)</p>
+            <h2 style="margin:0 0 4px 0;">📋 Higher Business Assignment Guide, Marked Examples &amp; Checklist</h2>
+            <p style="margin:0;color:var(--text-secondary);font-size:13.5px;">See <strong>exactly where Qualifications Scotland markers award marks</strong> (<code>1P</code>, <code>1B</code>, <code>1V</code>, <code>1A</code>, <code>1C</code>, <code>1R</code>, <code>1D</code>), avoid Higher 0-mark traps, and track your report checklist.</p>
+          </div>
+          <span class="badge badge-primary" style="font-size:14px;padding:6px 12px;">Checklist: ${doneCount} / ${allItems.length} (${pct}%)</span>
+        </div>
+
+        <!-- OFFICIAL QUALIFICATIONS SCOTLAND 30-MARK BREAKDOWN BAR & LINKS -->
+        <div style="padding:14px 16px;border-radius:12px;background:#eff6ff;border:1.5px solid #93c5fd;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="font-size:14.5px;color:#172554;">🎯 Official Higher 30-Mark Breakdown (Max 2,000 words + 4 A4 pages of appendices)</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://www.sqa.org.uk/sqa/files_ccc/h-cat-business-management.pdf" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">📄 Official Higher CAT &amp; Marking Instructions ↗</a>
+              <a href="https://www.understandingstandards.org.uk/Subjects/BusinessManagement/higher/Assignment" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">🎓 Understanding Standards Examples ↗</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;">
+            <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #bfdbfe;font-size:12.5px;">
+              <div style="font-weight:800;color:#1d4ed8;">2 marks</div>
+              <div style="font-weight:600;color:var(--text);">1. Introduction</div>
+              <div style="color:var(--text-muted);font-size:11.5px;">1P purpose + 1B background</div>
+            </div>
+            <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #bfdbfe;font-size:12.5px;">
+              <div style="font-weight:800;color:#1d4ed8;">4 marks</div>
+              <div style="font-weight:600;color:var(--text);">2. Research</div>
+              <div style="color:var(--text-muted);font-size:11.5px;">4 × 1V explained values</div>
+            </div>
+            <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #bfdbfe;font-size:12.5px;">
+              <div style="font-weight:800;color:#1d4ed8;">13 marks</div>
+              <div style="font-weight:600;color:var(--text);">3. Analysis &amp; Interp.</div>
+              <div style="color:var(--text-muted);font-size:11.5px;">13 × 1A analytical points</div>
+            </div>
+            <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #bfdbfe;font-size:12.5px;">
+              <div style="font-weight:800;color:#1d4ed8;">10 marks</div>
+              <div style="font-weight:600;color:var(--text);">4. Conclusions / Recs</div>
+              <div style="color:var(--text-muted);font-size:11.5px;">1C/1R justified + 1D</div>
+            </div>
+            <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #bfdbfe;font-size:12.5px;">
+              <div style="font-weight:800;color:#1d4ed8;">1 mark</div>
+              <div style="font-weight:600;color:var(--text);">5. Collating &amp; Report</div>
+              <div style="color:var(--text-muted);font-size:11.5px;">Template, format, ≤2,000w</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:#1e3a8a;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <strong>Marker Codes Key:</strong>
+            <span class="badge badge-success">1P = Purpose</span>
+            <span class="badge badge-success">1B = Background</span>
+            <span class="badge badge-success">1V = Explained Source Value</span>
+            <span class="badge badge-success">1A = Analysis / Interpretation</span>
+            <span class="badge badge-success">1C / 1R = Justified Conclusion / Rec</span>
+            <span class="badge badge-success">1D = Developed Impact / Drawback</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${sections.map(sec => `
+            <div style="padding:16px 18px;border-radius:12px;background:#fff;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                <strong style="font-size:16px;color:#172554;">${sec.title}</strong>
+                <span class="badge badge-primary" style="font-weight:700;">${sec.marks}</span>
+              </div>
+              <p style="margin:0 0 10px 0;font-size:12.5px;color:var(--text-secondary);background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid var(--border);">
+                <strong>How Qualifications Scotland awards marks:</strong> ${escapeHtml(sec.rule)}
+              </p>
+
+              <!-- ANNOTATED MARK-GRANTED EXAMPLE -->
+              <details open style="margin-bottom:12px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1.5px solid #86efac;">
+                <summary style="font-weight:800;font-size:13.5px;color:#15803d;cursor:pointer;margin-bottom:6px;">
+                  ✅ ${escapeHtml(sec.sqaExampleTitle)} (Highlighted where marks are granted)
+                </summary>
+                <div style="margin-top:8px;padding:10px 12px;border-radius:8px;background:#ffffff;border:1px solid #bbf7d0;font-size:13.5px;color:var(--text);">
+                  ${sec.sqaExampleHtml}
+                </div>
+                <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;font-size:12.5px;color:#7f1d1d;">
+                  ${sec.zeroTrapHtml}
+                </div>
+              </details>
+
+              <!-- CHECKLIST ITEMS -->
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${sec.items.map(it => `
+                  <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13.5px;">
+                    <input type="checkbox" data-assign-check="${it.id}" ${cl[it.id] ? "checked" : ""} style="margin-top:3px;width:17px;height:17px;accent-color:#1d4ed8;" />
+                    <span style="${cl[it.id] ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${escapeHtml(it.text)}</span>
+                  </label>
+                `).join("")}
+              </div>
+              <div style="margin-top:10px;padding:8px 10px;border-radius:8px;background:#eff6ff;color:#1e3a8a;font-size:12.5px;font-weight:600;">
+                💡 ${escapeHtml(sec.tip)}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function startFullMockExam() {
+    if (state.mockTimerId) clearInterval(state.mockTimerId);
+    const caseObj = (DATA.caseStudies || [])[Math.floor(Math.random() * Math.max(1, (DATA.caseStudies || []).length))] || null;
+    const sec1Questions = caseObj ? (caseObj.questions || []) : [];
+    const sec2Sections = Object.keys(DATA.courseAreas).map(topic => {
+      const pool = (DATA.questions || []).filter(q => q.topic === topic).sort(() => Math.random() - 0.5);
+      const picked = [];
+      let m = 0;
+      for (const q of pool) {
+        const qm = Number(q.marks) || 2;
+        if (m + qm <= 8) {
+          picked.push(q);
+          m += qm;
+        }
+        if (m >= 8) break;
+      }
+      if (m < 8) {
+        for (const q of pool) {
+          if (!picked.includes(q)) {
+            picked.push(q);
+            m += Number(q.marks) || 2;
+            if (m >= 8) break;
+          }
+        }
+      }
+      return { topic, questions: picked, marks: m };
+    });
+    state.mockPaper = { caseObj, sec1Questions, sec2Sections };
+    state.mockAnswers = {};
+    state.mockResults = null;
+    state.mockSecondsLeft = 8100; // 2 hrs 15 mins (Official 2026-27 Qualifications Scotland Higher Exam)
+    state.activeTab = "mock";
+    state.mockTimerId = setInterval(() => {
+      if (state.mockSecondsLeft > 0 && !state.mockResults) {
+        state.mockSecondsLeft--;
+        const el = document.getElementById("mock-timer-display");
+        if (el) {
+          const m = String(Math.floor(state.mockSecondsLeft / 60)).padStart(2, "0");
+          const s = String(state.mockSecondsLeft % 60).padStart(2, "0");
+          el.textContent = `${m}:${s}`;
+        }
+      } else if (state.mockSecondsLeft <= 0) {
+        clearInterval(state.mockTimerId);
+      }
+    }, 1000);
+    render();
+  }
+
+  function renderFullMockTab() {
+    if (!state.mockPaper) {
+      return `
+        <section class="section-panel">
+          <p class="kicker">FULL 2026–27 HIGHER EXAM PAPER GENERATOR · 70 MARKS · 2 HOURS 15 MINUTES</p>
+          <h2>📄 Full 70-Mark Higher Business Mock Exam (2026–27 Format)</h2>
+          <p style="color:var(--text-secondary);font-size:14px;">
+            Generates a complete 2026–27 Qualifications Scotland Higher Business Management exam paper:
+            <strong>Section 1</strong> (30-mark Case Study with Financial Exhibits) + <strong>Section 2</strong> (five 8-mark sections = 40 marks across all 5 course areas), with a 2-hour 15-minute countdown timer, instant auto-marking, estimated Higher Grade Band (A–D), and a printable summary.
+          </p>
+          <button type="button" class="btn btn-primary" id="btn-start-full-mock">📄 Generate &amp; Start 70-Mark Mock Exam</button>
+        </section>
+      `;
+    }
+    const mins = String(Math.floor(state.mockSecondsLeft / 60)).padStart(2, "0");
+    const secs = String(state.mockSecondsLeft % 60).padStart(2, "0");
+    const { caseObj, sec1Questions, sec2Sections } = state.mockPaper;
+
+    return `
+      <section class="section-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <p class="kicker">QUALIFICATIONS SCOTLAND HIGHER MOCK EXAM · 2 HOURS 15 MINUTES</p>
+            <h2 style="margin:0;">📄 Full Mock Exam Paper</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" class="no-print">
+            <span class="badge badge-primary" style="font-size:15px;padding:6px 14px;">⏱️ <span id="mock-timer-display">${mins}:${secs}</span></span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-start-full-mock">↻ New Paper</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print Summary</button>
+          </div>
+        </div>
+
+        ${state.mockResults ? `
+          <div class="feedback-box ${state.mockResults.pct >= 70 ? "full-marks" : state.mockResults.pct >= 50 ? "partial-marks" : "zero-marks"}" style="margin-bottom:16px;">
+            <h3 style="margin:0 0 6px 0;">Mock Exam Result: ${state.mockResults.earned} / ${state.mockResults.total} marks (${state.mockResults.pct}%) — Estimated SQA Band: ${state.mockResults.grade}</h3>
+            <p style="margin:0;font-size:13.5px;">Pupil: <strong>${escapeHtml(state.user?.name || "Pupil")}</strong> · Date: ${new Date().toLocaleDateString("en-GB")} · Use the Print Summary button above for parents' night or teacher review.</p>
+          </div>
+        ` : ""}
+
+        ${caseObj ? `
+          <div style="padding:16px;border-radius:12px;background:#eff6ff;border:1.5px solid #93c5fd;margin-bottom:16px;">
+            <p class="kicker" style="margin-bottom:4px;">SECTION 1 · CASE STUDY STIMULUS</p>
+            <h3 style="margin:0 0 8px 0;">${escapeHtml(caseObj.title)}</h3>
+            <p style="margin:0 0 12px 0;font-size:13.5px;white-space:pre-line;">${escapeHtml(caseObj.scenario || caseObj.stimulus || "")}</p>
+            ${sec1Questions.map((q, idx) => {
+              const qKey = "s1-" + idx;
+              const res = state.mockResults?.details?.[qKey];
+              const qText = q.text || q.question || q.prompt || "";
+              return `
+                <div style="padding:12px;background:#fff;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;">
+                  <div style="font-weight:700;font-size:14px;margin-bottom:6px;">1(${String.fromCharCode(97 + idx)}) ${escapeHtml(qText)} <span class="badge badge-primary">${q.marks || 2} marks</span></div>
+                  <textarea rows="3" data-mock-q="${qKey}" onpaste="return false;" placeholder="Type your SQA answer here..." style="width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;">${escapeHtml(state.mockAnswers[qKey] || "")}</textarea>
+                  ${res ? `<div style="margin-top:6px;font-size:13px;font-weight:700;color:${res.marks === res.marksAvailable ? "#15803d" : "#b45309"};">Marked: ${res.marks} / ${res.marksAvailable} marks</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${sec2Sections.map((sec, sIdx) => `
+            <div style="padding:16px;border-radius:12px;background:#fff;border:1.5px solid var(--border);">
+              <p class="kicker" style="margin-bottom:4px;">SECTION 2 · QUESTION ${sIdx + 2} (${sec.marks} MARKS)</p>
+              <h3 style="margin:0 0 10px 0;">${escapeHtml(sec.topic)}</h3>
+              ${sec.questions.map((q, qIdx) => {
+                const qKey = `s2-${sIdx}-${qIdx}`;
+                const res = state.mockResults?.details?.[qKey];
+                const qText = q.question || q.prompt || q.text || "";
+                return `
+                  <div style="margin-bottom:12px;">
+                    <div style="font-weight:700;font-size:14px;margin-bottom:6px;">${sIdx + 2}(${String.fromCharCode(97 + qIdx)}) ${escapeHtml(qText)} <span class="badge badge-primary">${q.marks || 2} marks</span></div>
+                    <textarea rows="3" data-mock-q="${qKey}" onpaste="return false;" placeholder="Type your SQA answer here..." style="width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;">${escapeHtml(state.mockAnswers[qKey] || "")}</textarea>
+                    ${res ? `<div style="margin-top:6px;font-size:13px;font-weight:700;color:${res.marks === res.marksAvailable ? "#15803d" : "#b45309"};">Marked: ${res.marks} / ${res.marksAvailable} marks</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `).join("")}
+        </div>
+
+        ${!state.mockResults ? `
+          <div style="margin-top:16px;" class="no-print">
+            <button type="button" class="btn btn-primary" id="btn-submit-full-mock" style="width:100%;padding:13px;font-size:15px;">
+              ✅ Submit &amp; Auto-Mark Full Mock Exam
+            </button>
+          </div>
+        ` : ""}
+      </section>
+    `;
+  }
+
+  function renderClassLeaderboardCard() {
+    const myClass = String(state.user?.classCode || "").toUpperCase();
+    if (!myClass || myClass === "TEACHER") return "";
+    const classmates = (state.pupils || []).filter(p => String(p.classCode || "").toUpperCase() === myClass);
+    const ranked = classmates.map(p => {
+      const pAtt = (state.attempts || []).filter(a => a.userId === p.userId || a.userName?.toLowerCase() === p.name?.toLowerCase());
+      const xp = pAtt.length * 10 + pAtt.filter(a => a.percentage === 100).length * 15;
+      const parts = String(p.name || "Pupil").trim().split(/\s+/);
+      const shortName = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
+      return { userId: p.userId, shortName, xp, isMe: p.userId === state.user?.userId || p.name?.toLowerCase() === state.user?.name?.toLowerCase() };
+    }).sort((a, b) => b.xp - a.xp).slice(0, 5);
+    if (!ranked.length) return "";
+    return `
+      <div style="margin-top:14px;padding:14px 16px;border-radius:12px;background:#f0f7ff;border:1.5px solid #93c5fd;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14.5px;color:#172554;">🏆 Class ${escapeHtml(state.user?.className || myClass)} XP Leaderboard</strong>
+          <span class="badge badge-primary">🔥 ${state.streakData?.days || 1}-day streak</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          ${ranked.map((r, i) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:${r.isMe ? "#dbeafe" : "#fff"};border:1px solid ${r.isMe ? "#1d4ed8" : "#e2e8f0"};font-size:13px;">
+              <span><strong>#${i + 1}</strong> ${escapeHtml(r.shortName)} ${r.isMe ? "<strong>(You)</strong>" : ""}</span>
+              <span style="font-weight:700;color:#1e40af;">${r.xp} XP</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMainHub() {
+    const analytics = computeAnalytics();
+    const isTeacher = isTeacherUser(state.user);
+    const isOwnerTeacher = Boolean(
+      state.user?.owner ||
+      state.user?.role === "admin" ||
+      (state.user?.name || "").toLowerCase().includes("straub")
+    );
+    const teacherVisibleClassCodes = new Set(getVisibleClassesForTeacher().map(c => String(c.code || "").toUpperCase()));
+    const teacherPupilCount = isTeacher
+      ? (isOwnerTeacher || (state.user?.assignedClasses || []).includes("ALL")
+          ? state.pupils.length
+          : state.pupils.filter(p => teacherVisibleClassCodes.has(String(p.classCode || "").toUpperCase())).length)
+      : 0;
+    const topicsPractisedCount = new Set(getUserAttempts().map(a => a.topic).filter(Boolean)).size;
+
+    return `
+      <div class="app-shell">
+        <header class="top-bar">
+          <div class="brand-row">
+            <span class="brand-badge">HIGHER BUSINESS</span>
+            <div>
+              <strong style="font-size:16px;display:block;">Higher Business Management Revision Hub</strong>
+              <span style="font-size:12.5px;color:var(--text-muted);">Qualifications Scotland (SQA) Course &amp; Marking Guidance</span>
+            </div>
+          </div>
+          <div class="user-pill-row">
+            ${!isStandaloneApp ? `
+              <button type="button" class="btn btn-primary btn-sm" id="btn-top-install-app" style="background:#1d4ed8;">
+                📲 Add App to Phone
+              </button>
+            ` : ""}
+            <span class="badge badge-primary">
+              👤 ${escapeHtml(state.user.name)} ${state.user.classCode ? `(${escapeHtml(state.user.classCode)})` : "(Teacher)"}
+            </span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-logout">
+              Sign out
+            </button>
+          </div>
+        </header>
+        ${state.showTopPhoneModal && !isStandaloneApp ? `
+          <div style="margin:12px auto 0;max-width:1180px;padding:12px 16px;background:#eff6ff;border:1.5px solid #1d4ed8;border-radius:12px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong>📲 Add the Royal Blue "Higher Business" App Icon to Your Phone Screen:</strong><br/>
+              🍎 <strong>iPhone (Safari):</strong> Tap <strong>Share (↑)</strong> at the bottom &rarr; tap <strong>"Add to Home Screen" (➕)</strong> &rarr; <strong>Add</strong>.<br/>
+              🤖 <strong>Android (Chrome):</strong> Tap the <strong>3 dots (⋮)</strong> top-right &rarr; tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-close-top-install">Got it</button>
+          </div>
+        ` : ""}
+
+        <!-- NAVIGATION TABS -->
+        <nav class="nav-tabs" id="hub-workspace" style="margin-top:14px;">
+          ${isTeacher ? `
+            <button type="button" class="nav-tab ${state.activeTab === "teacher" ? "active" : ""}" data-tab="teacher" style="font-weight:800;">
+              🎓 Teacher Dashboard (${teacherPupilCount} ${teacherPupilCount === 1 ? "Pupil" : "Pupils"} · Results &amp; Homework)
+            </button>
+          ` : ""}
+          <button type="button" class="nav-tab ${state.activeTab === "dashboard" ? "active" : ""}" data-tab="dashboard">
+            🏠 My Dashboard
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "drills" ? "active" : ""}" data-tab="drills">
+            ⚡ Command Word Drills
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "practice" ? "active" : ""}" data-tab="practice">
+            📝 Practice
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "lessons" ? "active" : ""}" data-tab="lessons">
+            ▶ Lessons &amp; Videos
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "cases" ? "active" : ""}" data-tab="cases">
+            🏢 Case Studies
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "homework" ? "active" : ""}" data-tab="homework">
+            📅 Homework
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "progress" ? "active" : ""}" data-tab="progress">
+            📊 My Progress
+          </button>
+        </nav>
+
+        ${state.activeTab === "teacher" ? renderTeacherTab() : ""}
+
+        ${state.activeTab === "dashboard" ? `
+          <section class="dashboard-overview">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <p class="kicker">YOUR REVISION SPACE · LEARNING OVERVIEW</p>
+                <h1 style="font-size:21px;margin:0;">Welcome to your revision dashboard, ${escapeHtml(state.user.name)}</h1>
+                <p style="margin:4px 0 0 0;font-size:13.5px;color:var(--text-secondary);">Pick a topic, learn the key ideas, drill SQA command words, and practise exam-style questions. Your progress is saved as you go.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-primary">Questions attempted: ${analytics.totalAttempts}</span>
+                <span class="badge badge-success">Average mark: ${analytics.avgPct}%</span>
+                <span class="badge">Course areas practised: ${topicsPractisedCount} / 5</span>
+                <span class="badge">Revision Challenge: ${Math.min(5, analytics.uniqueQuestionsCount)} / 5</span>
+                <span class="badge badge-primary">🔥 XP: ${analytics.totalAttempts * 10 + (analytics.fullMarksCount || 0) * 15}</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:14px;">
+              <button type="button" class="btn btn-primary btn-sm" data-tab="drills">⚡ Command Drills</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tab="flashcards">🃏 Key Term Flashcards</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tab="homework">📅 Monthly Homework</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tab="lessons">▶ Lessons &amp; Videos</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tab="practice">📝 Past Papers</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tab="cases">🏢 Case Studies</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tab="assignment">📋 Higher Assignment</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-launch-mini-exam">⏱️ 10-Mark Sprint</button>
+              <button type="button" class="btn btn-primary btn-sm" data-tab="mock" style="background:#1e3a8a;border-color:#1e3a8a;">📄 70-Mark Mock</button>
+              <button type="button" class="btn btn-outline btn-sm" data-goto-drill="${escapeHtml((analytics.commandStats || []).slice().sort((a,b) => (a.avgPct||0) - (b.avgPct||0))[0]?.key || 'explain')}">🧠 Fix Weakest Area</button>
+            </div>
+
+            ${renderClassLeaderboardCard()}
+
+            <details style="margin-top:12px;font-size:13px;color:var(--text-secondary);background:var(--surface-alt);padding:8px 12px;border-radius:8px;border:1px solid var(--border);">
+              <summary style="font-weight:700;cursor:pointer;color:var(--text);">Exam information and official SQA course specification</summary>
+              <p style="margin:6px 0 0 0;">
+                <strong>2026–27 Higher exam (updated):</strong> 70 marks in 2 hours 15 minutes (78% of grade). Section 1: one 30-mark case study question. Section 2: five 8-mark questions (40 marks). The Higher assignment has 30 raw marks, scaled to 20 (22% of the overall assessment; max 2,000 words + 4 A4 pages of appendices).
+                <a href="https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-bus-management.pdf" target="_blank" rel="noreferrer" style="color:var(--primary);font-weight:600;">Official course specification ↗</a> ·
+                <a href="https://www.sqa.org.uk/sqa/files_ccc/h-sqp-business-management.pdf" target="_blank" rel="noreferrer" style="color:var(--primary);font-weight:600;">2026 specimen paper &amp; marking instructions ↗</a>
+              </p>
+            </details>
+
+            <h3 style="font-size:15px;margin:16px 0 6px 0;">Higher Business Management Course Areas (SCQF Level 6)</h3>
+            <div class="course-grid">
+              ${Object.entries(DATA.courseAreas).map(([topic, subtopics], idx) => `
+                <div class="course-card">
+                  <div>
+                    <span class="course-num">0${idx + 1}</span>
+                    <h3 style="font-size:16px;margin:0 0 4px 0;">${escapeHtml(topic)}</h3>
+                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);">
+                      ${subtopics.length} video lessons · definitions, examples, flashcards &amp; SQA drills
+                    </p>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" data-card-lessons="${escapeHtml(topic)}">
+                      ▶ Lessons &amp; Videos
+                    </button>
+                    <button type="button" class="btn btn-soft btn-sm" data-drill-topic="${escapeHtml(topic)}">
+                      ⚡ Command Drills
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        ${state.activeTab === "drills" ? renderDrillsTab(analytics) : ""}
+        ${state.activeTab === "lessons" ? renderLessonsTab() : ""}
+        ${state.activeTab === "practice" ? renderPracticeTab() : ""}
+        ${state.activeTab === "cases" ? renderCasesTab() : ""}
+        ${state.activeTab === "homework" ? renderHomeworkTab() : ""}
+        ${state.activeTab === "progress" ? renderProgressTab(analytics) : ""}
+        ${state.activeTab === "exam" ? renderMiniExamTab() : ""}
+        ${state.activeTab === "flashcards" ? renderFlashcardsTab() : ""}
+        ${state.activeTab === "assignment" ? renderAssignmentTab() : ""}
+        ${state.activeTab === "mock" ? renderFullMockTab() : ""}
+
+        <!-- MOBILE BOTTOM NAVIGATION DOCK -->
+        <nav class="mobile-dock">
+          ${isTeacher ? `<button type="button" class="${state.activeTab === "teacher" ? "active" : ""}" data-tab="teacher">🎓<span>Teacher</span></button>` : ""}
+          <button type="button" class="${state.activeTab === "dashboard" ? "active" : ""}" data-tab="dashboard">🏠<span>Home</span></button>
+          <button type="button" class="${state.activeTab === "drills" ? "active" : ""}" data-tab="drills">⚡<span>Drills</span></button>
+          <button type="button" class="${state.activeTab === "practice" ? "active" : ""}" data-tab="practice">📝<span>Practice</span></button>
+          <button type="button" class="${state.activeTab === "lessons" ? "active" : ""}" data-tab="lessons">▶<span>Lessons</span></button>
+          <button type="button" class="${state.activeTab === "homework" ? "active" : ""}" data-tab="homework">📅<span>HW</span></button>
+          <button type="button" class="${state.activeTab === "progress" ? "active" : ""}" data-tab="progress">📊<span>Progress</span></button>
+        </nav>
+      </div>
+    `;
+  }
+
+  function render() {
+    const root = document.getElementById("app");
+    if (!root) return;
+    root.innerHTML = state.user ? renderMainHub() : renderLogin();
+    bindEvents();
+  }
+
+  function recordAttempt(q, answer, result, mode) {
+    const att = {
+      id: "att-" + Date.now(),
+      userId: state.user?.userId || "local-user",
+      userName: state.user?.name || "Pupil",
+      classCode: state.user?.classCode || "BM4B1",
+      questionId: q.id,
+      topic: q.topic,
+      subtopic: q.subtopic,
+      primaryCommand: q.primaryCommand,
+      level: q.computedLevel || q.level || "B",
+      mode,
+      answer,
+      marks: result.marks,
+      marksAvailable: q.marks,
+      percentage: result.percentage,
+      awardedPoints: result.awardedPoints,
+      improvements: result.improvements,
+      createdAt: new Date().toISOString()
+    };
+    state.attempts.unshift(att);
+    saveLocalState();
+    cloudPut("attempts/" + safeFirebaseKey(att.id), att);
+
+    fetch("/_api/mark-answer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        userId: att.userId,
+        userName: att.userName,
+        classCode: att.classCode,
+        questionId: q.id,
+        answer,
+        mode
+      })
+    }).catch(() => {});
+  }
+
+  function bindEvents() {
+    // Login form
+    const loginForm = document.getElementById("pupil-login-form");
+    if (loginForm) {
+      const nameIn = document.getElementById("pupil-name");
+      const codeIn = document.getElementById("class-code");
+      const hintEl = document.getElementById("pupil-recognition-hint");
+
+      const updateRecognitionHint = () => {
+        if (!hintEl) return;
+        const matched = findExistingPupilByName(state.loginName, state.loginCode);
+        if (matched) {
+          hintEl.style.color = "var(--success)";
+          hintEl.textContent = `✓ Returning pupil recognised: ${matched.name} (${matched.className || matched.classCode} · Code ${matched.classCode}) — no class code needed!`;
+        } else if (state.loginName.trim().length >= 2) {
+          hintEl.style.color = "var(--text-muted)";
+          hintEl.textContent = "First time logging in? Enter your class code below once (5HBM1, 5HBM2, 6HBM1, or HBM1).";
+        } else {
+          hintEl.style.color = "var(--text-muted)";
+          hintEl.textContent = "Already logged in before? Leave the class code box blank.";
+        }
+      };
+
+      nameIn?.addEventListener("input", e => {
+        state.loginName = e.target.value;
+        state.loginError = "";
+        updateRecognitionHint();
+      });
+      codeIn?.addEventListener("input", e => {
+        state.loginCode = e.target.value;
+        state.loginError = "";
+        updateRecognitionHint();
+      });
+
+      loginForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = state.loginName.trim();
+        const code = state.loginCode.trim().toUpperCase();
+        // Private Teacher Access directly from the installed phone app (no teacher buttons shown to pupils)
+        const matchedTeacher = matchTeacherAccount(name, code);
+        if (matchedTeacher) {
+          state.user = matchedTeacher;
+          state.teacherUnlocked = true;
+          state.activeTab = "teacher";
+          state.teacherClassFilter = "ALL";
+          state.loginError = "";
+          saveLocalState();
+          return render();
+        }
+        if (name.toLowerCase() === "lee morgan") {
+          state.user = {
+            userId: "teacher-lee-morgan",
+            name: "Lee Morgan",
+            role: "teacher",
+            teacher: true,
+            owner: false,
+            pinVerified: true,
+            assignedClasses: [],
+            classCode: "TEACHER",
+            className: "Teacher"
+          };
+          state.teacherUnlocked = true;
+          state.activeTab = "teacher";
+          state.teacherClassFilter = "ALL";
+          state.loginError = "";
+          saveLocalState();
+          return render();
+        }
+        if (name.toLowerCase() === "craig stephenson") {
+          state.user = {
+            userId: "teacher-craig-stephenson",
+            name: "Craig Stephenson",
+            role: "teacher",
+            teacher: true,
+            owner: false,
+            pinVerified: true,
+            assignedClasses: [],
+            classCode: "TEACHER",
+            className: "Teacher"
+          };
+          state.teacherUnlocked = true;
+          state.activeTab = "teacher";
+          state.teacherClassFilter = "ALL";
+          state.loginError = "";
+          saveLocalState();
+          return render();
+        }
+        if (name.toLowerCase() === "rebecca" || name.toLowerCase().startsWith("rebecca ")) {
+          const customOwn = (state.classes || []).filter(c => c.createdBy === "Rebecca" || c.createdBy === name).map(c => String(c.code).toUpperCase());
+          state.user = {
+            userId: "teacher-rebecca",
+            name: name || "Rebecca",
+            role: "teacher",
+            teacher: true,
+            owner: false,
+            pinVerified: true,
+            assignedClasses: customOwn,
+            classCode: "TEACHER",
+            className: "Teacher"
+          };
+          state.teacherUnlocked = true;
+          state.activeTab = "teacher";
+          state.teacherClassFilter = "ALL";
+          state.loginError = "";
+          saveLocalState();
+          return render();
+        }
+        const nameParts = name.split(/\s+/).filter(Boolean);
+        if (nameParts.length < 2 || nameParts[0].length < 2 || nameParts[nameParts.length - 1].length < 2) {
+          state.loginError = "Please enter your full First Name and Surname (e.g. Sophie Miller).";
+          return render();
+        }
+        if (isBlockedCelebrityOrFakeName(name)) {
+          state.loginError = "Please enter your real First Name and Surname — celebrity, fictional, or joke names are not allowed.";
+          return render();
+        }
+        try {
+          const res = await fetch("/_api/pupil-class-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, code })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            state.user = data.user;
+            state.rememberedPupil = data.user;
+            state.loginError = "";
+            saveLocalState();
+            await syncFromServer();
+            return render();
+          } else if (res.status === 400) {
+            const errData = await res.json().catch(() => ({}));
+            if (errData.error && !findExistingPupilByName(name, code)) {
+              state.loginError = errData.error;
+              return render();
+            }
+          }
+        } catch {}
+
+        // Offline / standalone fallback with strict class code validation (4GBM/4GBM1, 4FBM/4FBM2, 4CBM/4CBM3, ABCD, or teacher-added classes)
+        const existingPupil = findExistingPupilByName(name, code);
+        if (existingPupil) {
+          state.user = { ...existingPupil, role: "user" };
+          state.rememberedPupil = state.user;
+          state.loginError = "";
+        } else {
+          if (code.length < 2) {
+            state.loginError = "First time logging in? Please enter your Class Code once (5HBM1, 5HBM2, 6HBM1, or HBM1). Next time you will only need your name!";
+            return render();
+          }
+          let matchedClass = findValidClassByCode(code);
+          if (!matchedClass) {
+            await syncFromServer();
+            matchedClass = findValidClassByCode(code);
+          }
+          if (!matchedClass) {
+            state.loginError = `Class code "${code}" was not recognised. Please check your class code with your teacher (e.g. 5HBM1, 5HBM2, 6HBM1, HBM1, or your teacher's class code).`;
+            return render();
+          }
+          const finalCode = String(matchedClass.code || code).toUpperCase();
+          const finalClassName = matchedClass.name || finalCode;
+          state.user = {
+            userId: "pupil-" + name.toLowerCase().replace(/\s+/g, "-"),
+            name,
+            classCode: finalCode,
+            className: finalClassName,
+            role: "user"
+          };
+          state.rememberedPupil = state.user;
+          const newPupil = { userId: state.user.userId, name, classCode: finalCode, className: finalClassName, lastActiveAt: new Date().toISOString() };
+          state.pupils.push(newPupil);
+          cloudPut("pupils/" + safeFirebaseKey(state.user.userId), newPupil);
+          state.loginError = "";
+        }
+        if (state.user && state.user.role === "user") {
+          cloudPut("pupils/" + safeFirebaseKey(state.user.userId), {
+            userId: state.user.userId,
+            name: state.user.name,
+            classCode: state.user.classCode,
+            className: state.user.className || state.user.classCode,
+            lastActiveAt: new Date().toISOString()
+          });
+        }
+        saveLocalState();
+        render();
+      });
+    }
+
+    document.getElementById("btn-continue-remembered")?.addEventListener("click", () => {
+      if (state.rememberedPupil) {
+        state.user = { ...state.rememberedPupil, role: "user" };
+        saveLocalState();
+        render();
+      }
+    });
+
+    document.getElementById("btn-install-phone-app")?.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          return;
+        } catch {}
+      }
+      state.showPhoneAppModal = !state.showPhoneAppModal;
+      render();
+    });
+
+    document.getElementById("btn-top-install-app")?.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          return;
+        } catch {}
+      }
+      state.showTopPhoneModal = !state.showTopPhoneModal;
+      render();
+    });
+
+    document.getElementById("btn-close-top-install")?.addEventListener("click", () => {
+      state.showTopPhoneModal = false;
+      render();
+    });
+
+    document.querySelectorAll("[data-demo-pupil]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [pName, pCode] = btn.getAttribute("data-demo-pupil").split("||");
+        state.loginName = pName;
+        state.loginCode = pCode;
+        const found = state.pupils.find(p => p.name.toLowerCase() === pName.toLowerCase());
+        state.user = found ? { ...found, role: "user" } : { userId: "pupil-demo", name: pName, classCode: pCode, role: "user" };
+        state.rememberedPupil = state.user;
+        state.activeTab = "dashboard";
+        saveLocalState();
+        render();
+      });
+    });
+
+    document.getElementById("teacher-name-field")?.addEventListener("input", e => {
+      state.teacherNameInput = e.target.value;
+    });
+
+    document.getElementById("teacher-pin-field")?.addEventListener("input", e => {
+      state.teacherPinInput = e.target.value;
+      state.teacherPinError = "";
+    });
+
+    document.getElementById("teacher-pin-field")?.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btn-teacher-login")?.click();
+      }
+    });
+
+    document.getElementById("btn-teacher-login")?.addEventListener("click", async () => {
+      const matchedTeacher = matchTeacherAccount(state.teacherNameInput, state.teacherPinInput);
+      if (!matchedTeacher) {
+        state.teacherPinError = "Incorrect Teacher Name or PIN. Please enter your Teacher Name and PIN to access the Teacher Dashboard.";
+        render();
+        return;
+      }
+      state.teacherPinError = "";
+      state.teacherUnlocked = true;
+      state.user = matchedTeacher;
+      state.teacherClassFilter = "ALL";
+      state.activeTab = "teacher";
+      saveLocalState();
+      await syncFromServer();
+      render();
+    });
+
+    document.getElementById("btn-logout")?.addEventListener("click", () => {
+      state.user = null;
+      state.teacherUnlocked = false;
+      state.teacherPinInput = "";
+      saveLocalState();
+      render();
+    });
+
+    // Main Tabs
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.getAttribute("data-tab");
+        render();
+      });
+    });
+
+    // Course card quick-launch
+    document.querySelectorAll("[data-card-lessons]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const topic = btn.getAttribute("data-card-lessons");
+        state.lessonTopic = topic;
+        state.lessonTitle = DATA.courseAreas[topic]?.[0] || "";
+        state.activeTab = "lessons";
+        render();
+        document.getElementById("hub-workspace")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-drill-topic]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.drillTopic = btn.getAttribute("data-drill-topic");
+        state.drillIndex = 0;
+        state.drillAnswer = "";
+        state.drillResult = null;
+        state.activeTab = "drills";
+        render();
+        document.getElementById("hub-workspace")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-open-lesson]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [topic, sub] = btn.getAttribute("data-open-lesson").split("||");
+        state.lessonTopic = topic;
+        state.lessonTitle = sub;
+        state.activeTab = "lessons";
+        render();
+        document.getElementById("hub-workspace")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-goto-drill]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.drillCategory = btn.getAttribute("data-goto-drill");
+        state.drillIndex = 0;
+        state.drillAnswer = "";
+        state.drillResult = null;
+        state.drillShowHint = false;
+        state.drillShowSolution = false;
+        state.drillEmptyError = "";
+        state.activeTab = "drills";
+        render();
+        setTimeout(() => {
+          document.getElementById("drill-question-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
+      });
+    });
+
+    // READ ALOUD, TIMED MINI-EXAM & PRINT REPORT EVENTS
+    document.querySelectorAll("[data-read-text]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        speakText(btn.getAttribute("data-read-text") || "");
+      });
+    });
+
+    document.getElementById("btn-launch-mini-exam")?.addEventListener("click", startMiniExam);
+    document.getElementById("btn-start-mini-exam")?.addEventListener("click", startMiniExam);
+
+    document.querySelectorAll("[data-exam-input]").forEach(box => {
+      box.addEventListener("input", e => {
+        state.examAnswers[box.getAttribute("data-exam-input")] = e.target.value;
+      });
+    });
+
+    document.getElementById("btn-submit-mini-exam")?.addEventListener("click", () => {
+      if (state.examTimerId) clearInterval(state.examTimerId);
+      state.examRunning = false;
+      let earned = 0, total = 0;
+      const items = state.examQuestions.map(q => {
+        const ans = state.examAnswers[q.id] || "";
+        const res = markSqaClient(q, ans);
+        earned += res.marks;
+        total += res.maxMarks;
+        if (ans.trim()) recordAttempt(q, ans, res, "exam");
+        return res;
+      });
+      const pct = total ? Math.round((earned / total) * 100) : 0;
+      const grade = pct >= 70 ? "Grade A" : pct >= 60 ? "Grade B" : pct >= 50 ? "Grade C" : pct >= 40 ? "Grade D" : "No Award (Keep Practising!)";
+      state.examResults = { earned, total, pct, grade, items };
+      render();
+    });
+
+    document.getElementById("btn-print-teacher-report")?.addEventListener("click", () => {
+      window.print();
+    });
+
+    // CLASS TRACKING IMPORT / EDIT / EXPORT EVENTS
+    document.getElementById("tracking-class-filter")?.addEventListener("change", e => {
+      state.trackingClassFilter = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll("[data-track-key]").forEach(inp => {
+      inp.addEventListener("input", e => {
+        const key = inp.getAttribute("data-track-key");
+        const field = inp.getAttribute("data-track-field");
+        state.trackingRecords = state.trackingRecords || {};
+        if (!state.trackingRecords[key]) {
+          const p = (state.pupils || []).find(x => (x.name || "").trim().toLowerCase() === key);
+          state.trackingRecords[key] = { name: p?.name || key, className: p?.className || p?.classCode || "" };
+        }
+        state.trackingRecords[key][field] = e.target.value;
+        saveLocalState();
+        const st = document.getElementById("tracking-save-status");
+        if (st) st.textContent = "✓ Saved just now";
+      });
+    });
+
+    document.getElementById("btn-add-tracking-row")?.addEventListener("click", () => {
+      const name = prompt("Enter pupil full name:");
+      if (!name || !name.trim()) return;
+      const cls = prompt("Enter class (e.g. 5HBM1, 5HBM2, 6HBM1, HBM1):", state.trackingClassFilter !== "All" ? state.trackingClassFilter : "5HBM1") || "";
+      const key = name.trim().toLowerCase();
+      state.trackingRecords = state.trackingRecords || {};
+      state.trackingRecords[key] = { ...(state.trackingRecords[key] || {}), name: name.trim(), className: cls.trim() };
+      saveLocalState();
+      render();
+    });
+
+    document.getElementById("tracking-csv-file")?.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const text = String(ev.target?.result || "");
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) { alert("CSV file appears empty."); return; }
+        const parseCsvLine = line => {
+          const res = []; let cur = ""; let inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') { inQ = !inQ; }
+            else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ""; }
+            else cur += ch;
+          }
+          res.push(cur.trim());
+          return res;
+        };
+        const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+        const findCol = keys => headers.findIndex(h => keys.some(k => h.includes(k)));
+        const iName = Math.max(0, findCol(["name", "pupil", "student"]));
+        const iClass = findCol(["class", "reg", "group"]);
+        const iTarget = findCol(["target", "tg"]);
+        const iWork = findCol(["work", "current", "grade", "wg"]);
+        const iPrelim = findCol(["prelim", "exam", "test", "score"]);
+        const iAssign = findCol(["assign", "coursework"]);
+        const iEffort = findCol(["effort", "behav", "att"]);
+        const iNotes = findCol(["note", "comment", "next", "interven"]);
+
+        state.trackingRecords = state.trackingRecords || {};
+        let count = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          const name = (cols[iName] || "").trim();
+          if (!name) continue;
+          const key = name.toLowerCase();
+          const prev = state.trackingRecords[key] || {};
+          state.trackingRecords[key] = {
+            ...prev,
+            name,
+            className: iClass >= 0 ? (cols[iClass] || prev.className || "") : (prev.className || ""),
+            target: iTarget >= 0 ? (cols[iTarget] || prev.target || "") : (prev.target || ""),
+            working: iWork >= 0 ? (cols[iWork] || prev.working || "") : (prev.working || ""),
+            prelim: iPrelim >= 0 ? (cols[iPrelim] || prev.prelim || "") : (prev.prelim || ""),
+            assignment: iAssign >= 0 ? (cols[iAssign] || prev.assignment || "") : (prev.assignment || ""),
+            effort: iEffort >= 0 ? (cols[iEffort] || prev.effort || "") : (prev.effort || ""),
+            notes: iNotes >= 0 ? (cols[iNotes] || prev.notes || "") : (prev.notes || "")
+          };
+          count++;
+        }
+        saveLocalState();
+        alert(`Imported tracking data for ${count} pupils!`);
+        render();
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btn-export-tracking-csv")?.addEventListener("click", () => {
+      const esc = v => '"' + String(v || "").replace(/"/g, '""') + '"';
+      const rows = [["Pupil Name", "Class", "Target Grade", "Working Grade", "Prelim %", "Assignment /30", "Effort", "Teacher Notes"]];
+      const seen = new Set();
+      for (const p of (state.pupils || [])) {
+        const key = (p.name || "").trim().toLowerCase();
+        seen.add(key);
+        const rec = (state.trackingRecords || {})[key] || {};
+        rows.push([rec.name || p.name, rec.className || p.className || p.classCode || "", rec.target || "", rec.working || "", rec.prelim || "", rec.assignment || "", rec.effort || "", rec.notes || ""]);
+      }
+      for (const [key, rec] of Object.entries(state.trackingRecords || {})) {
+        if (seen.has(key)) continue;
+        rows.push([rec.name || key, rec.className || "", rec.target || "", rec.working || "", rec.prelim || "", rec.assignment || "", rec.effort || "", rec.notes || ""]);
+      }
+      const csv = rows.map(r => r.map(esc).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Higher_Business_Class_Tracking.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Prevent copy/paste cheating into pupil answer boxes
+    document.querySelectorAll("#drill-answer-box, #prac-answer-box, [data-case-input], [data-hw-input], [data-exam-input]").forEach(box => {
+      box.addEventListener("paste", e => {
+        e.preventDefault();
+        alert("✏️ Please type your answer in your own words — pasting is disabled so you remember it for the SQA exam!");
+      });
+    });
+
+    // DRILLS TAB EVENTS
+    document.querySelectorAll("[data-drill-cat]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.drillCategory = el.getAttribute("data-drill-cat");
+        state.drillIndex = 0;
+        state.drillAnswer = "";
+        state.drillResult = null;
+        state.drillShowHint = false;
+        state.drillShowSolution = false;
+        state.drillEmptyError = "";
+        render();
+        if (window.innerWidth <= 920) {
+          setTimeout(() => {
+            document.getElementById("drill-question-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 40);
+        }
+      });
+    });
+
+    document.getElementById("drill-topic-select")?.addEventListener("change", e => {
+      state.drillTopic = e.target.value;
+      state.drillIndex = 0;
+      state.drillAnswer = "";
+      state.drillResult = null;
+      state.drillShowSolution = false;
+      state.drillEmptyError = "";
+      render();
+    });
+
+    document.getElementById("drill-level-select")?.addEventListener("change", e => {
+      state.drillLevel = e.target.value;
+      state.drillIndex = 0;
+      state.drillAnswer = "";
+      state.drillResult = null;
+      state.drillShowSolution = false;
+      state.drillEmptyError = "";
+      render();
+    });
+
+    document.getElementById("btn-reset-drill-filters")?.addEventListener("click", () => {
+      state.drillTopic = "All topics";
+      state.drillLevel = "All levels";
+      state.drillIndex = 0;
+      state.drillAnswer = "";
+      state.drillResult = null;
+      state.drillShowSolution = false;
+      state.drillEmptyError = "";
+      render();
+    });
+
+    document.getElementById("btn-toggle-drill-blueprint")?.addEventListener("click", () => {
+      state.drillShowBlueprint = !state.drillShowBlueprint;
+      render();
+    });
+
+    document.getElementById("btn-toggle-drill-video")?.addEventListener("click", () => {
+      state.drillShowVideo = !state.drillShowVideo;
+      render();
+    });
+
+    document.getElementById("drill-question-jump")?.addEventListener("change", e => {
+      state.drillIndex = Number(e.target.value) || 0;
+      state.drillAnswer = "";
+      state.drillResult = null;
+      state.drillShowHint = false;
+      state.drillShowSolution = false;
+      state.drillEmptyError = "";
+      render();
+    });
+
+    const drillBox = document.getElementById("drill-answer-box");
+    if (drillBox) {
+      drillBox.addEventListener("input", e => {
+        state.drillAnswer = e.target.value;
+        if (state.drillEmptyError && state.drillAnswer.trim()) {
+          state.drillEmptyError = "";
+        }
+      });
+    }
+
+    document.getElementById("btn-mark-drill")?.addEventListener("click", () => {
+      const questions = getDrillQuestions();
+      const q = questions[Math.min(state.drillIndex, questions.length - 1)];
+      if (!q) return;
+      if (!state.drillAnswer.trim()) {
+        state.drillEmptyError = "✏️ Please type your answer in the box above before clicking Mark — or tap '👁 SQA Model Answer' to view the official solution!";
+        render();
+        document.getElementById("drill-answer-box")?.focus();
+        return;
+      }
+      state.drillEmptyError = "";
+      const res = markSqaClient(q, state.drillAnswer);
+      state.drillResult = res;
+      recordAttempt(q, state.drillAnswer, res, "drill");
+      render();
+    });
+
+    document.getElementById("btn-drill-hint")?.addEventListener("click", () => {
+      state.drillShowHint = !state.drillShowHint;
+      render();
+    });
+
+    document.getElementById("btn-drill-solution")?.addEventListener("click", () => {
+      state.drillShowSolution = !state.drillShowSolution;
+      render();
+    });
+
+    const goPrevDrill = () => {
+      const questions = getDrillQuestions();
+      state.drillIndex = questions.length ? (state.drillIndex - 1 + questions.length) % questions.length : 0;
+      state.drillAnswer = "";
+      state.drillResult = null;
+      state.drillShowHint = false;
+      state.drillShowSolution = false;
+      state.drillEmptyError = "";
+      render();
+    };
+
+    const goNextDrill = () => {
+      const questions = getDrillQuestions();
+      state.drillIndex = questions.length ? (state.drillIndex + 1) % questions.length : 0;
+      state.drillAnswer = "";
+      state.drillResult = null;
+      state.drillShowHint = false;
+      state.drillShowSolution = false;
+      state.drillEmptyError = "";
+      render();
+    };
+
+    document.getElementById("btn-prev-drill")?.addEventListener("click", goPrevDrill);
+    document.getElementById("btn-top-prev-drill")?.addEventListener("click", goPrevDrill);
+    document.getElementById("btn-next-drill")?.addEventListener("click", goNextDrill);
+    document.getElementById("btn-top-next-drill")?.addEventListener("click", goNextDrill);
+
+    // LESSONS TAB EVENTS
+    document.querySelectorAll("[data-select-lesson-topic]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-select-lesson-topic");
+        state.lessonTopic = t;
+        state.lessonTitle = DATA.courseAreas[t]?.[0] || "";
+        state.flashcardIdx = 0;
+        state.flashcardFlipped = false;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-select-lesson-title]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lessonTitle = btn.getAttribute("data-select-lesson-title");
+        state.flashcardIdx = 0;
+        state.flashcardFlipped = false;
+        render();
+      });
+    });
+
+    document.getElementById("flashcard-flip-box")?.addEventListener("click", e => {
+      if (e.target.closest("button")) return;
+      state.flashcardFlipped = !state.flashcardFlipped;
+      render();
+    });
+
+    document.getElementById("btn-card-need-revise")?.addEventListener("click", () => {
+      const topicLessons = DATA.lessons.filter(l => l.topic === state.lessonTopic);
+      const activeLesson = topicLessons.find(l => l.title === state.lessonTitle) || topicLessons[0];
+      const term = activeLesson?.definitions?.[state.flashcardIdx % activeLesson.definitions.length]?.term;
+      if (term && !state.reviseTerms.includes(term)) {
+        state.reviseTerms.push(term);
+      }
+      state.flashcardIdx++;
+      state.flashcardFlipped = false;
+      saveLocalState();
+      render();
+    });
+
+    document.getElementById("btn-card-know-this")?.addEventListener("click", () => {
+      const topicLessons = DATA.lessons.filter(l => l.topic === state.lessonTopic);
+      const activeLesson = topicLessons.find(l => l.title === state.lessonTitle) || topicLessons[0];
+      const term = activeLesson?.definitions?.[state.flashcardIdx % activeLesson.definitions.length]?.term;
+      if (term) {
+        state.reviseTerms = state.reviseTerms.filter(t => t !== term);
+      }
+      state.flashcardIdx++;
+      state.flashcardFlipped = false;
+      saveLocalState();
+      render();
+    });
+
+    document.querySelectorAll("[data-lesson-task-input]").forEach(box => {
+      box.addEventListener("input", e => {
+        state.lessonTaskAnswers[box.getAttribute("data-lesson-task-input")] = e.target.value;
+      });
+    });
+
+    document.querySelectorAll("[data-check-lesson-task]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-check-lesson-task");
+        state.lessonTaskRevealed[key] = !state.lessonTaskRevealed[key];
+        render();
+      });
+    });
+
+    document.getElementById("btn-save-custom-video")?.addEventListener("click", async e => {
+      const lessonTitle = e.currentTarget.getAttribute("data-lesson-title");
+      const rawUrl = document.getElementById("custom-video-input")?.value || "";
+      const vid = extractYouTubeId(rawUrl);
+      if (!vid) {
+        alert("Please paste a valid YouTube URL or 11-character YouTube Video ID.");
+        return;
+      }
+      state.customVideos[lessonTitle] = { videoId: vid, title: `Custom Teacher Video — ${lessonTitle}` };
+      saveLocalState();
+      fetch("/_api/custom-video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lessonTitle, videoId: vid })
+      }).catch(() => {});
+      render();
+    });
+
+    // PRACTICE TAB EVENTS
+    document.getElementById("prac-topic-select")?.addEventListener("change", e => {
+      state.practiceTopic = e.target.value;
+      state.practiceSubtopic = "All subtopics";
+      state.practiceYear = "All years";
+      state.practiceIdx = 0;
+      state.practiceAnswer = "";
+      state.practiceResult = null;
+      state.practiceEmptyError = "";
+      render();
+    });
+
+    document.getElementById("prac-subtopic-select")?.addEventListener("change", e => {
+      state.practiceSubtopic = e.target.value;
+      state.practiceIdx = 0;
+      state.practiceAnswer = "";
+      state.practiceResult = null;
+      state.practiceEmptyError = "";
+      render();
+    });
+
+    document.getElementById("prac-year-select")?.addEventListener("change", e => {
+      state.practiceYear = e.target.value;
+      state.practiceIdx = 0;
+      state.practiceAnswer = "";
+      state.practiceResult = null;
+      state.practiceEmptyError = "";
+      render();
+    });
+
+    document.getElementById("prac-level-select")?.addEventListener("change", e => {
+      state.practiceLevel = e.target.value;
+      state.practiceIdx = 0;
+      state.practiceAnswer = "";
+      state.practiceResult = null;
+      state.practiceEmptyError = "";
+      render();
+    });
+
+    document.getElementById("prac-answer-box")?.addEventListener("input", e => {
+      state.practiceAnswer = e.target.value;
+      if (state.practiceEmptyError && state.practiceAnswer.trim()) {
+        state.practiceEmptyError = "";
+      }
+    });
+
+    document.getElementById("btn-mark-prac")?.addEventListener("click", () => {
+      const questions = getPracticeQuestions();
+      const q = questions[Math.min(state.practiceIdx, questions.length - 1)];
+      if (!q) return;
+      if (!state.practiceAnswer.trim()) {
+        state.practiceEmptyError = "✏️ Please type your answer in the box above before clicking Submit Answer!";
+        render();
+        document.getElementById("prac-answer-box")?.focus();
+        return;
+      }
+      state.practiceEmptyError = "";
+      const res = markSqaClient(q, state.practiceAnswer);
+      state.practiceResult = res;
+      recordAttempt(q, state.practiceAnswer, res, "practice");
+      render();
+    });
+
+    document.getElementById("btn-prac-hint")?.addEventListener("click", () => {
+      state.practiceHint = !state.practiceHint;
+      render();
+    });
+
+    document.getElementById("btn-prac-catchup")?.addEventListener("click", () => {
+      state.practiceCatchup = !state.practiceCatchup;
+      render();
+    });
+
+    document.getElementById("btn-prev-prac")?.addEventListener("click", () => {
+      const questions = getPracticeQuestions();
+      state.practiceIdx = questions.length ? (state.practiceIdx - 1 + questions.length) % questions.length : 0;
+      state.practiceAnswer = "";
+      state.practiceResult = null;
+      state.practiceEmptyError = "";
+      render();
+    });
+
+    document.getElementById("btn-next-prac")?.addEventListener("click", () => {
+      const questions = getPracticeQuestions();
+      state.practiceIdx = questions.length ? (state.practiceIdx + 1) % questions.length : 0;
+      state.practiceAnswer = "";
+      state.practiceResult = null;
+      state.practiceEmptyError = "";
+      render();
+    });
+
+    // CASE STUDIES EVENTS
+    document.querySelectorAll("[data-select-case]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeCaseId = btn.getAttribute("data-select-case");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-case-hint]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-case-hint");
+        state.caseHints = state.caseHints || {};
+        state.caseHints[key] = !state.caseHints[key];
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-case-input]").forEach(box => {
+      box.addEventListener("input", e => {
+        const k = box.getAttribute("data-case-input");
+        state.caseAnswers[k] = e.target.value;
+        if (state.caseEmptyErrors?.[k] && e.target.value.trim()) {
+          delete state.caseEmptyErrors[k];
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-mark-case]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [caseId, idxStr] = btn.getAttribute("data-mark-case").split("||");
+        const idx = Number(idxStr);
+        const cs = DATA.caseStudies.find(c => c.id === caseId);
+        const qObj = cs?.questions?.[idx];
+        const key = `${caseId}-${idx}`;
+        const ans = state.caseAnswers[key] || "";
+        if (!qObj) return;
+        if (!ans.trim()) {
+          state.caseEmptyErrors = state.caseEmptyErrors || {};
+          state.caseEmptyErrors[key] = "✏️ Please type your case study answer in the box above before clicking Mark!";
+          render();
+          return;
+        }
+        if (state.caseEmptyErrors?.[key]) delete state.caseEmptyErrors[key];
+        const qText = qObj.text || qObj.q || "";
+        const qGuidance = qObj.guidance || qObj.points || [];
+        const res = markSqaClient({
+          marks: qObj.marks,
+          acceptedPoints: qGuidance,
+          primaryCommand: qText.trim().split(/\s+/)[0].toLowerCase(),
+          solution: qObj.solution || qGuidance.map(g => `• ${g} (1)`).join("\n")
+        }, ans);
+        state.caseResults[key] = res;
+        const csAtt = {
+          id: "csatt-" + Date.now(),
+          userId: state.user?.userId || "local",
+          userName: state.user?.name || "Pupil",
+          classCode: state.user?.classCode || "",
+          caseId,
+          questionIndex: idx,
+          answer: ans,
+          marks: res.marks,
+          marksAvailable: qObj.marks,
+          percentage: res.percentage,
+          createdAt: new Date().toLocaleString("en-GB")
+        };
+        state.caseAttempts.unshift(csAtt);
+        saveLocalState();
+        cloudPut("caseAttempts/" + safeFirebaseKey(csAtt.id), csAtt);
+        syncCurrentPupilToCloud();
+        render();
+      });
+    });
+
+    // HOMEWORK EVENTS
+    document.querySelectorAll("[data-select-hw-month]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeHwMonth = btn.getAttribute("data-select-hw-month");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-hw-input]").forEach(box => {
+      box.addEventListener("input", e => {
+        const hwId = box.getAttribute("data-hw-input");
+        state.hwAnswers[hwId] = e.target.value;
+        if (state.hwEmptyErrors?.[hwId] && e.target.value.trim()) {
+          delete state.hwEmptyErrors[hwId];
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-submit-hw]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const hwId = btn.getAttribute("data-submit-hw");
+        const hw = DATA.homework.find(h => h.id === hwId);
+        const ans = state.hwAnswers[hwId] || "";
+        if (!hw) return;
+        if (!ans.trim()) {
+          state.hwEmptyErrors = state.hwEmptyErrors || {};
+          state.hwEmptyErrors[hwId] = "✏️ Please type your homework answer in the box above before clicking Mark My Homework!";
+          render();
+          return;
+        }
+        if (state.hwEmptyErrors?.[hwId]) delete state.hwEmptyErrors[hwId];
+        const qText = hw.text || hw.question || "";
+        const qAccepted = hw.acceptedPoints || hw.points || [];
+        const res = markSqaClient({
+          marks: hw.marks,
+          acceptedPoints: qAccepted,
+          primaryCommand: qText.trim().split(/\s+/)[0].toLowerCase(),
+          solution: hw.solution || qAccepted.map(p => `• ${p} (1)`).join("\n")
+        }, ans);
+        state.hwResults[hwId] = res;
+        const hwSub = {
+          id: "hwsub-" + Date.now(),
+          userId: state.user?.userId || "local",
+          userName: state.user?.name || "Pupil",
+          classCode: state.user?.classCode || "",
+          questionId: hw.id,
+          month: hw.month,
+          topic: hw.topic,
+          answer: ans,
+          marks: res.marks,
+          marksAvailable: hw.marks,
+          percentage: res.percentage,
+          feedback: res.feedback,
+          awardedPoints: res.awardedPoints,
+          improvements: res.improvements,
+          submittedAt: new Date().toLocaleString("en-GB")
+        };
+        state.homeworkSubmissions.push(hwSub);
+        saveLocalState();
+        cloudPut("homeworkSubmissions/" + safeFirebaseKey(hwSub.id), hwSub);
+        syncCurrentPupilToCloud();
+        fetch("/_api/mark-homework", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: state.user?.userId,
+            userName: state.user?.name,
+            classCode: state.user?.classCode,
+            questionId: hw.id,
+            answer: ans
+          })
+        }).catch(() => {});
+        render();
+      });
+    });
+
+    // TEACHER EVENTS
+    document.getElementById("new-class-name")?.addEventListener("input", e => { state.newClassName = e.target.value; });
+    document.getElementById("new-class-code")?.addEventListener("input", e => { state.newClassCode = e.target.value; });
+
+    document.getElementById("btn-save-class")?.addEventListener("click", async () => {
+      const name = state.newClassName.trim();
+      const code = state.newClassCode.trim().toUpperCase().replace(/\s+/g, "");
+      if (!name || !code) return;
+      if (!state.classes.some(c => String(c.code || "").toUpperCase() === code)) {
+        const newCls = {
+          id: "cls-" + Date.now(),
+          name,
+          code,
+          createdBy: getCurrentTeacherDisplayName()
+        };
+        state.classes.push(newCls);
+        cloudPut("classes/" + safeFirebaseKey(code), newCls);
+      }
+      if (state.user && Array.isArray(state.user.assignedClasses) && !state.user.assignedClasses.includes("ALL")) {
+        if (!state.user.assignedClasses.includes(code)) {
+          state.user.assignedClasses.push(code);
+        }
+        const tRec = (state.teachers || []).find(t => t.id === state.user.userId || String(t.name).toLowerCase() === String(state.user.name || "").toLowerCase());
+        if (tRec && Array.isArray(tRec.assignedClasses) && !tRec.assignedClasses.includes("ALL") && !tRec.assignedClasses.includes(code)) {
+          tRec.assignedClasses.push(code);
+          cloudPut("teachers/" + safeFirebaseKey(tRec.id), tRec);
+        }
+      }
+      state.newClassName = "";
+      state.newClassCode = "";
+      saveLocalState();
+      fetch("/_api/school-classes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, code })
+      }).catch(() => {});
+      render();
+    });
+
+    document.getElementById("import-csv-box")?.addEventListener("input", e => {
+      state.importCsvText = e.target.value;
+    });
+
+    document.getElementById("btn-import-roster")?.addEventListener("click", async () => {
+      const lines = state.importCsvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const rows = [];
+      for (const line of lines) {
+        const parts = line.split(",").map(s => s.replace(/^"|"$/g, "").trim());
+        if (parts[0]?.toLowerCase() === "pupil") continue; // skip CSV header
+        if (parts.length >= 2) {
+          rows.push({ name: parts[0], code: parts[1].toUpperCase() });
+        }
+      }
+      if (rows.length === 0) return;
+      rows.forEach(r => {
+        const existingCls = findValidClassByCode(r.code);
+        let finalCode = existingCls ? String(existingCls.code).toUpperCase() : r.code;
+        let finalName = existingCls ? existingCls.name : "Class " + r.code;
+        if (!existingCls) {
+          const newCls = {
+            id: "cls-" + Date.now() + Math.random(),
+            name: finalName,
+            code: finalCode,
+            createdBy: getCurrentTeacherDisplayName()
+          };
+          state.classes.push(newCls);
+          cloudPut("classes/" + safeFirebaseKey(finalCode), newCls);
+        }
+        if (!state.pupils.some(p => p.name.toLowerCase() === r.name.toLowerCase() && p.classCode.toUpperCase() === finalCode)) {
+          const newPupil = {
+            userId: "pupil-" + r.name.toLowerCase().replace(/\s+/g, "-"),
+            name: r.name,
+            classCode: finalCode,
+            className: finalName
+          };
+          state.pupils.push(newPupil);
+          cloudPut("pupils/" + safeFirebaseKey(newPupil.userId), newPupil);
+        }
+      });
+      state.importStatusMsg = `Imported ${rows.length} pupil records & class codes!`;
+      state.importCsvText = "";
+      saveLocalState();
+      fetch("/_api/import-roster", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rows })
+      }).catch(() => {});
+      render();
+    });
+
+    document.getElementById("teacher-class-filter")?.addEventListener("change", e => {
+      state.teacherClassFilter = e.target.value;
+      state.selectedPupilInspect = null;
+      render();
+    });
+
+    document.getElementById("teacher-pupil-select")?.addEventListener("change", e => {
+      const val = e.target.value;
+      state.selectedPupilInspect = val === "ALL" ? null : val;
+      render();
+    });
+
+    document.getElementById("teacher-pupil-search")?.addEventListener("input", e => {
+      state.teacherSearchQuery = e.target.value;
+      render();
+      const inputEl = document.getElementById("teacher-pupil-search");
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
+      }
+    });
+
+    document.querySelectorAll("[data-inspect-pupil]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const uid = btn.getAttribute("data-inspect-pupil");
+        state.selectedPupilInspect = state.selectedPupilInspect === uid ? null : uid;
+        render();
+      });
+    });
+
+    document.getElementById("btn-close-pupil-inspect")?.addEventListener("click", () => {
+      state.selectedPupilInspect = null;
+      render();
+    });
+
+    document.getElementById("btn-export-csv")?.addEventListener("click", () => {
+      const headers = [
+        "Pupil",
+        "Class",
+        "Practice attempts",
+        "Practice average %",
+        "Homework submitted",
+        "Homework average %",
+        "Case-study attempts",
+        "Weakest subtopic",
+        "Weakest command word",
+        "Last activity"
+      ];
+      const rows = state.pupils.map(p => {
+        const pAtt = state.attempts.filter(a => a.userId === p.userId || (a.userName?.toLowerCase() === p.name.toLowerCase() && a.classCode?.toUpperCase() === p.classCode.toUpperCase()));
+        const pHw = state.homeworkSubmissions.filter(s => s.userId === p.userId || (s.userName?.toLowerCase() === p.name.toLowerCase() && s.classCode?.toUpperCase() === p.classCode.toUpperCase()));
+        const pCs = state.caseAttempts.filter(c => c.userId === p.userId || (c.userName?.toLowerCase() === p.name.toLowerCase() && c.classCode?.toUpperCase() === p.classCode.toUpperCase()));
+        const avg = pAtt.length ? Math.round(pAtt.reduce((x, y) => x + (Number(y.percentage) || 0), 0) / pAtt.length) : (p.practiceAverage ?? "");
+        const hwAvg = pHw.length ? Math.round(pHw.reduce((x, y) => x + (Number(y.percentage) || 0), 0) / pHw.length) : (p.homeworkAverage ?? "");
+        const weakest = [...pAtt].sort((a, b) => a.percentage - b.percentage)[0];
+        const weakSub = weakest ? (weakest.subtopic || weakest.topic) : (p.weakestSubtopic || "—");
+        const weakCmd = weakest ? (weakest.primaryCommand || "describe") : (p.weakestCommand || "—");
+        const lastAct = p.lastActiveAt || p.lastActivity || (pAtt[0]?.createdAt ? new Date(pAtt[0].createdAt).toLocaleString("en-GB") : "");
+        return [p.name, p.classCode, pAtt.length, avg, pHw.length, hwAvg, pCs.length, weakSub, weakCmd, lastAct];
+      });
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "higher-business-class-report.csv";
+      a.click();
+    });
+
+    document.getElementById("btn-add-class")?.addEventListener("click", () => {
+      const nameInput = document.getElementById("add-class-name");
+      const codeInput = document.getElementById("add-class-code");
+      const rawName = (nameInput?.value || "").trim();
+      const rawCode = (codeInput?.value || "").trim();
+      const clsName = rawName || rawCode;
+      const clsCode = (rawCode || rawName).toUpperCase().replace(/\s+/g, "");
+      if (!clsName || !clsCode) {
+        alert("Please enter a Class Name (e.g. 4HBM1) before clicking Add Class.");
+        return;
+      }
+      if (!state.classes.some(c => String(c.code).toUpperCase() === clsCode)) {
+        const newCls = {
+          id: "cls-" + Date.now(),
+          name: clsName,
+          code: clsCode,
+          createdBy: getCurrentTeacherDisplayName()
+        };
+        state.classes.push(newCls);
+        cloudPut("classes/" + safeFirebaseKey(clsCode), newCls);
+      }
+      // If a colleague teacher adds a class under their own account, automatically assign it to them
+      if (state.user && Array.isArray(state.user.assignedClasses) && !state.user.assignedClasses.includes("ALL")) {
+        if (!state.user.assignedClasses.includes(clsCode)) {
+          state.user.assignedClasses.push(clsCode);
+        }
+        const tRec = (state.teachers || []).find(t => t.id === state.user.userId || String(t.name).toLowerCase() === String(state.user.name || "").toLowerCase());
+        if (tRec && Array.isArray(tRec.assignedClasses) && !tRec.assignedClasses.includes("ALL") && !tRec.assignedClasses.includes(clsCode)) {
+          tRec.assignedClasses.push(clsCode);
+          cloudPut("teachers/" + safeFirebaseKey(tRec.id), tRec);
+        }
+      }
+      saveLocalState();
+      render();
+    });
+
+    document.querySelectorAll("[data-remove-class]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-remove-class");
+        const removed = state.classes.find(c => c.id === id);
+        state.classes = state.classes.filter(c => c.id !== id);
+        if (removed) cloudDelete("classes/" + safeFirebaseKey(removed.code));
+        if (state.teacherClassFilter !== "ALL" && !state.classes.some(c => c.code === state.teacherClassFilter)) {
+          state.teacherClassFilter = "ALL";
+        }
+        saveLocalState();
+        render();
+      });
+    });
+
+    document.getElementById("btn-add-teacher")?.addEventListener("click", () => {
+      const tName = (document.getElementById("new-teacher-name")?.value || "").trim();
+      const tPin = (document.getElementById("new-teacher-pin")?.value || "").trim().toUpperCase();
+      const tClassRaw = (document.getElementById("new-teacher-class")?.value || "").trim();
+      if (!tName || tPin.length < 3) {
+        alert("Please enter a Teacher Name and a Personal PIN (at least 3 characters).");
+        return;
+      }
+      const assignedClasses = [];
+      if (tClassRaw) {
+        const clsCode = tClassRaw.toUpperCase().replace(/\s+/g, "");
+        assignedClasses.push(clsCode);
+        if (!state.classes.some(c => String(c.code).toUpperCase() === clsCode)) {
+          const newCls = { id: "cls-" + Date.now(), name: tClassRaw, code: clsCode, createdBy: tName };
+          state.classes.push(newCls);
+          cloudPut("classes/" + safeFirebaseKey(clsCode), newCls);
+        }
+      }
+      state.teachers = state.teachers || [];
+      const newTeacher = {
+        id: "teacher-" + Date.now(),
+        name: tName,
+        pin: tPin,
+        isOwner: false,
+        assignedClasses
+      };
+      state.teachers.push(newTeacher);
+      cloudPut("teachers/" + safeFirebaseKey(newTeacher.id), newTeacher);
+      saveLocalState();
+      render();
+    });
+
+    document.querySelectorAll("[data-copy-teacher-link]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-copy-teacher-link");
+        const t = (state.teachers || []).find(x => x.id === id);
+        if (!t) return;
+        const base = window.location.origin + window.location.pathname;
+        const q = new URLSearchParams({
+          teacher: "1",
+          tName: t.name,
+          tPin: t.pin,
+          tClasses: (t.assignedClasses || ["ALL"]).join(",")
+        });
+        const url = `${base}?${q.toString()}`;
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            btn.textContent = "✓ Link Copied!";
+            setTimeout(() => { btn.textContent = "📋 Copy Personal Link"; }, 2000);
+          }).catch(() => window.prompt("Copy this teacher's personal link:", url));
+        } else {
+          window.prompt("Copy this teacher's personal link:", url);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-remove-teacher]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-remove-teacher");
+        state.teachers = (state.teachers || []).filter(t => t.id !== id || t.isOwner);
+        saveLocalState();
+        render();
+      });
+    });
+
+    // FLASHCARDS EVENTS
+    document.getElementById("flashcard-topic-select")?.addEventListener("change", e => {
+      state.flashcardTopic = e.target.value;
+      state.flashcardIndex = 0;
+      state.flashcardFlipped = false;
+      render();
+    });
+
+    document.getElementById("flashcard-box")?.addEventListener("click", () => {
+      state.flashcardFlipped = !state.flashcardFlipped;
+      render();
+    });
+
+    document.getElementById("btn-fc-prev")?.addEventListener("click", () => {
+      const all = getAllFlashcards().filter(c => state.flashcardTopic === "All" || c.topic === state.flashcardTopic);
+      if (!all.length) return;
+      state.flashcardIndex = (state.flashcardIndex - 1 + all.length) % all.length;
+      state.flashcardFlipped = false;
+      render();
+    });
+
+    document.getElementById("btn-fc-next")?.addEventListener("click", () => {
+      const all = getAllFlashcards().filter(c => state.flashcardTopic === "All" || c.topic === state.flashcardTopic);
+      if (!all.length) return;
+      state.flashcardIndex = (state.flashcardIndex + 1) % all.length;
+      state.flashcardFlipped = false;
+      render();
+    });
+
+    document.getElementById("btn-fc-gotit")?.addEventListener("click", () => {
+      const all = getAllFlashcards().filter(c => state.flashcardTopic === "All" || c.topic === state.flashcardTopic);
+      const card = all[state.flashcardIndex];
+      if (card) {
+        state.masteredTerms = Array.from(new Set([...(state.masteredTerms || []), card.term]));
+        state.reviseTerms = (state.reviseTerms || []).filter(t => t !== card.term);
+        state.flashcardIndex = (state.flashcardIndex + 1) % Math.max(1, all.length);
+        state.flashcardFlipped = false;
+        saveLocalState();
+        render();
+      }
+    });
+
+    document.getElementById("btn-fc-revise")?.addEventListener("click", () => {
+      const all = getAllFlashcards().filter(c => state.flashcardTopic === "All" || c.topic === state.flashcardTopic);
+      const card = all[state.flashcardIndex];
+      if (card) {
+        state.reviseTerms = Array.from(new Set([...(state.reviseTerms || []), card.term]));
+        state.masteredTerms = (state.masteredTerms || []).filter(t => t !== card.term);
+        state.flashcardIndex = (state.flashcardIndex + 1) % Math.max(1, all.length);
+        state.flashcardFlipped = false;
+        saveLocalState();
+        render();
+      }
+    });
+
+    // N5 ASSIGNMENT CHECKLIST EVENTS
+    document.querySelectorAll("[data-assign-check]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const id = cb.getAttribute("data-assign-check");
+        state.assignmentChecklist = state.assignmentChecklist || {};
+        state.assignmentChecklist[id] = cb.checked;
+        saveLocalState();
+        render();
+      });
+    });
+
+    // FULL 70-MARK MOCK EXAM EVENTS
+    document.getElementById("btn-start-full-mock")?.addEventListener("click", () => {
+      startFullMockExam();
+    });
+
+    document.querySelectorAll("[data-mock-q]").forEach(ta => {
+      ta.addEventListener("input", e => {
+        state.mockAnswers[ta.getAttribute("data-mock-q")] = e.target.value;
+      });
+    });
+
+    document.getElementById("btn-submit-full-mock")?.addEventListener("click", () => {
+      if (!state.mockPaper) return;
+      if (state.mockTimerId) clearInterval(state.mockTimerId);
+      const details = {};
+      let earned = 0;
+      let total = 0;
+      (state.mockPaper.sec1Questions || []).forEach((q, idx) => {
+        const qKey = "s1-" + idx;
+        const ans = state.mockAnswers[qKey] || "";
+        const res = markSqaClient({
+          ...q,
+          question: q.text || q.question || q.prompt || "",
+          markingPoints: q.markingPoints || q.guidance || [],
+          marks: q.marks || 2
+        }, ans);
+        details[qKey] = res;
+        earned += res.marks;
+        total += res.marksAvailable;
+      });
+      (state.mockPaper.sec2Sections || []).forEach((sec, sIdx) => {
+        (sec.questions || []).forEach((q, qIdx) => {
+          const qKey = `s2-${sIdx}-${qIdx}`;
+          const ans = state.mockAnswers[qKey] || "";
+          const res = markSqaClient(q, ans);
+          details[qKey] = res;
+          earned += res.marks;
+          total += res.marksAvailable;
+        });
+      });
+      const pct = total > 0 ? Math.round((earned / total) * 100) : 0;
+      const grade = pct >= 70 ? "A" : pct >= 60 ? "B" : pct >= 50 ? "C" : pct >= 40 ? "D" : "No Award";
+      state.mockResults = { earned, total, pct, grade, details };
+      saveLocalState();
+      render();
+    });
+  }
+
+  // Support 1-tap launch from Google Classroom / Phone Quick-Login button (?pupil=Name&code=5HBM1) or Private Teacher Link (?teacher=1)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("teacher")) {
+      const tName = (params.get("tName") || "").trim();
+      const tPin = (params.get("tPin") || "").trim().toUpperCase();
+      const tClassesRaw = (params.get("tClasses") || "").trim();
+      if (tName && tPin) {
+        const assignedClasses = tClassesRaw
+          ? tClassesRaw.split(",").map(c => c.trim().toUpperCase()).filter(Boolean)
+          : [];
+        // Ensure assigned classes exist in state.classes
+        assignedClasses.forEach(code => {
+          if (code !== "ALL" && !state.classes.some(c => String(c.code).toUpperCase() === code)) {
+            state.classes.push({ id: "cls-" + code.toLowerCase(), name: code, code });
+          }
+        });
+        // Register or update this colleague's teacher account on their device
+        state.teachers = state.teachers || [];
+        const existingIdx = state.teachers.findIndex(t => !t.isOwner && String(t.name).toLowerCase() === tName.toLowerCase());
+        const rec = {
+          id: existingIdx >= 0 ? state.teachers[existingIdx].id : ("teacher-" + Date.now()),
+          name: tName,
+          pin: tPin,
+          isOwner: false,
+          assignedClasses
+        };
+        if (existingIdx >= 0) state.teachers[existingIdx] = rec;
+        else state.teachers.push(rec);
+        // Automatically open their own Teacher Dashboard immediately (zero setup needed!)
+        state.user = {
+          userId: rec.id,
+          name: rec.name,
+          role: "teacher",
+          teacher: true,
+          owner: false,
+          pinVerified: true,
+          assignedClasses: rec.assignedClasses,
+          classCode: "TEACHER",
+          className: "Teacher"
+        };
+        state.showTeacherLogin = false;
+        state.teacherUnlocked = true;
+        state.teacherClassFilter = "ALL";
+        state.activeTab = "teacher";
+      } else {
+        state.showTeacherLogin = true;
+        state.user = null;
+      }
+      saveLocalState();
+    } else if (state.user?.role === "admin") {
+      state.user = null;
+      saveLocalState();
+    } else if (state.user && (state.user.name || "").trim().toLowerCase() === "lee morgan") {
+      const customOwn = (state.classes || []).filter(c => c.createdBy === "Lee Morgan").map(c => String(c.code).toUpperCase());
+      state.user = {
+        userId: "teacher-lee-morgan",
+        name: "Lee Morgan",
+        role: "teacher",
+        teacher: true,
+        owner: false,
+        pinVerified: true,
+        assignedClasses: customOwn,
+        classCode: "TEACHER",
+        className: "Teacher"
+      };
+      state.teacherUnlocked = true;
+      state.teacherClassFilter = "ALL";
+      state.activeTab = "teacher";
+      saveLocalState();
+    } else if (state.user && (state.user.name || "").trim().toLowerCase() === "craig stephenson") {
+      const customOwn = (state.classes || []).filter(c => c.createdBy === "Craig Stephenson").map(c => String(c.code).toUpperCase());
+      state.user = {
+        userId: "teacher-craig-stephenson",
+        name: "Craig Stephenson",
+        role: "teacher",
+        teacher: true,
+        owner: false,
+        pinVerified: true,
+        assignedClasses: customOwn,
+        classCode: "TEACHER",
+        className: "Teacher"
+      };
+      state.teacherUnlocked = true;
+      state.teacherClassFilter = "ALL";
+      state.activeTab = "teacher";
+      saveLocalState();
+    } else if (state.user && ((state.user.name || "").trim().toLowerCase() === "rebecca" || (state.user.name || "").trim().toLowerCase().startsWith("rebecca "))) {
+      const customOwn = (state.classes || []).filter(c => c.createdBy === "Rebecca" || c.createdBy === state.user.name).map(c => String(c.code).toUpperCase());
+      state.user = {
+        userId: "teacher-rebecca",
+        name: state.user.name || "Rebecca",
+        role: "teacher",
+        teacher: true,
+        owner: false,
+        pinVerified: true,
+        assignedClasses: customOwn,
+        classCode: "TEACHER",
+        className: "Teacher"
+      };
+      state.teacherUnlocked = true;
+      state.teacherClassFilter = "ALL";
+      state.activeTab = "teacher";
+      saveLocalState();
+    } else if (state.user?.role === "teacher" || state.user?.teacher) {
+      state.teacherUnlocked = true;
+      state.activeTab = "teacher";
+    }
+    const urlPupil = (params.get("pupil") || "").trim();
+    const urlCode = (params.get("code") || "").trim().toUpperCase();
+    if (urlPupil.length >= 2) {
+      if (isBlockedCelebrityOrFakeName(urlPupil)) {
+        state.loginError = "Please enter your real First Name and Surname — celebrity, fictional, or joke names are not allowed.";
+      } else {
+        const matched = findExistingPupilByName(urlPupil, urlCode);
+        if (matched) {
+          state.user = { ...matched, role: "user" };
+          saveLocalState();
+        } else if (urlCode.length >= 2) {
+          const matchedClass = findValidClassByCode(urlCode);
+          if (matchedClass) {
+            state.user = {
+              userId: "pupil-" + urlPupil.toLowerCase().replace(/\s+/g, "-"),
+              name: urlPupil,
+              classCode: String(matchedClass.code || urlCode).toUpperCase(),
+              className: matchedClass.name || urlCode,
+              role: "user"
+            };
+            saveLocalState();
+          } else {
+            state.loginName = urlPupil;
+            state.loginCode = urlCode;
+            state.loginError = `Class code "${urlCode}" was not recognised. Please check your class code with your teacher (e.g. 5HBM1, 5HBM2, 6HBM1, HBM1, or your teacher's class code).`;
+          }
+        } else {
+          state.loginName = urlPupil;
+        }
+      }
+    }
+  } catch {}
+
+  if (state.user && !isTeacherUser(state.user) && isBlockedCelebrityOrFakeName(state.user.name)) {
+    state.user = null;
+  }
+  if (state.rememberedPupil && isBlockedCelebrityOrFakeName(state.rememberedPupil.name)) {
+    state.rememberedPupil = null;
+  }
+  state.pupils = cleanPupilList(state.pupils);
+  state.attempts = (state.attempts || []).filter(a => !isBlockedCelebrityOrFakeName(a?.userName));
+  state.caseAttempts = (state.caseAttempts || []).filter(a => !isBlockedCelebrityOrFakeName(a?.userName));
+  state.homeworkSubmissions = (state.homeworkSubmissions || []).filter(a => !isBlockedCelebrityOrFakeName(a?.userName));
+  saveLocalState();
+  render();
+  syncFromServer();
+  setInterval(() => {
+    if (document.visibilityState === "visible" && state.activeTab === "teacher") {
+      syncFromServer();
+    }
+  }, 30000);
+  document.addEventListener("click", e => {
+    const btn = e.target && e.target.closest && e.target.closest("#btn-sync-cloud-now");
+    if (btn) {
+      btn.textContent = "🔄 Syncing…";
+      syncFromServer();
+    }
+  });
+})();
