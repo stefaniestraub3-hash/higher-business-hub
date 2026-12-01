@@ -822,6 +822,17 @@
   let activeSyncPromise = null;
   let lastSyncTimestamp = 0;
 
+  function isVideoActiveOnPage() {
+    if (state.activeTab === "lessons") return true;
+    if (state.activeTab === "drills" && state.drillShowVideo) return true;
+    try {
+      if (typeof document !== "undefined" && document.querySelector && document.querySelector('iframe[src*="youtube"]')) {
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+
   // Sync with Firebase Realtime Database (shared across phone app & website, same Firebase project under /higher)
   async function syncFromServer() {
     if (activeSyncPromise) return activeSyncPromise;
@@ -905,9 +916,9 @@
             state.cloudLastSynced = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
             lastSyncTimestamp = Date.now();
             saveLocalState();
-            // Never interrupt a pupil or teacher while actively typing in an input/textarea
+            // Never interrupt a pupil or teacher while actively typing OR watching an embedded YouTube video!
             const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
-            if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+            if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && tag !== "IFRAME" && !isVideoActiveOnPage()) {
               render();
             } else {
               // If typing name on login screen, refresh returning-pupil recognition hint live
@@ -923,7 +934,7 @@
           } else if (res.status === 401 || res.status === 403) {
             state.cloudSyncError = 'Firebase Locked (401 — Test Mode rules expired). Open console.firebase.google.com → n5-business-hub → Realtime Database → Rules, set ".read": true and ".write": true (remove the "now < ..." expiry), click Publish, then click Refresh Live Scores.';
             const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
-            if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+            if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && tag !== "IFRAME" && !isVideoActiveOnPage()) {
               render();
             }
           }
@@ -1388,9 +1399,10 @@
                       </div>
                       <div class="video-frame-wrap">
                         <iframe
-                          src="https://www.youtube-nocookie.com/embed/${escapeHtml(guide.videoId)}"
+                          src="https://www.youtube-nocookie.com/embed/${escapeHtml(guide.videoId)}?rel=0&playsinline=1&modestbranding=1"
                           title="${escapeHtml(guide.videoTitle)}"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          referrerpolicy="strict-origin-when-cross-origin"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowfullscreen
                         ></iframe>
                       </div>
@@ -1639,9 +1651,10 @@
               ${videoId ? `
                 <div class="video-frame-wrap">
                   <iframe
-                    src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}"
+                    src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}?rel=0&playsinline=1&modestbranding=1"
                     title="${escapeHtml(videoTitle)}"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen
                   ></iframe>
                 </div>
@@ -1757,14 +1770,14 @@
             ${activeCard ? `
               <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-                  <h3 style="font-size:17px;margin:0;">Interactive Key-Term Flashcards (${safeCardIdx + 1} of ${defs.length})</h3>
-                  <span class="badge badge-warning">${state.reviseTerms.length} flagged for revision</span>
+                  <h3 id="lesson-fc-heading" style="font-size:17px;margin:0;">Interactive Key-Term Flashcards (${safeCardIdx + 1} of ${defs.length})</h3>
+                  <span id="lesson-fc-revise-badge" class="badge badge-warning">${state.reviseTerms.length} flagged for revision</span>
                 </div>
 
                 <div class="flashcard-box" id="flashcard-flip-box">
                   <div>
-                    <span class="kicker">${state.flashcardFlipped ? "SQA DEFINITION (CLICK CARD TO FLIP)" : "KEY TERM (CLICK CARD TO REVEAL DEFINITION)"}</span>
-                    <h4 style="font-size:20px;margin:8px 0;">
+                    <span id="lesson-fc-kicker" class="kicker">${state.flashcardFlipped ? "SQA DEFINITION (CLICK CARD TO FLIP)" : "KEY TERM (CLICK CARD TO REVEAL DEFINITION)"}</span>
+                    <h4 id="lesson-fc-text" style="font-size:20px;margin:8px 0;">
                       ${escapeHtml(state.flashcardFlipped ? activeCard.definition : activeCard.term)}
                     </h4>
                   </div>
@@ -4363,10 +4376,27 @@
       });
     });
 
+    const updateLessonFlashcardInPlace = () => {
+      const topicLessons = DATA.lessons.filter(l => l.topic === state.lessonTopic);
+      const activeLesson = topicLessons.find(l => l.title === state.lessonTitle) || topicLessons[0];
+      const defs = activeLesson?.definitions || [];
+      if (!defs.length) return;
+      const safeIdx = state.flashcardIdx % defs.length;
+      const card = defs[safeIdx];
+      const headingEl = document.getElementById("lesson-fc-heading");
+      const badgeEl = document.getElementById("lesson-fc-revise-badge");
+      const kickerEl = document.getElementById("lesson-fc-kicker");
+      const textEl = document.getElementById("lesson-fc-text");
+      if (headingEl) headingEl.textContent = `Interactive Key-Term Flashcards (${safeIdx + 1} of ${defs.length})`;
+      if (badgeEl) badgeEl.textContent = `${state.reviseTerms.length} flagged for revision`;
+      if (kickerEl) kickerEl.textContent = state.flashcardFlipped ? "SQA DEFINITION (CLICK CARD TO FLIP)" : "KEY TERM (CLICK CARD TO REVEAL DEFINITION)";
+      if (textEl) textEl.textContent = state.flashcardFlipped ? card.definition : card.term;
+    };
+
     document.getElementById("flashcard-flip-box")?.addEventListener("click", e => {
       if (e.target.closest("button")) return;
       state.flashcardFlipped = !state.flashcardFlipped;
-      render();
+      updateLessonFlashcardInPlace();
     });
 
     document.getElementById("btn-card-need-revise")?.addEventListener("click", () => {
@@ -4382,7 +4412,7 @@
       state.flashcardFlipped = false;
       saveLocalState();
       syncPupilProgressToCloud();
-      render();
+      updateLessonFlashcardInPlace();
     });
 
     document.getElementById("btn-card-know-this")?.addEventListener("click", () => {
@@ -4399,7 +4429,7 @@
       state.flashcardFlipped = false;
       saveLocalState();
       syncPupilProgressToCloud();
-      render();
+      updateLessonFlashcardInPlace();
     });
 
     document.querySelectorAll("[data-lesson-task-input]").forEach(box => {
@@ -5337,12 +5367,12 @@
     }
   });
   setInterval(() => {
-    if (document.visibilityState === "visible" && (state.user || state.activeTab === "teacher")) {
+    if (document.visibilityState === "visible" && !isVideoActiveOnPage() && (state.user || state.activeTab === "teacher")) {
       syncFromServer();
     }
   }, 30000);
   const syncOnResume = () => {
-    if (document.visibilityState === "visible" && Date.now() - lastSyncTimestamp > 5000) {
+    if (document.visibilityState === "visible" && !isVideoActiveOnPage() && Date.now() - lastSyncTimestamp > 5000) {
       syncFromServer();
     }
   };
