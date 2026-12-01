@@ -7876,6 +7876,13 @@ window.HIGHER_HUB_DATA = {
         "assignedClasses": [
           "ALL"
         ]
+      },
+      {
+        "id": "teacher-marc-antonio",
+        "name": "Mr Marc Antonio",
+        "pin": "MA2026",
+        "isOwner": false,
+        "assignedClasses": []
       }
     ],
     "pupils": [],

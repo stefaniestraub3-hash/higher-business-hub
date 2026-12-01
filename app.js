@@ -270,6 +270,10 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.classes)) {
+          parsed.teachers = Array.isArray(parsed.teachers) ? parsed.teachers : [];
+          (init.teachers || []).forEach(bt => {
+            if (!parsed.teachers.some(t => t.id === bt.id)) parsed.teachers.push(bt);
+          });
           return parsed;
         }
       }
@@ -283,7 +287,8 @@
         { id: "cls-hbm1", name: "Higher BM", code: "HBM1", aliases: ["HBM", "HBM1", "HIGHER"], createdBy: "Mrs Straub" }
       ],
       teachers: init.teachers || [
-        { id: "teacher-mrs-straub", name: "Mrs Straub", pin: "2026", isOwner: true, assignedClasses: ["ALL"] }
+        { id: "teacher-mrs-straub", name: "Mrs Straub", pin: "2026", isOwner: true, assignedClasses: ["ALL"] },
+        { id: "teacher-marc-antonio", name: "Mr Marc Antonio", pin: "MA2026", isOwner: false, assignedClasses: [] }
       ],
       pupils: init.pupils || [],
       attempts: init.attempts || [],
@@ -631,7 +636,7 @@
     return Array.from(map.values());
   }
 
-  const EXCLUDED_PUPIL_NAMES = new Set(["lee morgan", "mr m", "craig stephenson", "mrs straub", "rebecca"]);
+  const EXCLUDED_PUPIL_NAMES = new Set(["lee morgan", "mr m", "craig stephenson", "mrs straub", "rebecca", "mr marc antonio", "marc antonio", "mr antonio"]);
 
   const BLOCKED_CELEBRITY_FULL_NAMES = new Set([
     // Footballers & athletes
@@ -2647,8 +2652,8 @@
           <div style="padding:14px;background:#fff;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;">
             <div style="font-weight:700;font-size:14px;margin-bottom:8px;">➕ Add a New Class</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <input type="text" id="add-class-name" placeholder="Class name (e.g. 4HBM1)" style="flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
-              <input type="text" id="add-class-code" placeholder="Join code (e.g. 4HBM1)" style="flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+              <input type="text" id="add-class-name" placeholder="Class name (e.g. 5HBM1)" style="flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+              <input type="text" id="add-class-code" placeholder="Join code (e.g. 5HBM1)" style="flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
               <button type="button" class="btn btn-primary btn-sm" id="btn-add-class">➕ Add Class</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
@@ -2677,7 +2682,7 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
                 <input type="text" id="new-teacher-name" placeholder="Teacher name (e.g. Mr Smith)" style="flex:1.2;min-width:150px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
                 <input type="text" id="new-teacher-pin" placeholder="Personal PIN (e.g. 4821)" style="flex:0.8;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
-                <input type="text" id="new-teacher-class" placeholder="Starting class (optional, e.g. 4HBM1)" style="flex:1.1;min-width:170px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
+                <input type="text" id="new-teacher-class" placeholder="Starting class (optional, e.g. 5HBM1)" style="flex:1.1;min-width:170px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;" />
                 <button type="button" class="btn btn-primary btn-sm" id="btn-add-teacher">➕ Add Teacher</button>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;">
@@ -3588,6 +3593,30 @@
             owner: false,
             pinVerified: true,
             assignedClasses: [],
+            classCode: "TEACHER",
+            className: "Teacher"
+          };
+          state.teacherUnlocked = true;
+          state.activeTab = "teacher";
+          state.teacherClassFilter = "ALL";
+          state.loginError = "";
+          saveLocalState();
+          return render();
+        }
+        if (name.toLowerCase() === "mr marc antonio" || name.toLowerCase() === "marc antonio") {
+          const tRec = (state.teachers || []).find(t => t.id === "teacher-marc-antonio");
+          const customOwn = (state.classes || [])
+            .filter(c => c.createdBy === "Mr Marc Antonio" || c.createdBy === "Marc Antonio" || c.createdBy === name)
+            .map(c => String(c.code).toUpperCase());
+          const mergedAssigned = Array.from(new Set([...(tRec?.assignedClasses || []), ...customOwn]));
+          state.user = {
+            userId: "teacher-marc-antonio",
+            name: "Mr Marc Antonio",
+            role: "teacher",
+            teacher: true,
+            owner: false,
+            pinVerified: true,
+            assignedClasses: mergedAssigned,
             classCode: "TEACHER",
             className: "Teacher"
           };
@@ -4639,7 +4668,7 @@
       const clsName = rawName || rawCode;
       const clsCode = (rawCode || rawName).toUpperCase().replace(/\s+/g, "");
       if (!clsName || !clsCode) {
-        alert("Please enter a Class Name (e.g. 4HBM1) before clicking Add Class.");
+        alert("Please enter a Class Name (e.g. 5HBM1) before clicking Add Class.");
         return;
       }
       if (!state.classes.some(c => String(c.code).toUpperCase() === clsCode)) {
@@ -4868,9 +4897,14 @@
       const tPin = (params.get("tPin") || "").trim().toUpperCase();
       const tClassesRaw = (params.get("tClasses") || "").trim();
       if (tName && tPin) {
-        const assignedClasses = tClassesRaw
+        const existingTeacherRec = (state.teachers || []).find(t => !t.isOwner && String(t.name).toLowerCase() === tName.toLowerCase());
+        const existingCustomOwn = (state.classes || [])
+          .filter(c => String(c.createdBy || "").toLowerCase() === tName.toLowerCase())
+          .map(c => String(c.code).toUpperCase());
+        const urlAssigned = tClassesRaw
           ? tClassesRaw.split(",").map(c => c.trim().toUpperCase()).filter(Boolean)
           : [];
+        const assignedClasses = Array.from(new Set([...(existingTeacherRec?.assignedClasses || []), ...existingCustomOwn, ...urlAssigned]));
         // Ensure assigned classes exist in state.classes
         assignedClasses.forEach(code => {
           if (code !== "ALL" && !state.classes.some(c => String(c.code).toUpperCase() === code)) {
@@ -4940,6 +4974,27 @@
         owner: false,
         pinVerified: true,
         assignedClasses: customOwn,
+        classCode: "TEACHER",
+        className: "Teacher"
+      };
+      state.teacherUnlocked = true;
+      state.teacherClassFilter = "ALL";
+      state.activeTab = "teacher";
+      saveLocalState();
+    } else if (state.user && ((state.user.name || "").trim().toLowerCase() === "mr marc antonio" || (state.user.name || "").trim().toLowerCase() === "marc antonio")) {
+      const tRec = (state.teachers || []).find(t => t.id === "teacher-marc-antonio");
+      const customOwn = (state.classes || [])
+        .filter(c => c.createdBy === "Mr Marc Antonio" || c.createdBy === "Marc Antonio" || c.createdBy === state.user.name)
+        .map(c => String(c.code).toUpperCase());
+      const mergedAssigned = Array.from(new Set([...(tRec?.assignedClasses || []), ...customOwn]));
+      state.user = {
+        userId: "teacher-marc-antonio",
+        name: "Mr Marc Antonio",
+        role: "teacher",
+        teacher: true,
+        owner: false,
+        pinVerified: true,
+        assignedClasses: mergedAssigned,
         classCode: "TEACHER",
         className: "Teacher"
       };
