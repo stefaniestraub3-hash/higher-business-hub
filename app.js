@@ -366,6 +366,7 @@
     showPhoneAppModal: !isStandaloneApp,
     loginName: "",
     loginCode: "",
+    inviteClassLabel: "",
     loginError: "",
     showTeacherLogin: isTeacherUrl,
     teacherNameInput: "Mrs Straub (Business Teacher)",
@@ -1130,6 +1131,13 @@
               <button type="button" class="btn btn-primary" id="btn-continue-remembered" style="width:100%;margin-top:6px;padding:13px;font-size:15.5px;">
                 👋 Tap to Continue as ${escapeHtml(rem.name)} (${escapeHtml(rem.className || rem.classCode)})
               </button>
+            </div>
+          ` : ""}
+
+          ${state.inviteClassLabel ? `
+            <div style="background:#dcfce7;border:1.5px solid #86efac;border-radius:12px;padding:11px 14px;margin-bottom:14px;color:#14532d;font-size:13.5px;">
+              <strong>🏫 Joining Class: ${escapeHtml(state.inviteClassLabel)}</strong><br/>
+              Your class code is already filled in below — just type your <strong>full name</strong> and tap Enter!
             </div>
           ` : ""}
 
@@ -2768,6 +2776,7 @@
                 <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#eff6ff;border:1px solid #93c5fd;font-size:12.5px;font-weight:600;color:#1e3a8a;">
                   <span>${escapeHtml(c.name)} (Code: ${escapeHtml(c.code)})</span>
                   <span style="font-size:11.5px;font-weight:500;color:#1e40af;background:#dbeafe;padding:1px 7px;border-radius:999px;">Added by: ${escapeHtml(addedBy)}</span>
+                  <button type="button" data-copy-class-link="${escapeHtml(c.code)}" data-copy-class-name="${escapeHtml(c.name)}" style="border:none;background:#1d4ed8;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer;" title="Copy single-class pupil join link">🔗 Copy Pupil Link</button>
                   ${canRemove ? `<button type="button" data-remove-class="${escapeHtml(c.id)}" style="border:none;background:none;color:#dc2626;cursor:pointer;font-weight:800;padding:0 2px;" title="Remove class">✕</button>` : ""}
                 </span>
               `;
@@ -4863,6 +4872,23 @@
       render();
     });
 
+    document.querySelectorAll("[data-copy-class-link]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const clsCode = btn.getAttribute("data-copy-class-link") || "";
+        const clsName = btn.getAttribute("data-copy-class-name") || clsCode;
+        const base = window.location.href.split("?")[0];
+        const link = `${base}?class=${encodeURIComponent(clsName)}&code=${encodeURIComponent(clsCode)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(() => {
+            btn.textContent = "✓ Copied!";
+            setTimeout(() => { btn.textContent = "🔗 Copy Pupil Link"; }, 2200);
+          }).catch(() => prompt("Copy this pupil join link for " + clsName + ":", link));
+        } else {
+          prompt("Copy this pupil join link for " + clsName + ":", link);
+        }
+      });
+    });
+
     document.querySelectorAll("[data-remove-class]").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-remove-class");
@@ -5264,7 +5290,22 @@
       state.activeTab = "teacher";
     }
     const urlPupil = (params.get("pupil") || "").trim();
-    const urlCode = (params.get("code") || "").trim().toUpperCase();
+    const urlClassRaw = (params.get("class") || "").trim();
+    const urlCode = (params.get("code") || urlClassRaw || "").trim().toUpperCase();
+    if (urlCode.length >= 2 && !params.has("teacher")) {
+      state.loginCode = urlCode;
+      state.inviteClassLabel = urlClassRaw || urlCode;
+      // Ensure single-class invite link always works smoothly even before Firebase sync finishes
+      if (!findValidClassByCode(urlCode) && urlClassRaw) {
+        state.classes.push({
+          id: "cls-" + safeFirebaseKey(urlCode).toLowerCase(),
+          name: urlClassRaw,
+          code: urlCode,
+          aliases: [urlClassRaw.toUpperCase(), urlCode],
+          createdBy: "Mrs Straub"
+        });
+      }
+    }
     if (urlPupil.length >= 2) {
       const ok = applyUrlPupilLogin(urlPupil, urlCode, false);
       if (!ok && !isBlockedCelebrityOrFakeName(urlPupil)) {
