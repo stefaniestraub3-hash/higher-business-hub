@@ -270,6 +270,8 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.classes)) {
+          const legacyStarterIds = new Set(["cls-5hbm1", "cls-5hbm2", "cls-6hbm1", "cls-hbm1"]);
+          parsed.classes = parsed.classes.filter(c => !legacyStarterIds.has(c?.id));
           parsed.teachers = Array.isArray(parsed.teachers) ? parsed.teachers : [];
           (init.teachers || []).forEach(bt => {
             if (!parsed.teachers.some(t => t.id === bt.id)) parsed.teachers.push(bt);
@@ -280,12 +282,7 @@
     } catch {}
     return {
       user: null,
-      classes: init.classes || [
-        { id: "cls-5hbm1", name: "5HBM1", code: "5HBM1", aliases: ["5HBM", "5HBM1"], createdBy: "Mrs Straub" },
-        { id: "cls-5hbm2", name: "5HBM2", code: "5HBM2", aliases: ["5HBM2"], createdBy: "Mrs Straub" },
-        { id: "cls-6hbm1", name: "6HBM1", code: "6HBM1", aliases: ["6HBM", "6HBM1"], createdBy: "Mrs Straub" },
-        { id: "cls-hbm1", name: "Higher BM", code: "HBM1", aliases: ["HBM", "HBM1", "HIGHER"], createdBy: "Mrs Straub" }
-      ],
+      classes: init.classes || [],
       teachers: init.teachers || [
         { id: "teacher-mrs-straub", name: "Mrs Straub", pin: "2026", isOwner: true, assignedClasses: ["ALL"] },
         { id: "teacher-marc-antonio", name: "Mr Marc Antonio", pin: "MA2026", isOwner: false, assignedClasses: [] }
@@ -526,17 +523,8 @@
     return state.classes.filter(c => allowedSet.has(String(c.code || "").toUpperCase()) || allowedSet.has(String(c.name || "").toUpperCase()));
   }
 
-  const CORE_CLASS_CODES = new Set(["5HBM", "5HBM1", "5HBM2", "6HBM", "6HBM1", "HBM", "HBM1", "HIGHER"]);
-  const BUILTIN_CLASS_ALIASES = {
-    "5HBM": ["5HBM", "5HBM1"],
-    "5HBM1": ["5HBM", "5HBM1"],
-    "5HBM2": ["5HBM2"],
-    "6HBM": ["6HBM", "6HBM1"],
-    "6HBM1": ["6HBM", "6HBM1"],
-    "HBM": ["HBM", "HBM1", "HIGHER"],
-    "HBM1": ["HBM", "HBM1", "HIGHER"],
-    "HIGHER": ["HBM", "HBM1", "HIGHER"]
-  };
+  const CORE_CLASS_CODES = new Set([]);
+  const BUILTIN_CLASS_ALIASES = {};
 
   function findValidClassByCode(rawCode) {
     const norm = String(rawCode || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -1033,7 +1021,7 @@
 
           <p class="login-lead">
             <strong>Returning pupils:</strong> just type your <strong>full name</strong> to log straight back in!<br/>
-            <span style="font-size:13.5px;">First-time pupils: enter your name and class code (<strong>5HBM1</strong>, <strong>5HBM2</strong>, <strong>6HBM1</strong>, or <strong>HBM1</strong>) once.</span>
+            <span style="font-size:13.5px;">First-time pupils: enter your full name and the <strong>class code given by your teacher</strong> once.</span>
           </p>
 
           <form class="pupil-form" id="pupil-login-form">
@@ -1060,7 +1048,7 @@
               id="class-code"
               type="text"
               autocomplete="off"
-              placeholder="Optional for returning pupils (5HBM1, 5HBM2, 6HBM1, HBM1)"
+              placeholder="Optional for returning pupils (enter your teacher's class code)"
               value="${escapeHtml(state.loginCode)}"
               maxlength="20"
             />
@@ -1097,7 +1085,7 @@
 
           <div class="login-features">
             <div>✓ <strong>Returning Pupils:</strong> Sign in with <strong>just your name</strong> — your Higher progress syncs automatically!</div>
-            <div>✓ <strong>First-Time Class Codes:</strong> <code>5HBM1</code> · <code>5HBM2</code> · <code>6HBM1</code> · <code>HBM1</code> (or your teacher's class code)</div>
+            <div>✓ <strong>First-Time Login:</strong> Enter your full name + the <strong>class code from your teacher</strong> once</div>
             <div>✓ <strong>2026–27 HIGHER HUB:</strong> 32 Video Lessons · 180 Higher Drills · Ratio Practice · 70-Mark Mock &amp; Assignment Guide</div>
           </div>
         </section>
@@ -2657,6 +2645,7 @@
               <button type="button" class="btn btn-primary btn-sm" id="btn-add-class">➕ Add Class</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              ${visibleClasses.length === 0 ? `<span style="font-size:13px;color:var(--text-muted);font-style:italic;">No classes added yet — enter a class name and join code above and click ➕ Add Class.</span>` : ""}
               ${visibleClasses.map(c => {
                 const addedBy = getClassAddedByLabel(c);
                 const isCoreClass = CORE_CLASS_CODES.has(String(c.code || "").trim().toUpperCase());
@@ -3532,7 +3521,7 @@
           hintEl.textContent = `✓ Returning pupil recognised: ${matched.name} (${matched.className || matched.classCode} · Code ${matched.classCode}) — no class code needed!`;
         } else if (state.loginName.trim().length >= 2) {
           hintEl.style.color = "var(--text-muted)";
-          hintEl.textContent = "First time logging in? Enter your class code below once (5HBM1, 5HBM2, 6HBM1, or HBM1).";
+          hintEl.textContent = "First time logging in? Enter the class code given by your teacher below once.";
         } else {
           hintEl.style.color = "var(--text-muted)";
           hintEl.textContent = "Already logged in before? Leave the class code box blank.";
@@ -3687,7 +3676,7 @@
           state.loginError = "";
         } else {
           if (code.length < 2) {
-            state.loginError = "First time logging in? Please enter your Class Code once (5HBM1, 5HBM2, 6HBM1, or HBM1). Next time you will only need your name!";
+            state.loginError = "First time logging in? Please enter the Class Code given by your teacher once. Next time you will only need your name!";
             return render();
           }
           let matchedClass = findValidClassByCode(code);
@@ -3696,7 +3685,7 @@
             matchedClass = findValidClassByCode(code);
           }
           if (!matchedClass) {
-            state.loginError = `Class code "${code}" was not recognised. Please check your class code with your teacher (e.g. 5HBM1, 5HBM2, 6HBM1, HBM1, or your teacher's class code).`;
+            state.loginError = `Class code "${code}" was not recognised. Please check your class code with your teacher Please ask your teacher for your Higher Business class code.`;
             return render();
           }
           const finalCode = String(matchedClass.code || code).toUpperCase();
@@ -3945,7 +3934,7 @@
     document.getElementById("btn-add-tracking-row")?.addEventListener("click", () => {
       const name = prompt("Enter pupil full name:");
       if (!name || !name.trim()) return;
-      const cls = prompt("Enter class (e.g. 5HBM1, 5HBM2, 6HBM1, HBM1):", state.trackingClassFilter !== "All" ? state.trackingClassFilter : "5HBM1") || "";
+      const cls = prompt("Enter class code:", state.trackingClassFilter !== "All" ? state.trackingClassFilter : "") || "";
       const key = name.trim().toLowerCase();
       state.trackingRecords = state.trackingRecords || {};
       state.trackingRecords[key] = { ...(state.trackingRecords[key] || {}), name: name.trim(), className: cls.trim() };
@@ -5047,7 +5036,7 @@
           } else {
             state.loginName = urlPupil;
             state.loginCode = urlCode;
-            state.loginError = `Class code "${urlCode}" was not recognised. Please check your class code with your teacher (e.g. 5HBM1, 5HBM2, 6HBM1, HBM1, or your teacher's class code).`;
+            state.loginError = `Class code "${urlCode}" was not recognised. Please check your class code with your teacher Please ask your teacher for your Higher Business class code.`;
           }
         } else {
           state.loginName = urlPupil;

@@ -7821,52 +7821,7 @@ window.HIGHER_HUB_DATA = {
     }
   },
   "initialDb": {
-    "classes": [
-      {
-        "id": "cls-5hbm1",
-        "name": "5HBM1",
-        "code": "5HBM1",
-        "aliases": [
-          "5HBM",
-          "5HBM1"
-        ],
-        "createdBy": "Mrs Straub",
-        "createdAt": "2026-11-30T09:00:00Z"
-      },
-      {
-        "id": "cls-5hbm2",
-        "name": "5HBM2",
-        "code": "5HBM2",
-        "aliases": [
-          "5HBM2"
-        ],
-        "createdBy": "Mrs Straub",
-        "createdAt": "2026-11-30T09:00:00Z"
-      },
-      {
-        "id": "cls-6hbm1",
-        "name": "6HBM1",
-        "code": "6HBM1",
-        "aliases": [
-          "6HBM",
-          "6HBM1"
-        ],
-        "createdBy": "Mrs Straub",
-        "createdAt": "2026-11-30T09:00:00Z"
-      },
-      {
-        "id": "cls-hbm1",
-        "name": "Higher BM",
-        "code": "HBM1",
-        "aliases": [
-          "HBM",
-          "HBM1",
-          "HIGHER"
-        ],
-        "createdBy": "Mrs Straub",
-        "createdAt": "2026-11-30T09:00:00Z"
-      }
-    ],
+    "classes": [],
     "teachers": [
       {
         "id": "teacher-mrs-straub",

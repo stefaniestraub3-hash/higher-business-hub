@@ -12,139 +12,22 @@
   <link rel="icon" type="image/png" href="./higher-app-icon.png" />
   <link rel="apple-touch-icon" href="./higher-app-icon.png" />
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --tint: #eff6ff;
-    }
+    :root { --card: #ffffff; --primary: #1d4ed8; --text: #0f172a; --muted: #475569; --border: #cbd5e1; --tint: #eff6ff; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .launcher-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-      text-align: center;
-    }
-    .app-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
-      color: #ffffff;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 20px rgba(29, 78, 216, 0.35);
-    }
+    body { margin: 0; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .launcher-card { width: 100%; max-width: 440px; background: var(--card); border-radius: 22px; padding: 24px 20px; box-shadow: 0 24px 48px rgba(0,0,0,0.35); text-align: center; }
+    .app-icon { width: 72px; height: 72px; border-radius: 18px; background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fff; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; margin-bottom: 12px; box-shadow: 0 10px 20px rgba(29,78,216,0.35); }
     .app-icon .h-mark { font-size: 30px; line-height: 1; }
     .app-icon .sub { font-size: 8.5px; letter-spacing: 0.08em; opacity: 0.92; margin-top: 2px; }
-    h1 { margin: 0 0 6px 0; font-size: 21px; line-height: 1.25; color: var(--text); }
+    h1 { margin: 0 0 6px 0; font-size: 21px; }
     .subtitle { margin: 0 0 18px 0; font-size: 13.5px; color: var(--muted); }
-    .saved-box {
-      background: var(--tint);
-      border: 1.5px solid #93c5fd;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-    .saved-box label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1d4ed8;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      background: #ffffff;
-    }
-    .launch-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 16px 20px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.35);
-    }
-    .class-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .class-pill {
-      padding: 7px 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .class-pill.active {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-    .phone-tip {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      text-align: left;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .saved-box { background: var(--tint); border: 1.5px solid #93c5fd; border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left; }
+    .saved-box label { display: block; font-size: 12px; font-weight: 700; color: #1d4ed8; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--text); background: #fff; }
+    .launch-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px 20px; border-radius: 14px; border: none; background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 10px 24px rgba(29,78,216,0.35); }
+    .phone-tip { margin-top: 16px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: left; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
     .phone-tip strong { color: var(--text); }
-    .status-note {
-      font-size: 12px;
-      color: #1d4ed8;
-      font-weight: 700;
-      margin-top: 8px;
-      min-height: 18px;
-    }
+    .status-note { font-size: 12px; color: #1d4ed8; font-weight: 700; margin-top: 8px; min-height: 18px; }
   </style>
 </head>
 <body>
@@ -160,17 +43,12 @@
       <label for="pupil-name">Your Full Name (Saved on your phone)</label>
       <input id="pupil-name" type="text" placeholder="e.g. Callum Reid" autocomplete="name" />
 
-      <label style="margin-top:10px;">Your Class (Only needed for 1st login)</label>
-      <div class="class-pills">
-        <button type="button" class="class-pill" data-code="5HBM1" onclick="pickCode('5HBM1')">5HBM1</button>
-        <button type="button" class="class-pill" data-code="5HBM2" onclick="pickCode('5HBM2')">5HBM2</button>
-        <button type="button" class="class-pill" data-code="6HBM1" onclick="pickCode('6HBM1')">6HBM1</button>
-        <button type="button" class="class-pill" data-code="HBM1" onclick="pickCode('HBM1')">HBM1</button>
-      </div>
+      <label for="class-code" style="margin-top:10px;">Your Class Code (Ask your teacher — 1st login only)</label>
+      <input id="class-code" type="text" placeholder="Enter your teacher's class code" autocomplete="off" />
       <div id="save-status" class="status-note">✓ Type your name once — your phone remembers it!</div>
     </div>
 
-    <a id="launch-link" href="https://stefaniestraub3-hash.github.io/higher-business-hub/" onclick="handleLaunch(event)" class="launch-btn">
+    <a id="launch-link" href="https://stefaniestraub3-hash.github.io/higher-business-hub/" onclick="handleLaunch()" class="launch-btn">
       🚀 Tap to Log In Now
     </a>
 
@@ -185,41 +63,31 @@
   <script>
     const HUB_URL = "https://stefaniestraub3-hash.github.io/higher-business-hub/";
     const nameInput = document.getElementById("pupil-name");
+    const codeInput = document.getElementById("class-code");
     const statusEl = document.getElementById("save-status");
-    let selectedCode = localStorage.getItem("higher_saved_code") || "5HBM1";
 
     const savedName = localStorage.getItem("higher_saved_name") || "";
-    if (savedName) {
-      nameInput.value = savedName;
-      statusEl.textContent = "✓ Welcome back, " + savedName + " (" + selectedCode + ")!";
+    const savedCode = localStorage.getItem("higher_saved_code") || "";
+    if (savedName) nameInput.value = savedName;
+    if (savedCode) codeInput.value = savedCode;
+    if (savedName) statusEl.textContent = "✓ Welcome back, " + savedName + (savedCode ? " (" + savedCode + ")" : "") + "!";
+
+    function updateSaved() {
+      const n = nameInput.value.trim();
+      const c = codeInput.value.trim().toUpperCase();
+      localStorage.setItem("higher_saved_name", n);
+      localStorage.setItem("higher_saved_code", c);
+      if (n) statusEl.textContent = "✓ Saved on this device: " + n + (c ? " · Class: " + c : "");
     }
-    highlightCode(selectedCode);
+    nameInput.addEventListener("input", updateSaved);
+    codeInput.addEventListener("input", updateSaved);
 
-    nameInput.addEventListener("input", () => {
-      const val = nameInput.value.trim();
-      localStorage.setItem("higher_saved_name", val);
-      if (val) statusEl.textContent = "✓ Saved on this device: " + val + " (" + selectedCode + ")";
-    });
-
-    function pickCode(code) {
-      selectedCode = code;
-      localStorage.setItem("higher_saved_code", code);
-      highlightCode(code);
-      const val = nameInput.value.trim();
-      statusEl.textContent = val ? "✓ Saved: " + val + " · Class Code: " + code : "✓ Class Code selected: " + code;
-    }
-
-    function highlightCode(code) {
-      document.querySelectorAll(".class-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-code") === code);
-      });
-    }
-
-    function handleLaunch(e) {
-      const val = nameInput.value.trim();
-      if (val) {
-        localStorage.setItem("higher_saved_name", val);
-        const url = HUB_URL + "?pupil=" + encodeURIComponent(val) + "&code=" + encodeURIComponent(selectedCode);
+    function handleLaunch() {
+      updateSaved();
+      const n = nameInput.value.trim();
+      const c = codeInput.value.trim().toUpperCase();
+      if (n) {
+        const url = HUB_URL + "?pupil=" + encodeURIComponent(n) + (c ? "&code=" + encodeURIComponent(c) : "");
         document.getElementById("launch-link").href = url;
       }
     }
