@@ -614,11 +614,26 @@
     }
   }
 
+  const CLOUD_NAMESPACE = "higher";
+
+  // Collections used by Higher Business Hub under /higher (fetched individually so root /.read & /.write stay false)
+  const CLOUD_COLLECTIONS = [
+    "classes",
+    "teachers",
+    "pupils",
+    "pupilProgress",
+    "attempts",
+    "caseAttempts",
+    "homeworkSubmissions",
+    "trackingRecords",
+    "customVideos"
+  ];
+
   async function getCloudBaseUrl() {
     if (resolvedCloudBase) return resolvedCloudBase;
     for (const base of FIREBASE_CANDIDATES) {
       try {
-        const r = await fetchWithTimeout(base + "/.json?shallow=true", { cache: "no-store" }, 5000);
+        const r = await fetchWithTimeout(`${base}/${CLOUD_NAMESPACE}/classes.json?shallow=true`, { cache: "no-store" }, 5000);
         if (r.ok) {
           resolvedCloudBase = base;
           state.cloudSyncUrl = base;
@@ -626,7 +641,7 @@
           saveLocalState();
           return base;
         } else if (r.status === 401 || r.status === 403) {
-          state.cloudSyncError = "Firebase Locked (401) — open Firebase → Realtime Database → Rules and set read & write to true";
+          state.cloudSyncError = "Firebase Locked (401) — open Firebase → Realtime Database → Rules and publish the scoped rules from database.rules.json";
         }
       } catch {}
     }
@@ -636,8 +651,6 @@
   function safeFirebaseKey(str) {
     return String(str || "id").replace(/[.#$\[\]\/\s]+/g, "_").slice(0, 80);
   }
-
-  const CLOUD_NAMESPACE = "higher";
 
   let syncToastTimer = null;
 
@@ -1078,9 +1091,22 @@
         await flushPendingCloudQueue();
         const base = await getCloudBaseUrl();
         if (base) {
-          const res = await fetchWithTimeout(`${base}/${CLOUD_NAMESPACE}.json`, { cache: "no-store" }, 8000);
-          if (res.ok) {
-            const db = (await res.json()) || {};
+          const results = await Promise.all(
+            CLOUD_COLLECTIONS.map(async col => {
+              const r = await fetchWithTimeout(`${base}/${CLOUD_NAMESPACE}/${col}.json`, { cache: "no-store" }, 8000);
+              if (r.status === 401 || r.status === 403) return { col, status: r.status, ok: false, data: null };
+              if (!r.ok) return { col, status: r.status, ok: false, data: null };
+              const data = await r.json();
+              return { col, status: r.status, ok: true, data };
+            })
+          );
+          const authDenied = results.some(x => x.status === 401 || x.status === 403);
+          const allOk = results.every(x => x.ok);
+          if (allOk) {
+            const db = {};
+            results.forEach(({ col, data }) => {
+              if (data && typeof data === "object") db[col] = data;
+            });
             if (db.classes) state.classes = mergeById(state.classes, db.classes, "code");
             if (db.teachers) state.teachers = mergeById(state.teachers, db.teachers, "id");
             if (db.pupils) state.pupils = cleanPupilList(mergeById(state.pupils, db.pupils, "userId"));
@@ -1268,8 +1294,8 @@
                 }
               }
             }
-          } else if (res.status === 401 || res.status === 403) {
-            state.cloudSyncError = 'Firebase Locked (401 — Test Mode rules expired). Open console.firebase.google.com → n5-business-hub → Realtime Database → Rules, set ".read": true and ".write": true (remove the "now < ..." expiry), click Publish, then click Refresh Live Scores.';
+          } else if (authDenied) {
+            state.cloudSyncError = 'Firebase Locked (401/403). Open console.firebase.google.com → n5-business-hub → Realtime Database → Rules, paste the scoped rules from database.rules.json, click Publish, then click Refresh Live Scores.';
             const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
             if (state.user && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && tag !== "IFRAME" && !isVideoActiveOnPage()) {
               render();
