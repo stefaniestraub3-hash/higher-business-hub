@@ -4293,6 +4293,97 @@
         zeroTrapHtml: `
           <div><strong>Why marks are missed:</strong> Writing <em>"I used the website because it was quick, free, up to date and reliable"</em> earns ${mkZero("asserted without explaining WHY")}. Also, repeating 'biased' on two sources or flipping 'up to date' vs 'out of date' loses marks!</div>
         `,
+        tableExampleTitle: "Recommended Higher Table Layout — 4/4 Marks + Research Sources Value Bank",
+        tableExampleHtml: `
+          <p style="margin:0 0 8px 0;font-size:13px;color:var(--text-secondary);">
+            <strong>Why use a table for Higher Section 2?</strong> Unlike N5, Higher awards <strong>0 marks for stating why you chose a source</strong> — all <strong>4 marks</strong> come from 4 <strong>distinct, explained values (<code>1V</code>)</strong>. A clean table saves precious words from your 2,000-word limit and makes each distinct value stand out for markers.
+          </p>
+          <div style="overflow-x:auto;margin-bottom:14px;">
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px;background:#fff;">
+              <thead>
+                <tr style="background:#dbeafe;color:#172554;text-align:left;">
+                  <th scope="col" style="padding:8px 10px;border:1px solid #93c5fd;width:24%;">Source &amp; Type</th>
+                  <th scope="col" style="padding:8px 10px;border:1px solid #93c5fd;width:38%;">Explained Strength (1V)</th>
+                  <th scope="col" style="padding:8px 10px;border:1px solid #93c5fd;width:38%;">Explained Limitation (1V)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;"><strong>AG Barr Annual Report 2025</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Secondary · Appendix 1</span></td>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;">Highly reliable financial data because as a PLC, AG Barr's accounts are legally required to be independently audited. ${mk("1V", "Criterion 1: Legal audit / reliability")}</td>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;">Written commentary may contain bias because directors want to reassure shareholders and maintain a strong share price. ${mk("1V", "Criterion 2: Director bias")}</td>
+                </tr>
+                <tr style="background:#eff6ff;">
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;"><strong>Primary Consumer Survey (45 Scottish shoppers)</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Primary · Appendix 2</span></td>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;">Up-to-date and tailored to my exact topic because I designed specific questions on AG Barr's 7Ps rather than relying on general articles. ${mk("1V", "Criterion 3: Tailored specificity & currency")}</td>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;">A sample of 45 local respondents is small and geographically narrow, so findings may not accurately represent UK-wide consumer opinions. ${mk("1V", "Criterion 4: Sample size / representativeness")}</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;"><strong>BBC Business / Financial Times Article</strong><br/><span style="color:var(--text-muted);font-size:11.5px;">Secondary · Appendix 3 (Optional 3rd source)</span></td>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;">Written by independent financial journalists comparing AG Barr against key rivals, giving valuable wider market context. ${mk("1V", "Criterion 5: Independent competitor context")}</td>
+                  <td style="padding:8px 10px;border:1px solid #bfdbfe;vertical-align:top;">Published 9 months ago, so it does not capture recent ingredient cost rises or this quarter's promotional campaigns. ${mk("1V", "Criterion 6: Time lag / dated context")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-bottom:12px;padding:8px 10px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:12.5px;color:#1e3a8a;">
+            <strong>Higher Anti-Repetition Rule:</strong> Notice each mark uses a <strong>completely different value criterion</strong> (audited reliability, director bias, tailored specificity, sample size). Never repeat <em>"biased"</em> on two rows or flip <em>"up to date"</em> vs <em>"out of date"</em>!
+          </div>
+
+          <details style="padding:10px 12px;border-radius:8px;background:#f8fafc;border:1px solid #cbd5e1;">
+            <summary style="font-weight:800;font-size:13px;color:#1e293b;cursor:pointer;">📚 Quick Reference Table: Higher Research Sources &amp; Distinct Value Explanations</summary>
+            <div style="overflow-x:auto;margin-top:8px;">
+              <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:600px;background:#fff;">
+                <thead>
+                  <tr style="background:#e2e8f0;color:#0f172a;text-align:left;">
+                    <th scope="col" style="padding:7px 9px;border:1px solid #cbd5e1;">Research Source</th>
+                    <th scope="col" style="padding:7px 9px;border:1px solid #cbd5e1;">Type</th>
+                    <th scope="col" style="padding:7px 9px;border:1px solid #cbd5e1;">Higher-Level Explained Strength (1V)</th>
+                    <th scope="col" style="padding:7px 9px;border:1px solid #cbd5e1;">Higher-Level Explained Limitation (1V)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;"><strong>Annual Report / Financial Statements</strong></td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Secondary</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Independently audited PLC figures are legally verified, making profitability, revenue, and ratio calculations highly dependable.</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Historical (covers last financial year) and the Chief Executive's review may spin results positively to reassure investors.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;"><strong>Primary Questionnaire / Survey</strong></td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Primary</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Collects current, bespoke quantitative data targeted directly at your exact Higher investigation question.</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Small or convenience sample (e.g. peers/local area) limits representativeness, and closed questions lack deep reasoning.</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;"><strong>Interview (Manager / Staff)</strong></td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Primary</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Provides rich qualitative insight into internal strategy/operations with the ability to probe with follow-up questions.</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Reflects one individual's subjective viewpoint and commercially sensitive figures may be withheld.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;"><strong>Mintel / Statista / Industry Report</strong></td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Secondary</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Compiled by specialist market analysts using large national samples, giving credible market share and trend benchmarks.</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Often covers the whole industry rather than your single organisation, and full up-to-date reports sit behind paywalls.</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;"><strong>Financial Press (BBC / FT / Guardian)</strong></td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Secondary</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Independent reporting that highlights external PESTEC factors and competitor performance alongside your organisation.</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Written for a broad readership so may lack granular internal data, and older articles may not reflect current trading.</td>
+                  </tr>
+                  <tr style="background:#f8fafc;">
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;"><strong>Customer Reviews (Trustpilot / TripAdvisor)</strong></td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Secondary</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Large volume of recent, unfiltered customer feedback showing recurring strengths or service/quality issues.</td>
+                    <td style="padding:7px 9px;border:1px solid #e2e8f0;">Self-selecting sample skewed towards extreme experiences and risk of unverified or fake reviews.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        `,
         tip: "Higher Formula for 4/4: Pick your 2 strongest sources and give 1 distinct explained Strength + 1 distinct explained Limitation for each (using 4 completely different value criteria: reliability, bias, specificity, sample size)."
       },
       {
@@ -4461,6 +4552,17 @@
                   ${sec.zeroTrapHtml}
                 </div>
               </details>
+
+              ${sec.tableExampleHtml ? `
+                <details open style="margin-bottom:12px;padding:12px 14px;border-radius:10px;background:#eff6ff;border:1.5px solid #93c5fd;">
+                  <summary style="font-weight:800;font-size:13.5px;color:#1e40af;cursor:pointer;margin-bottom:6px;">
+                    📊 ${escapeHtml(sec.tableExampleTitle || "Recommended Table Example")}
+                  </summary>
+                  <div style="margin-top:8px;">
+                    ${sec.tableExampleHtml}
+                  </div>
+                </details>
+              ` : ""}
 
               <!-- CHECKLIST ITEMS -->
               <div style="display:flex;flex-direction:column;gap:7px;">
