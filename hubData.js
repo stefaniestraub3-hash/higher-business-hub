@@ -1847,7 +1847,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid quaternary sector activity identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Software development, IT services, or data analytics. (1 mark)\n\u2022 Research and development (R&D), financial consultancy, or media/information services. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid quaternary sector activity identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -1872,7 +1872,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurate description linked to a sector, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Primary sector extracts raw materials such as grain, timber, or oil so they become usable inputs for industry. (1 mark)\n\u2022 Secondary sector manufactures and processes raw materials into finished products, increasing their usefulness and selling price. (1 mark)\n\u2022 Tertiary sector delivers, brands, and retails finished goods conveniently to consumers, adding service value. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurate description linked to a sector, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -1897,7 +1897,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each developed explanation linking sector interdependence to business impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 A poor harvest or raw-material shortage in the primary sector raises input costs, which means that the manufacturer's profit margins fall. (1 mark)\n\u2022 Transport strikes or retail delays in the tertiary sector prevent goods reaching shelves, leading to lost sales revenue and spoilage. (1 mark)\n\u2022 Outages in quaternary IT or logistics software disrupt ordering and stock tracking, resulting in delayed deliveries and dissatisfied customers. (1 mark)\n\nSQA Marking Note: Award 1 mark for each developed explanation linking sector interdependence to business impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -1921,7 +1921,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid explicit distinction using comparative language, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 The tertiary sector provides direct commercial or personal services such as retail and hospitality, whereas the quaternary sector focuses on knowledge-based services such as IT, R&D, and consultancy. (1 mark)\n\u2022 Tertiary services often involve direct delivery of goods or face-to-face customer care, whereas quaternary organisations create, process, and sell specialist information and innovation. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid explicit distinction using comparative language, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -1945,7 +1945,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid contribution stated, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Employing workers and paying wages/salaries that are spent in the wider economy. (1 mark)\n\u2022 Paying corporation tax and business rates to government to fund public services, or generating profits and dividends for investors. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid contribution stated, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -1971,7 +1971,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid discussion point (must include both positive and negative impacts for full marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Creates local jobs and reduces unemployment, which increases household spending in the host economy. (1 mark)\n\u2022 Advantage: Brings inward capital investment, modern technology, and staff training, raising local skills and infrastructure. (1 mark)\n\u2022 Disadvantage: Profits are often repatriated back to the MNC's home country rather than reinvested locally. (1 mark)\n\u2022 Disadvantage: Large MNCs can undercut local independent businesses on price, forcing local firms to close, or relocate elsewhere if wages rise. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid discussion point (must include both positive and negative impacts for full marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -1996,7 +1996,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid explicit comparison ('both' / 'whereas'), up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Both a Plc and a Ltd have limited liability, protecting shareholders' personal assets from business debts. (1 mark)\n\u2022 A Plc can sell shares publicly on the Stock Exchange to raise huge capital, whereas a Ltd can only sell shares privately to invited investors. (1 mark)\n\u2022 A Plc must publish detailed financial accounts publicly and faces risk of hostile takeover, whereas a Ltd keeps greater privacy and control over who buys shares. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid explicit comparison ('both' / 'whereas'), up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2022,7 +2022,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed advantage or disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Allows rapid national or global expansion using franchisees' capital, reducing the franchisor's financial risk. (1 mark)\n\u2022 Advantage: Generates steady ongoing income from initial franchise fees and regular percentage royalties. (1 mark)\n\u2022 Disadvantage: A poorly run franchise branch can severely damage the entire brand's reputation. (1 mark)\n\u2022 Disadvantage: The franchisor must share profits with franchisees and invest heavily in ongoing training and quality monitoring. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed advantage or disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2047,7 +2047,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurate description, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Trades commercially by selling goods or services to generate revenue rather than relying solely on donations. (1 mark)\n\u2022 Reinvests the majority of its profits/surpluses back into achieving a social or environmental mission instead of paying private shareholders. (1 mark)\n\u2022 Operates with strong ethical values and transparency to benefit communities (e.g. employing disadvantaged groups or tackling homelessness). (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurate description, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2072,7 +2072,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each developed explanation with business impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Divorce of ownership and control means directors may pursue long-term growth while shareholders demand short-term dividends, causing strategic conflict. (1 mark)\n\u2022 Shares are traded openly on the Stock Exchange, which means a rival can buy over 50% of shares in a hostile takeover and remove management. (1 mark)\n\u2022 Strict legal reporting rules force a Plc to publish detailed financial statements, allowing competitors to inspect its profit margins and strategy. (1 mark)\n\nSQA Marking Note: Award 1 mark for each developed explanation with business impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2097,7 +2097,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described integration method, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Horizontal integration: merging with or taking over a competitor operating at the same stage of production in the same industry. (1 mark)\n\u2022 Vertical integration: combining with a supplier earlier in the chain (backward) or a distributor/retailer closer to consumers (forward). (1 mark)\n\u2022 Conglomerate integration (diversification): combining with an unrelated business in a completely different industry to spread risk. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described integration method, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2123,7 +2123,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each developed explanation showing cause and business impact, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Guarantees a reliable, uninterrupted supply of key products, which prevents empty shelves and lost customer sales. (1 mark)\n\u2022 Eliminates the supplier's profit margin, reducing Cost of Sales and increasing the supermarket's Gross Profit. (1 mark)\n\u2022 Gives direct control over ingredients and quality assurance, ensuring consistent own-label standards that build customer loyalty. (1 mark)\n\u2022 Restricts or denies supply to competing supermarkets, giving the business a stronger competitive advantage. (1 mark)\n\nSQA Marking Note: Award 1 mark for each developed explanation showing cause and business impact, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2148,7 +2148,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid explicit distinction, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Organic growth expands gradually using internal profits and new branches, whereas external growth expands rapidly by acquiring or merging with another business. (1 mark)\n\u2022 Organic growth preserves existing corporate culture and avoids major clashes, whereas external growth often causes culture conflict and staff redundancies. (1 mark)\n\u2022 Organic growth is lower financial risk, whereas mergers and takeovers require huge capital outlay and carry high integration risk. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid explicit distinction, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2175,7 +2175,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for identifying valid strategies and up to 2 marks for developed justifications, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identify: Divestment (selling off an underperforming subsidiary or non-core asset) and Outsourcing (contracting non-core tasks like IT or cleaning to external specialists). (1 mark)\n\u2022 Justify Divestment: Raises immediate cash without debt to pay off loans or reinvest in core high-profit divisions. (1 mark)\n\u2022 Justify Outsourcing: Converts fixed staffing overheads into lower variable costs and frees management to focus on core competitive strengths. (1 mark)\n\u2022 Justify Demerger/Delayering: Removes unprofitable or slow layers, improving overall efficiency and return on equity. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for identifying valid strategies and up to 2 marks for developed justifications, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2200,7 +2200,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid public sector objective, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Providing an essential high-quality public service accessible to all citizens. (1 mark)\n\u2022 Operating efficiently within a fixed government/taxpayer budget (value for money). (1 mark)\n\u2022 Meeting government statutory targets (e.g. waiting times, net-zero targets, or community wellbeing). (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid public sector objective, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -2225,7 +2225,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Satisficing aims for satisfactory results across all stakeholders rather than maximum short-term profit, which helps prevent damaging stakeholder conflicts. (1 mark)\n\u2022 Paying fair wages and funding CSR prevents employee strikes and consumer boycotts, protecting long-term brand reputation. (1 mark)\n\u2022 Avoiding aggressive price hikes reduces the risk of government intervention or loss of loyal customers to ethical rivals. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2251,7 +2251,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid explicit comparison using comparative language, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 A tall structure has many layers of management and a long chain of command, whereas a flat structure has few layers and a short chain of command. (1 mark)\n\u2022 Managers in a tall structure have a narrow span of control enabling close supervision, whereas managers in a flat structure have a wide span of control giving staff greater empowerment. (1 mark)\n\u2022 Communication in a tall structure is slower and prone to distortion, whereas communication in a flat structure is faster and more responsive. (1 mark)\n\u2022 A tall structure offers clear step-by-step promotion opportunities, whereas a flat structure reduces management salary costs. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid explicit comparison using comparative language, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2277,7 +2277,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Brings specialists from different departments (e.g. marketing, finance, engineering) together, improving creativity and complex problem-solving. (1 mark)\n\u2022 Advantage: Breaks down departmental silos and improves cross-company communication and resource sharing. (1 mark)\n\u2022 Disadvantage: Employees report to two bosses (functional manager and project manager), creating conflicting instructions and stress. (1 mark)\n\u2022 Disadvantage: Setting up and coordinating project teams takes significant management time and administrative cost. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2303,7 +2303,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed advantage or disadvantage (both sides needed for full marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Removes middle management layers, significantly reducing salary overheads and improving profitability. (1 mark)\n\u2022 Advantage: Shortens the chain of command, speeding up decision-making and making communication clearer. (1 mark)\n\u2022 Disadvantage: Creates redundancies and job insecurity, which lowers morale and can trigger industrial action. (1 mark)\n\u2022 Disadvantage: Widens the span of control for remaining managers, increasing workload, stress, and risk of poor supervision. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed advantage or disadvantage (both sides needed for full marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2329,7 +2329,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid explicit comparison, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Centralised decision-making keeps authority at head office ensuring consistent brand standards nationwide, whereas decentralised decision-making delegates power to local branches to tailor offers to local demand. (1 mark)\n\u2022 Centralised purchasing unlocks bulk-buying economies of scale across all stores, whereas decentralised purchasing may lose bulk discounts due to smaller local orders. (1 mark)\n\u2022 Decentralisation speeds up responses to local competitors without waiting for head office approval, whereas centralisation can be slow and bureaucratic. (1 mark)\n\u2022 Decentralisation motivates and develops branch managers through empowerment, whereas centralisation can demotivate local managers who feel untrusted. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid explicit comparison, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2354,7 +2354,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurate grouping description, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Functional grouping organises employees into specialist departments such as Marketing, Finance, Operations, and Human Resources. (1 mark)\n\u2022 Product/service grouping creates separate divisions for each major product line (e.g. food, clothing, banking) with dedicated teams. (1 mark)\n\u2022 Geographical grouping divides operations by region or country (e.g. Scotland, UK, Europe) to respond to local customer needs and laws. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurate grouping description, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -2379,7 +2379,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each clear comparative distinction, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Strategic decisions are long-term, high-risk decisions made by senior managers/Board to set overall direction, whereas tactical decisions are medium-term decisions made by middle managers to implement strategy. (1 mark)\n\u2022 Operational decisions are short-term, routine day-to-day decisions made by junior managers or supervisors, whereas strategic and tactical decisions are non-routine and carry larger financial consequences. (1 mark)\n\u2022 Strategic decisions are difficult to reverse (e.g. merging with a rival), whereas operational decisions are easily adjusted daily (e.g. shift rotas or stock re-orders). (1 mark)\n\nSQA Marking Note: Award 1 mark for each clear comparative distinction, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2405,7 +2405,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described management role, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Planning: setting clear SMART objectives and devising strategies and budgets to achieve them. (1 mark)\n\u2022 Organising: allocating physical, financial, and human resources efficiently across tasks and departments. (1 mark)\n\u2022 Controlling: monitoring actual performance against targets and taking corrective action when variances arise. (1 mark)\n\u2022 Delegating / Motivating: passing authority for tasks to subordinates and inspiring high effort through praise, rewards, and support. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described management role, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2431,7 +2431,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation (both benefits and limitations required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Benefit: Helps managers build on internal strengths and exploit external opportunities to gain competitive advantage. (1 mark)\n\u2022 Benefit: Highlights internal weaknesses and external threats early, enabling contingency plans before crises hit. (1 mark)\n\u2022 Limitation: It is subjective \u2014 different managers may classify the same factor differently or overlook key risks. (1 mark)\n\u2022 Limitation: It is only a static snapshot in time and does not rank which issues are most urgent or provide concrete solutions. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation (both benefits and limitations required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2456,7 +2456,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation showing cause and impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Using accurate, up-to-date quantitative and qualitative information reduces guesswork and ensures choices reflect real market demand. (1 mark)\n\u2022 Following a structured decision-making model (POGADSCIE) ensures multiple alternatives are analysed and evaluated systematically before commitment. (1 mark)\n\u2022 Consulting experienced staff and specialists gathers frontline insights, reducing blind spots and winning staff buy-in during implementation. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation showing cause and impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2480,7 +2480,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid barrier identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Lack of accurate, up-to-date, or unbiased market and financial information. (1 mark)\n\u2022 Severe time constraints, insufficient finance, or resistance to change from staff and middle managers. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid barrier identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -2505,7 +2505,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid method described, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Issuing branded staff uniforms or dress codes to create a unified team identity and professional customer image. (1 mark)\n\u2022 Communicating a clear mission statement, core values, and slogans across offices and during staff induction training. (1 mark)\n\u2022 Using consistent management styles, team-building events, and employee recognition/reward schemes that celebrate desired behaviours. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid method described, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2531,7 +2531,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear business impact, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Shared values create a strong sense of belonging and pride, which boosts employee motivation and productivity. (1 mark)\n\u2022 Employees feel valued and supported, leading to lower absenteeism and lower staff turnover, cutting recruitment costs. (1 mark)\n\u2022 Clear cultural standards ensure every employee delivers consistent, friendly customer service, strengthening brand loyalty. (1 mark)\n\u2022 A well-known positive culture enhances employer reputation, making it easier to attract top skilled applicants. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear business impact, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2556,7 +2556,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each developed explanation of a distinct internal factor, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Limited available finance restricts investment in R&D, marketing, or new premises, slowing business growth. (1 mark)\n\u2022 A highly skilled, motivated workforce increases productivity and product quality, improving customer satisfaction and profits. (1 mark)\n\u2022 Up-to-date technology such as automation and CRM speeds up operations and lowers unit costs, giving a competitive edge. (1 mark)\n\nSQA Marking Note: Award 1 mark for each developed explanation of a distinct internal factor, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2580,7 +2580,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid risk identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Employees may resist essential new technologies or working practices, causing the firm to fall behind agile competitors. (1 mark)\n\u2022 Culture clashes during a merger or takeover can lead to high staff turnover, conflict, and failed integration. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid risk identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2606,7 +2606,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation from a distinct PESTEC category, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Economic: Rising interest rates increase the firm's loan repayments and reduce shoppers' disposable income, lowering sales revenue. (1 mark)\n\u2022 Political: An increase in corporation tax or statutory minimum wage raises operating costs, squeezing Profit for the Year. (1 mark)\n\u2022 Competitive: Discount rivals slashing prices forces the chain to cut margins or risk losing market share. (1 mark)\n\u2022 Environmental: Stricter packaging and carbon regulations increase compliance costs, while extreme weather disrupts store deliveries. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation from a distinct PESTEC category, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2631,7 +2631,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 A stronger pound makes Scottish whisky more expensive for overseas buyers in US dollars or euros, which can reduce export sales volume. (1 mark)\n\u2022 To stay competitive abroad, the exporter may have to lower its UK selling price, squeezing profit margins. (1 mark)\n\u2022 Conversely, any imported raw materials or packaging become cheaper in pounds, slightly lowering Cost of Sales. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2656,7 +2656,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each clearly described stakeholder conflict involving two named groups, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Employees vs Shareholders: Staff want higher wages and better conditions, whereas shareholders want lower costs to maximise dividends. (1 mark)\n\u2022 Customers vs Shareholders: Customers want lower prices and higher quality, whereas shareholders want higher profit margins. (1 mark)\n\u2022 Local Community vs Management: Management may want to expand a 24-hour factory to raise output, whereas local residents object to noise, traffic, and pollution. (1 mark)\n\nSQA Marking Note: Award 1 mark for each clearly described stakeholder conflict involving two named groups, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2683,7 +2683,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for identifying valid external stakeholders and up to 2 marks for developed explanations of influence, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identify: Suppliers and Customers (or Banks / Government / Pressure groups). (1 mark)\n\u2022 Explain Suppliers: Can increase raw material prices, tighten trade credit terms, or refuse delivery if invoices are late, raising costs or halting production. (1 mark)\n\u2022 Explain Customers: Can switch to competitors or post viral negative reviews if quality drops, directly slashing sales revenue and brand reputation. (1 mark)\n\u2022 Explain Government/Banks: Government can raise taxes or pass strict laws; banks can refuse loans or raise interest rates, limiting expansion. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for identifying valid external stakeholders and up to 2 marks for developed explanations of influence, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2707,7 +2707,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid social trend identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Growing consumer demand for vegan, plant-based, and healthier food ranges. (1 mark)\n\u2022 Busy modern lifestyles driving demand for convenient ready meals, online grocery delivery, and rapid-delivery apps. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid social trend identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -2731,7 +2731,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for accurate definition/principle and 1 mark for developed interdependent example, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Stakeholder interdependence means different groups rely on each other to achieve their own goals. (1 mark)\n\u2022 For example, employees depend on loyal customers buying goods to keep their jobs secure, while customers depend on skilled, motivated employees to deliver quality products and service. (1 mark)\n\nSQA Marking Note: Award 1 mark for accurate definition/principle and 1 mark for developed interdependent example, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2756,7 +2756,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described segmentation basis, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Demographic segmentation divides consumers by measurable population traits such as age, income, gender, or socio-economic group. (1 mark)\n\u2022 Psychographic segmentation groups consumers by lifestyle, attitudes, personal values, and hobbies. (1 mark)\n\u2022 Geographic / Behavioural segmentation groups buyers by location/climate (geographic) or by loyalty, usage frequency, and purchase occasion (behavioural). (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described segmentation basis, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2781,7 +2781,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear marketing/financial impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Tailoring products and promotions to each segment's exact tastes increases customer satisfaction and sales conversion. (1 mark)\n\u2022 Focusing advertising purely on interested target groups avoids wasting marketing budget on uninterested consumers. (1 mark)\n\u2022 Identifying underserved niche segments reduces direct price competition and allows higher profit margins. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear marketing/financial impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2805,7 +2805,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit distinction using comparative language, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 A market-led organisation researches customer needs first and designs products to satisfy them, whereas a product-led organisation innovates a product first and then uses marketing to persuade consumers to buy it. (1 mark)\n\u2022 Market-led firms face lower launch failure risk because demand is proven, whereas product-led firms take higher R&D risk hoping to create breakthrough markets. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit distinction using comparative language, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2831,7 +2831,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Less fierce competition from giant multinational brands allows the producer to charge premium prices and earn strong margins. (1 mark)\n\u2022 Advantage: Deep specialist focus builds fierce customer loyalty and strong word-of-mouth reputation. (1 mark)\n\u2022 Disadvantage: Total market size is small, limiting sales volume and preventing large-scale purchasing economies of scale. (1 mark)\n\u2022 Disadvantage: Over-reliance on one narrow segment makes the business vulnerable if consumer tastes suddenly change or a big rival enters. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2855,7 +2855,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid factor identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Peer reviews, influencer recommendations, and brand reputation on social media. (1 mark)\n\u2022 Disposable income/price sensitivity, convenience (e.g. next-day delivery), or ethical/environmental credentials. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid factor identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -2881,7 +2881,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage or disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Gathers up-to-date, first-hand data tailored directly to the app's exact features and target users. (1 mark)\n\u2022 Advantage: Insights are exclusive to the business and unavailable to competitors, giving a competitive advantage. (1 mark)\n\u2022 Disadvantage: Designing, conducting, and analysing field research is expensive and time-consuming, delaying launch. (1 mark)\n\u2022 Disadvantage: Poorly worded leading questions or a small unrepresentative sample can produce biased, misleading conclusions. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage or disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -2906,7 +2906,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described sampling method, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Random sampling: every individual in the target population has an equal, unbiased chance of being chosen (e.g. computer-generated selection). (1 mark)\n\u2022 Quota sampling: interviewers select set numbers of respondents who match specific target traits (e.g. 100 aged 18\u201325, 100 aged 26\u201340). (1 mark)\n\u2022 Stratified sampling: the population is divided into subgroups (strata) matching real demographics, and a random sample is drawn proportionally from each. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described sampling method, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -2931,7 +2931,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid explicit comparison, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Qualitative data gathers descriptive opinions, feelings, and reasons ('why'), whereas quantitative data collects numerical statistics ('how many'). (1 mark)\n\u2022 Qualitative data is typically gathered through focus groups or depth interviews, whereas quantitative data is gathered through closed questionnaires or EPOS sales records. (1 mark)\n\u2022 Quantitative data is easy to graph and analyse statistically across large samples, whereas qualitative data is harder to summarise objectively and prone to researcher interpretation. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid explicit comparison, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -2957,7 +2957,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed point (both advantages and disadvantages needed for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Tests genuine purchasing behaviour in a real retail setting, reducing the risk of a costly nationwide flop. (1 mark)\n\u2022 Advantage: Reveals practical flaws in pricing, packaging, or taste so the marketing mix can be refined before full rollout. (1 mark)\n\u2022 Disadvantage: Alerts competitors to the new product, giving rivals time to copy the concept and launch nationally first. (1 mark)\n\u2022 Disadvantage: Expensive to set up regional distribution and advertising, and the trial region may not accurately represent the whole UK. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed point (both advantages and disadvantages needed for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -2981,7 +2981,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid secondary source identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Internal company sales figures, EPOS checkout records, or loyalty card (CRM) databases. (1 mark)\n\u2022 External sources such as ONS government census/economic statistics, Mintel industry reports, or competitor websites. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid secondary source identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3007,7 +3007,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed quadrant explanation with strategic action, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Cash Cows (high share, low growth) generate strong surplus profits that should be 'milked' to fund investment in other products. (1 mark)\n\u2022 Stars (high share, high growth) should receive heavy marketing and R&D investment to protect leadership until they mature into future Cash Cows. (1 mark)\n\u2022 Problem Children/Question Marks (low share, high growth) should be evaluated selectively \u2014 invest heavily in those with strong potential or divest weak ones. (1 mark)\n\u2022 Dogs (low share, low growth) drain resources and should generally be harvested for remaining cash or discontinued. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed quadrant explanation with strategic action, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3032,7 +3032,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid extension strategy described, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Updating the product's design, formula, or eco-friendly packaging to refresh customer appeal. (1 mark)\n\u2022 Targeting new market segments or launching the product in overseas export markets. (1 mark)\n\u2022 Introducing new flavours/sizes, finding new uses for the product, or running a fresh promotional rebranding campaign. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid extension strategy described, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3058,7 +3058,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed stage explanation, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 During Development and Introduction, heavy R&D and launch advertising exceed slow initial sales, resulting in negative cash flow. (1 mark)\n\u2022 During Growth, rapid awareness and repeat purchases cause sales to surge and economies of scale turn cash flow positive. (1 mark)\n\u2022 During Maturity, sales peak while promotional spend slows, generating maximum profit and positive cash flow. (1 mark)\n\u2022 During Decline, changing tastes or newer rival products cause sales and profits to fall until the product is extended or withdrawn. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed stage explanation, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3083,7 +3083,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear business impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Creates instant recognition on crowded shelves, making products stand out from rivals and boosting sales. (1 mark)\n\u2022 Builds strong brand loyalty so customers are less price-sensitive, allowing the business to charge premium prices and earn higher profit margins. (1 mark)\n\u2022 Makes launching brand extensions (new flavours or related items) cheaper and lower risk because consumers already trust the brand name. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear business impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3107,7 +3107,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid risk identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 If the single product enters decline or becomes obsolete, the entire business loses its revenue and risks failure. (1 mark)\n\u2022 Seasonal demand dips or bad publicity about that one product cannot be cushioned by steady cash flow from other products. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid risk identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3134,7 +3134,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for identification and up to 2 marks for developed justifications, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identify: Price Skimming and Market Penetration pricing. (1 mark)\n\u2022 Justify Price Skimming: Suitable for an innovative, patented product (e.g. new smartphone) to recover heavy R&D costs quickly from early adopters willing to pay high prices. (1 mark)\n\u2022 Justify Market Penetration: Suitable when entering a crowded competitive market to undercut rivals, encourage rapid trial, and build market share quickly. (1 mark)\n\u2022 Development: Once market share or early-adopter demand is captured, prices can be adjusted to sustain long-term profitability. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for identification and up to 2 marks for developed justifications, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3159,7 +3159,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Cost-plus pricing calculates unit production cost and adds a fixed percentage mark-up, whereas competitive pricing sets prices in line with similar competitors' prices. (1 mark)\n\u2022 Cost-plus pricing guarantees every unit sold covers its costs, whereas competitive pricing may squeeze profit margins if rivals cut prices. (1 mark)\n\u2022 Competitive pricing reflects real market conditions and prevents losing price-sensitive shoppers, whereas cost-plus pricing ignores customer demand and may overprice the product. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3184,7 +3184,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Selling below cost causes heavy short-term financial losses that can severely drain cash flow if rivals survive longer than expected. (1 mark)\n\u2022 Competitors may retaliate by slashing their own prices, sparking a destructive price war that reduces profits across the whole industry. (1 mark)\n\u2022 Predatory pricing is illegal under UK/EU competition law, exposing the business to huge regulatory fines and reputational damage. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3209,7 +3209,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described tactic, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Loss leader: selling a popular everyday staple (e.g. milk or bread) at or below cost to attract shoppers who then buy higher-margin items. (1 mark)\n\u2022 Promotional pricing: offering short-term discounts, BOGOF, or loyalty-card price cuts to stimulate impulse buying and clear surplus stock. (1 mark)\n\u2022 Psychological pricing: setting prices just below a round figure (e.g. \u00a34.99 instead of \u00a35.00) to make items feel significantly cheaper. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described tactic, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3233,7 +3233,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid factor identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Total unit cost of production and the profit margin required. (1 mark)\n\u2022 Competitors' prices, target customers' willingness to pay, brand positioning, or stage in the Product Life Cycle. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid factor identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3259,7 +3259,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear link to channel choice, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Nature of product: Perishable foods or fragile/technical goods require short, direct channels to reach customers quickly without damage. (1 mark)\n\u2022 Profit margins: Using fewer intermediaries prevents wholesalers and retailers taking a cut, allowing the manufacturer to retain higher profit per unit. (1 mark)\n\u2022 Brand image: Luxury brands use selective specialist boutiques or direct flagship stores to protect an exclusive prestige image. (1 mark)\n\u2022 Market coverage & convenience: Mass-market goods use wholesalers and supermarkets to reach millions of shoppers nationwide. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear link to channel choice, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3285,7 +3285,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides needed for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Enables 24/7 global trading without geographical boundaries, dramatically expanding potential sales revenue. (1 mark)\n\u2022 Advantage: Eliminates expensive high-street store rents, business rates, and large shop-floor staffing bills. (1 mark)\n\u2022 Disadvantage: High delivery, packaging, and customer return-handling costs (especially in clothing) can erode profit margins. (1 mark)\n\u2022 Disadvantage: Customers cannot physically inspect or try on items before buying, and website crashes or cyberattacks can halt sales immediately. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides needed for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3310,7 +3310,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described wholesaler function, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Buys in huge bulk from manufacturers and breaks bulk into smaller quantities suitable for independent retailers. (1 mark)\n\u2022 Stores inventory in large warehouses, saving both manufacturers and small retailers storage space and warehousing costs. (1 mark)\n\u2022 Provides delivery fleets, bears financial risk of unsold stock, and often grants trade credit to smaller retail buyers. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described wholesaler function, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3335,7 +3335,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Customers can order online 24/7 and collect in-store free of charge, increasing convenience and boosting sales conversion. (1 mark)\n\u2022 Click & Collect brings online shoppers physically into stores, generating extra impulse purchases on the shop floor. (1 mark)\n\u2022 Seamless integration across app, website, and stores strengthens customer satisfaction and reduces costly home-delivery failures. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3359,7 +3359,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid location factor, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 High customer footfall, proximity to the target market, and strong road/public transport links or parking. (1 mark)\n\u2022 Affordable rent and local business rates, availability of skilled local labour, or proximity to complementary retailers. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid location factor, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3384,7 +3384,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for the core distinction and 1 mark each for accurate examples, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Into-the-pipeline promotion targets wholesalers and retailers to persuade them to stock and push products, whereas out-of-the-pipeline promotion targets final consumers to pull them into buying. (1 mark)\n\u2022 Examples of into-the-pipeline promotion include trade bulk discounts, free point-of-sale display stands, or free retailer staff training. (1 mark)\n\u2022 Examples of out-of-the-pipeline promotion include money-off coupons, BOGOF deals, loyalty points, or free consumer samples. (1 mark)\n\nSQA Marking Note: Award 1 mark for the core distinction and 1 mark each for accurate examples, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3410,7 +3410,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Earns editorial news coverage that consumers trust more than paid adverts, enhancing corporate reputation. (1 mark)\n\u2022 Advantage: Much cheaper than national TV advertising while generating positive goodwill through sponsorships or charity initiatives. (1 mark)\n\u2022 Disadvantage: The business has no guarantee journalists will publish press releases or portray the story positively. (1 mark)\n\u2022 Disadvantage: PR builds long-term image rather than immediate measurable sales spikes, and negative PR crises spread virally. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3435,7 +3435,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Above-the-line promotion uses mass media such as TV, radio, and billboards to reach huge audiences, whereas below-the-line uses targeted direct methods such as loyalty offers, email, and POS displays. (1 mark)\n\u2022 Above-the-line builds wide brand awareness rapidly but suffers high wastage on non-target viewers, whereas below-the-line targets specific segments more accurately. (1 mark)\n\u2022 Above-the-line campaigns are very expensive and controlled via media agencies, whereas below-the-line activities are directly controlled by the business and easier to budget. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3460,7 +3460,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation (must cover both benefit and risk for 3 marks), up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Benefit: Reaches highly targeted, engaged niche audiences who trust the influencer's recommendation, boosting rapid online sales. (1 mark)\n\u2022 Benefit: More cost-effective than national TV adverts and allows instant tracking via discount codes and affiliate links. (1 mark)\n\u2022 Risk: If the influencer behaves controversially or faces public backlash, the negative publicity immediately damages the brand's own reputation. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation (must cover both benefit and risk for 3 marks), up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3484,7 +3484,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid POS/merchandising method, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Placing high-margin products at eye level or on prominent end-of-aisle promotional displays. (1 mark)\n\u2022 Using branded floor graphics, shelf talkers, checkout impulse stands, or in-store tasting booths. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid POS/merchandising method, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3509,7 +3509,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described element of the extended mix, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 People: Friendly, well-trained, smartly uniformed staff whose customer service directly shapes guest satisfaction. (1 mark)\n\u2022 Process: Efficient, hassle-free systems for online booking, mobile check-in, payment, and complaint handling. (1 mark)\n\u2022 Physical Evidence: Tangible cues of quality such as clean modern rooms/cabins, welcoming lobby decor, branded signage, and clear website design. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described element of the extended mix, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3535,7 +3535,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear business impact, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Tracks individual shopping habits via EPOS scans, allowing personalised discount vouchers that encourage repeat visits and higher basket spend. (1 mark)\n\u2022 Identifies rising or declining product trends rapidly, helping marketers adjust stock ranges and discontinue unpopular lines. (1 mark)\n\u2022 Enables precise segmentation by household type and spending power, reducing wasted generic advertising costs. (1 mark)\n\u2022 Rewards loyal shoppers with points and member-only prices, making them less likely to switch to competing supermarkets. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear business impact, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3562,7 +3562,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for valid improvements and up to 2 marks for developed competitive impacts, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Process improvement: Introducing a mobile order-and-pay app or self-service kiosks to cut queues. (1 mark)\n\u2022 Impact of Process: Faster, smoother checkout improves customer satisfaction and speeds up customer throughput, lifting sales revenue. (1 mark)\n\u2022 Physical Evidence improvement: Refurbishing premises with modern decor, clear signage, and eco-friendly branded packaging. (1 mark)\n\u2022 Impact of Physical Evidence: Projects a professional, trustworthy brand image that reassures first-time buyers and differentiates from rivals. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for valid improvements and up to 2 marks for developed competitive impacts, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3587,7 +3587,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid discussion point (both advantage and disadvantage required for 3 marks), up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Advantage: Chatbots provide instant 24/7 answers to routine customer queries, cutting call-centre staffing costs and improving response speed. (1 mark)\n\u2022 Advantage: Automated triggered emails (e.g. abandoned-cart reminders) recover lost sales with minimal ongoing staff effort. (1 mark)\n\u2022 Disadvantage: Automated bots often frustrate customers with complex complaints, harming brand reputation if human support is hard to reach. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid discussion point (both advantage and disadvantage required for 3 marks), up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3611,7 +3611,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid risk identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Breaching UK GDPR / Data Protection Act 2018 by misusing or failing to secure customer personal data, resulting in heavy ICO fines. (1 mark)\n\u2022 Cyberattacks leaking customer details or overly intrusive targeted ads causing severe loss of customer trust. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid risk identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3636,7 +3636,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Services are intangible and consumed on the spot, which means customers judge overall brand quality largely on how helpful and knowledgeable staff are. (1 mark)\n\u2022 Well-trained, friendly employees resolve problems quickly and build personal rapport, driving repeat custom and positive online reviews. (1 mark)\n\u2022 Conversely, rude or poorly trained staff immediately drive customers to competitors regardless of how good the premises or prices are. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3662,7 +3662,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Slashes warehousing rent, insurance, and security costs because minimal raw-material inventory is stored on site. (1 mark)\n\u2022 Advantage: Frees up working capital (cash flow) and virtually eliminates spoiled, damaged, or obsolete stock. (1 mark)\n\u2022 Disadvantage: Zero buffer stock means a single late supplier delivery, strike, or transport jam immediately halts the entire assembly line. (1 mark)\n\u2022 Disadvantage: Ordering frequent small deliveries forfeits bulk-buying discounts and increases administration and transport costs. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3687,7 +3687,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Centralised storage keeps all stock in one main warehouse enabling bulk-buying discounts and tight security, whereas decentralised storage splits stock across branches causing duplicated admin and storage costs. (1 mark)\n\u2022 Decentralised storage allows branches immediate access to stock tailored to local demand, whereas centralised storage can cause delivery delays to distant outlets. (1 mark)\n\u2022 Centralised storage risks catastrophic disruption if fire or flood hits the sole warehouse, whereas decentralised storage spreads physical risk across multiple sites. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3713,7 +3713,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described stock-control term, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Maximum stock level: the highest quantity of inventory a business should hold, limited by storage space and working capital. (1 mark)\n\u2022 Minimum (buffer) stock level: the safety reserve kept to prevent stockouts during unexpected demand surges or supplier delays. (1 mark)\n\u2022 Re-order level: the specific stock quantity at which a fresh order is automatically triggered so new stock arrives before buffer stock is breached. (1 mark)\n\u2022 Lead time: the time taken between placing an order with a supplier and the delivery arriving ready for use. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described stock-control term, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3739,7 +3739,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed consequence (both overstocking and understocking required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Overstocking ties up valuable cash flow in unsold garments, creating liquidity problems when paying wages or rent. (1 mark)\n\u2022 Overstocking increases warehousing/insurance costs and risks fashion items becoming obsolete, forcing heavy margin-eroding clearance discounts. (1 mark)\n\u2022 Understocking leaves popular sizes out of stock, causing immediate lost sales as shoppers switch to competing stores. (1 mark)\n\u2022 Understocking damages brand reliability and forces expensive emergency rush orders from suppliers. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed consequence (both overstocking and understocking required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3763,7 +3763,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid condition identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Ultra-reliable, high-quality suppliers located nearby who can deliver exact quantities on strict schedules. (1 mark)\n\u2022 Accurate EPOS/EDI IT systems and reliable transport infrastructure with zero defects in delivered components. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid condition identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3787,7 +3787,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for mechanism and 1 mark for operational benefit, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Kanban uses physical cards or electronic barcode signals to indicate exactly when a batch of components has been used on the production line. (1 mark)\n\u2022 This automatically triggers replenishment of only the exact quantity needed, preventing excess work-in-progress inventory and cutting waste. (1 mark)\n\nSQA Marking Note: Award 1 mark for mechanism and 1 mark for operational benefit, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3812,7 +3812,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Batch production makes groups of varied products (e.g. different flavours/sizes) giving flexibility, whereas flow production runs continuously on one standardised item. (1 mark)\n\u2022 Flow production achieves lower unit costs through continuous economies of scale, whereas batch production suffers costly downtime cleaning and resetting machines between batches. (1 mark)\n\u2022 Flow production requires massive upfront capital investment in automated assembly lines, whereas batch production uses more versatile general-purpose machinery. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3838,7 +3838,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed justification linked to business impact, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Produces massive standardised volumes continuously 24/7, meeting high nationwide supermarket demand reliably. (1 mark)\n\u2022 Achieves major technical and purchasing economies of scale, slashing average cost per bottle so the firm can price competitively and raise margins. (1 mark)\n\u2022 Automated machinery ensures pinpoint consistency in fill levels, hygiene, and sealing, minimising human error and product waste. (1 mark)\n\u2022 Reduces long-term direct labour wage bills and reliance on repetitive manual labour. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed justification linked to business impact, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -3863,7 +3863,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation of a distinct economy of scale, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Purchasing economies: Buying raw materials in huge bulk secures big supplier discounts, lowering unit Cost of Sales. (1 mark)\n\u2022 Technical economies: Investing in specialist high-speed automated machinery spreads fixed costs over huge output, reducing average unit cost. (1 mark)\n\u2022 Financial / Managerial economies: Large firms negotiate lower bank interest rates and employ specialist functional managers, improving overall efficiency. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation of a distinct economy of scale, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -3888,7 +3888,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described operations planning factor, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Nature of the product: bespoke custom items require job production, whereas uniform everyday goods suit flow production. (1 mark)\n\u2022 Size of market and demand volume: small niche demand suits job or batch, while massive continuous demand justifies flow lines. (1 mark)\n\u2022 Finance and staff skills available: flow lines require huge capital expenditure, whereas job production demands highly skilled craftspeople. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described operations planning factor, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -3912,7 +3912,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid disadvantage identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Very high unit production costs because specialist skilled labour is required and bulk-buying economies cannot be achieved. (1 mark)\n\u2022 Slow production times limit total output volume and make it hard to scale up rapidly. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid disadvantage identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -3939,7 +3939,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for identifying Batch production and up to 3 marks for developed contextual justifications, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identify: Batch production. (1 mark)\n\u2022 Justify flexibility: Allows the bakery to switch ovens and mixers between all six varieties of scones and cakes to meet varied shopper tastes. (1 mark)\n\u2022 Justify efficiency: Producing hundreds of identical scones per batch achieves much lower unit costs and faster output than job production. (1 mark)\n\u2022 Justify supermarket volume: Generates sufficient consistent volume to supply 40 stores without the rigid single-product limitation of flow production. (1 mark)\n\nSQA Marking Note: Award 1 mark for identifying Batch production and up to 3 marks for developed contextual justifications, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3964,7 +3964,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Quality Control inspects finished products at the end of production to catch faults, whereas Quality Assurance builds checks into every stage of production to prevent faults occurring. (1 mark)\n\u2022 Quality Control is reactive and creates high scrap/waste because faulty items are already made, whereas Quality Assurance is proactive and minimises waste and rework costs. (1 mark)\n\u2022 Quality Control relies on dedicated inspectors checking others' work, whereas Quality Assurance involves all staff taking responsibility for their own stage. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -3989,7 +3989,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described quality input, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 High-grade raw materials: Sourcing fresh, inspected ingredients from reliable audited suppliers ensures superior taste and safety. (1 mark)\n\u2022 Skilled and trained staff: Investing in food-hygiene and machine-operation training reduces human error during production. (1 mark)\n\u2022 Modern maintained machinery & protective packaging: Reliable calibrated equipment prevents processing faults, while sturdy hygienic packaging protects freshness in transit. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described quality input, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4014,7 +4014,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear consequence, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Faulty products trigger costly customer refunds, replacements, or nationwide product recalls, directly reducing Profit for the Year. (1 mark)\n\u2022 Dissatisfied customers post viral negative reviews and switch to competitors, damaging brand reputation and slashing long-term market share. (1 mark)\n\u2022 Unsafe or sub-standard goods risk breaches of consumer protection laws, leading to hefty fines or legal compensation claims. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear consequence, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4038,7 +4038,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid advantage identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Saves significant time and inspection wage costs on high-volume production lines. (1 mark)\n\u2022 Essential when quality testing destroys the product (e.g. crash-testing cars or taste-testing food batches). (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid advantage identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4062,7 +4062,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for definition and 1 mark for explained quality impact, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 An internal customer is the next employee or department in the production chain who receives semi-finished work from an earlier stage. (1 mark)\n\u2022 Treating colleagues as customers ensures faults are caught and fixed immediately rather than passed down the line, preventing costly final defects. (1 mark)\n\nSQA Marking Note: Award 1 mark for definition and 1 mark for explained quality impact, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4088,7 +4088,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides needed for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Embeds a 'right first time' zero-defect culture across every department, slashing scrap, rework, and warranty claims. (1 mark)\n\u2022 Advantage: Empowers employees at all levels to take pride in their work, lifting motivation and brand reputation. (1 mark)\n\u2022 Disadvantage: Requires massive upfront and ongoing investment in staff training and quality monitoring systems. (1 mark)\n\u2022 Disadvantage: Extremely difficult to change ingrained culture \u2014 if even one department or manager fails to commit, TQM breaks down. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides needed for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4114,7 +4114,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Compares processes directly against the industry's 'best-in-class' leader, highlighting concrete performance gaps quickly. (1 mark)\n\u2022 Advantage: Adopts proven efficient methods rather than wasting R&D time reinventing solutions, improving competitiveness. (1 mark)\n\u2022 Disadvantage: Merely copying rivals only helps the firm catch up rather than become an innovative market leader. (1 mark)\n\u2022 Disadvantage: Top competitors guard proprietary systems closely, making accurate data hard or expensive to obtain. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4140,7 +4140,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid discussion point (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Shop-floor staff know daily operational bottlenecks best, generating practical low-cost improvements that cut waste. (1 mark)\n\u2022 Advantage: Involving workers in decisions boosts motivation, teamwork, and commitment to quality standards. (1 mark)\n\u2022 Disadvantage: Holding regular meetings takes employees away from active production, temporarily reducing output. (1 mark)\n\u2022 Disadvantage: If management fails to fund or act upon suggestions, employees quickly become cynical and demotivated. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid discussion point (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4165,7 +4165,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Encourages small, frequent, low-cost operational tweaks every day rather than risky, expensive overhauls. (1 mark)\n\u2022 Because staff suggest and own gradual changes themselves, resistance to change is minimal and employee engagement rises. (1 mark)\n\u2022 Cumulatively eliminates tiny inefficiencies and waste over time, lowering unit costs and steadily raising product quality. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4190,7 +4190,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid descriptive point covering both methods, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Mystery shoppers pose anonymously as ordinary customers to objectively evaluate staff friendliness, cleanliness, speed, and procedure compliance. (1 mark)\n\u2022 Mystery shopper reports pinpoint specific branches needing retraining before poor service drives real customers away. (1 mark)\n\u2022 Recognised Quality Standards (such as ISO 9001 or BSI Kitemark) involve independent external audits certifying consistent quality, reassuring customers and winning B2B contracts. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid descriptive point covering both methods, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4214,7 +4214,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid accreditation/symbol identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 BSI Kitemark or ISO 9001 international quality management certification. (1 mark)\n\u2022 Red Tractor food assurance, Soil Association Organic, Fairtrade, or Investors in People. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid accreditation/symbol identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4240,7 +4240,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Enhances corporate reputation and earns positive PR, attracting eco-conscious shoppers willing to pay premium prices. (1 mark)\n\u2022 Advantage: Cutting energy use, plastic waste, and landfill fees lowers long-term operating expenses and avoids environmental fines. (1 mark)\n\u2022 Disadvantage: Sourcing Fairtrade or ethically audited suppliers and recyclable packaging raises Cost of Sales, squeezing profit margins. (1 mark)\n\u2022 Disadvantage: Switching to electric fleets or green machinery demands heavy upfront capital, while less ethical rivals may undercut prices. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4265,7 +4265,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described environmental measure, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Minimising excess packaging and switching to biodegradable or 100% recyclable materials. (1 mark)\n\u2022 Investing in renewable energy (solar/wind) and energy-efficient machinery to slash the factory's carbon footprint. (1 mark)\n\u2022 Recycling factory scrap/water and switching delivery vehicles to electric fleets or sourcing locally to cut food/transport miles. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described environmental measure, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4290,7 +4290,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid ethical practice described, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Ensuring overseas and domestic suppliers pay fair living wages and comply with safe working hours and conditions. (1 mark)\n\u2022 Auditing factories strictly to guarantee zero child labour or forced labour anywhere in the supply chain. (1 mark)\n\u2022 Sourcing Fairtrade-certified ingredients, avoiding animal testing, and providing honest, accurate product labelling. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid ethical practice described, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4315,7 +4315,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Pressure groups and investigative media quickly expose exaggerated environmental claims, sparking viral backlash and consumer boycotts. (1 mark)\n\u2022 Misleading sustainability adverts breach ASA advertising standards, resulting in banned campaigns and legal/regulatory penalties. (1 mark)\n\u2022 Once customer trust is broken, brand reputation suffers lasting damage and eco-conscious shoppers permanently defect to genuinely ethical rivals. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4339,7 +4339,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid drawback identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Thinner or minimal packaging can offer less physical protection, increasing damaged stock during transport. (1 mark)\n\u2022 Plain recycled packaging may look less luxurious or eye-catching on shelves, reducing impulse appeal for premium brands. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid drawback identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4365,7 +4365,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation of a distinct operations technology, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 CAD (Computer-Aided Design) allows 3D digital prototyping and instant edits, slashing design time and physical model costs. (1 mark)\n\u2022 CAM / Robotics run 24/7 with pinpoint precision and zero fatigue, lowering unit labour costs and reducing defective output. (1 mark)\n\u2022 EPOS barcode scanners automatically update live stock levels at checkout, improving inventory accuracy and speeding up queues. (1 mark)\n\u2022 EDI (Electronic Data Interchange) automatically transmits re-orders to suppliers when stock hits re-order level, preventing stockouts and cutting paperwork. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation of a distinct operations technology, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4391,7 +4391,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid benefit/cost (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Benefit: Robotic picking operates 24/7 rapidly and accurately, fulfilling next-day online orders faster and cutting error rates. (1 mark)\n\u2022 Benefit: Reduces long-term manual warehouse wage bills and handles heavy or hazardous lifting safely. (1 mark)\n\u2022 Cost/Drawback: Requires massive upfront capital investment, specialist IT maintenance contracts, and ongoing software upgrades. (1 mark)\n\u2022 Cost/Drawback: Power cuts, software bugs, or cyberattacks can halt all dispatches instantly, and redundancies can harm staff morale and union relations. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid benefit/cost (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4415,7 +4415,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 EPOS (Electronic Point of Sale) scans barcodes at customer checkouts to record sales and update internal stock levels, whereas EDI (Electronic Data Interchange) automatically transmits purchase orders and invoices electronically between the business and its external suppliers. (1 mark)\n\u2022 EPOS monitors outbound stock leaving the store, whereas EDI automates inbound stock replenishment from suppliers. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4439,7 +4439,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 CAD (Computer-Aided Design) uses software to create, test, and modify 3D digital product blueprints, whereas CAM (Computer-Aided Manufacture) uses computer-controlled machinery to physically produce the goods from those designs. (1 mark)\n\u2022 CAD reduces prototyping and design costs before production, whereas CAM improves speed, accuracy, and consistency during physical assembly. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4463,7 +4463,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid risk identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 A broadband or server outage can halt EPOS tills, EDI ordering, and warehouse dispatches, causing immediate lost sales. (1 mark)\n\u2022 Cyberattacks or ransomware can lock operational systems and steal sensitive supplier or customer data. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid risk identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4490,7 +4490,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for valid technologies and up to 2 marks for developed JIT explanations, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identify: EPOS (Electronic Point of Sale) and EDI (Electronic Data Interchange) \u2014 or GPS delivery tracking. (1 mark)\n\u2022 Explain EPOS: Tracks every single item sold or used in real time, ensuring stock records are 100% accurate so managers know exact inventory levels. (1 mark)\n\u2022 Explain EDI: Automatically sends instant replenishment orders to suppliers the moment stock reaches the trigger point, eliminating manual ordering delays. (1 mark)\n\u2022 Explain GPS/ERP: Tracks supplier lorries live so production schedules can adapt immediately if traffic delays occur. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for valid technologies and up to 2 marks for developed JIT explanations, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4515,7 +4515,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described logistics benefit, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Route-optimisation algorithms calculate the shortest traffic-free paths, cutting fuel bills and carbon emissions. (1 mark)\n\u2022 Real-time GPS tracking gives customers accurate 1-hour delivery slots, reducing failed first-time deliveries. (1 mark)\n\u2022 Handheld digital scanners capture instant photo/signature proof of delivery, minimising lost-parcel disputes. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described logistics benefit, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4539,7 +4539,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid challenge identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 High cost and downtime required to retrain employees to operate and maintain complex new machinery. (1 mark)\n\u2022 Fear of job losses causing resistance to change, lower morale, or trade union industrial action. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid challenge identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4565,7 +4565,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear business impact, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identifies future skill gaps early (e.g. from retirements or new tech), allowing time to recruit or upskill staff without disrupting operations. (1 mark)\n\u2022 Prevents overstaffing and unnecessary wage bills by matching headcount closely to forecasted sales demand. (1 mark)\n\u2022 Improves staff retention and morale because employees see clear career progression and training plans. (1 mark)\n\u2022 Avoids panic recruitment and expensive temporary agency workers, saving significant HR costs. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear business impact, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4589,7 +4589,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 A Job Description outlines the duties, responsibilities, job title, and reporting lines of the role, whereas a Person Specification details the essential and desirable qualifications, skills, and experience needed by the ideal candidate. (1 mark)\n\u2022 The Job Description informs applicants what the job entails, whereas the Person Specification is used by HR to shortlist and screen applicants fairly. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4615,7 +4615,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Tests candidates across realistic tasks (group exercises, presentations, role-plays, psychometric tests), revealing genuine teamwork and leadership skills. (1 mark)\n\u2022 Advantage: Multiple assessors evaluate each candidate, reducing individual interviewer bias and lowering the risk of an expensive bad hire. (1 mark)\n\u2022 Disadvantage: Very expensive and time-consuming to design, staff with senior managers, and host over one or two days. (1 mark)\n\u2022 Disadvantage: Artificial high-pressure conditions may cause strong, capable candidates to underperform due to nerves. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4641,7 +4641,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Internal recruitment is faster and cheaper (advertised on the intranet), whereas external recruitment requires costly job boards, agencies, and lengthy onboarding. (1 mark)\n\u2022 Internal recruits already understand company culture and systems, whereas external recruits require longer induction and carry higher risk of poor fit. (1 mark)\n\u2022 Internal promotion motivates existing staff by showing career progression, whereas external recruitment brings fresh outside ideas and specialist skills. (1 mark)\n\u2022 Internal recruitment leaves another internal vacancy to backfill, whereas external recruitment expands the total talent pool without leaving a gap. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4666,7 +4666,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described selection test, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Psychometric/personality tests: assess behavioural traits, emotional intelligence, and cultural fit for the team. (1 mark)\n\u2022 Aptitude/ability tests: measure specific numerical, verbal, or logical problem-solving capabilities objectively. (1 mark)\n\u2022 Practical skills / work-sample tests: ask candidates to complete an actual job task (e.g. coding test, driving test, or in-tray exercise) to prove competence. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described selection test, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4690,7 +4690,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid factor identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Expected changes in sales demand, branch expansion, or new automation/technology requirements. (1 mark)\n\u2022 Current workforce age profile (upcoming retirements), staff turnover rates, and local labour-market skill shortages. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid factor identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4716,7 +4716,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 On-the-job training is cheaper because it uses existing staff and workplace equipment, whereas off-the-job training incurs expensive external course, college, and travel fees. (1 mark)\n\u2022 Employees remain productive while learning on-the-job, whereas output is lost while staff are away attending off-the-job courses. (1 mark)\n\u2022 Off-the-job training is delivered by specialist qualified tutors introducing modern best practice, whereas on-the-job trainers may pass on outdated habits. (1 mark)\n\u2022 Off-the-job training provides distraction-free learning and recognised qualifications, whereas on-the-job training is directly tailored to the firm's exact machinery and routines. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4742,7 +4742,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Collects feedback from managers, peers, subordinates, and sometimes customers, giving a balanced, holistic view of performance. (1 mark)\n\u2022 Advantage: Reduces single-manager bias or favouritism and highlights hidden teamwork or communication issues. (1 mark)\n\u2022 Disadvantage: Time-consuming and expensive to gather, anonymise, and analyse feedback from many reviewers. (1 mark)\n\u2022 Disadvantage: Colleagues may give overly harsh or overly lenient feedback due to personal friendships or office politics. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4767,7 +4767,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with business impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Identifies individual skill gaps and training needs, ensuring training budgets are spent effectively to boost productivity. (1 mark)\n\u2022 Sets clear, agreed future performance targets aligned with corporate objectives, improving staff focus and accountability. (1 mark)\n\u2022 Recognises high-performing staff for promotion or performance-related pay (PRP), increasing motivation and retention. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with business impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4792,7 +4792,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described appraisal method, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 One-to-one (top-down) appraisal: the line manager meets privately with the employee to review past performance against targets and set new goals. (1 mark)\n\u2022 Peer appraisal: colleagues working at the same level evaluate each other's daily teamwork and contribution. (1 mark)\n\u2022 Self-appraisal: employees reflect on and rate their own strengths, achievements, and development areas before meeting their manager. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described appraisal method, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4816,7 +4816,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Introduces new staff to safety rules, IT systems, and company culture from day one, reducing early errors and workplace accidents. (1 mark)\n\u2022 Helps new recruits feel welcomed and confident quickly, raising early productivity and lowering expensive early staff turnover. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4842,7 +4842,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for identifying the risk and up to 2 marks for valid retention strategies, max 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Risk identified: Newly qualified employees become more attractive to competitors and may leave for higher-paying rivals before the business recoups its training investment. (1 mark)\n\u2022 Mitigation 1: Include a training-repayment clause ('golden handcuffs') requiring staff to repay part of course fees if they leave within 1\u20132 years. (1 mark)\n\u2022 Mitigation 2: Offer clear internal promotion pathways, pay progression, and challenging enriched roles immediately upon qualification. (1 mark)\n\nSQA Marking Note: Award 1 mark for identifying the risk and up to 2 marks for valid retention strategies, max 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4867,7 +4867,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point covering the styles, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Autocratic leaders make all decisions alone with strict control (effective in crises or unskilled tasks), whereas democratic leaders consult and involve staff before deciding (boosting morale and creativity). (1 mark)\n\u2022 Laissez-faire leaders delegate wide freedom to skilled experts (e.g. R&D scientists) to plan their own work, whereas autocratic leaders issue tight step-by-step instructions. (1 mark)\n\u2022 Democratic leadership wins high staff buy-in but can slow urgent decisions, whereas autocratic leadership is very fast but risks demotivating experienced staff. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point covering the styles, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -4893,7 +4893,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Directly rewards high performers for hitting targets, driving increased effort, sales volume, and productivity. (1 mark)\n\u2022 Advantage: Helps align individual daily effort closely with the organisation's financial objectives. (1 mark)\n\u2022 Disadvantage: Can encourage pushy selling or cutting corners on quality just to hit short-term targets, harming customer trust. (1 mark)\n\u2022 Disadvantage: Creates unhealthy rivalry between colleagues and demotivates staff who miss targets due to external factors beyond their control. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -4918,7 +4918,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described non-financial motivator, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Empowerment: delegating authority and autonomy so staff can make work decisions themselves without constant supervision. (1 mark)\n\u2022 Job enrichment: expanding a role vertically with more challenging, meaningful responsibilities that give a sense of achievement. (1 mark)\n\u2022 Job rotation / Teamwork: moving staff across different tasks to relieve boredom and build multi-skilling, or organising collaborative teams. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described non-financial motivator, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -4944,7 +4944,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Reduces city-centre office space, energy, and utility overheads significantly through downsizing or hot-desking. (1 mark)\n\u2022 Advantage: Improves staff work-life balance, cutting absenteeism and widening recruitment to talented staff nationwide. (1 mark)\n\u2022 Disadvantage: Harder for managers to supervise output, mentor junior recruits, and maintain a cohesive corporate culture. (1 mark)\n\u2022 Disadvantage: Accessing sensitive financial databases on home Wi-Fi increases cybersecurity risks and requires investment in secure laptops/VPNs. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -4969,7 +4969,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described flexible working practice, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Flexitime: employees must work set 'core hours' (e.g. 10am\u20133pm) but can choose flexible start and finish times around them. (1 mark)\n\u2022 Job share: two part-time employees split the hours, duties, and salary of one full-time post, retaining experienced staff. (1 mark)\n\u2022 Compressed hours / Zero-hours: working full-time hours across fewer longer days (e.g. four 9-hour days), or contracts where hours are offered flexibly only when demand requires. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described flexible working practice, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -4993,7 +4993,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Job enrichment adds deeper, more challenging vertical responsibilities and decision-making authority, whereas job enlargement simply adds more horizontal tasks at the same level of difficulty. (1 mark)\n\u2022 Job enrichment builds higher intrinsic motivation and skill development, whereas job enlargement mainly reduces repetition/boredom without increasing authority. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5019,7 +5019,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation of an ACAS function, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advice: Provides impartial guidance and Codes of Practice on employment law, disciplinary, and grievance procedures to prevent disputes escalating. (1 mark)\n\u2022 Conciliation: Acts as an independent go-between bringing management and unions together to restart dialogue and reach their own voluntary settlement. (1 mark)\n\u2022 Arbitration: When talks deadlock, an independent ACAS arbitrator hears both sides' cases and makes an impartial decision to settle the dispute. (1 mark)\n\u2022 Pendulum arbitration: The arbitrator must select either the employer's OR the union's final offer in full (no compromise), encouraging both sides to submit realistic proposals. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation of an ACAS function, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5043,7 +5043,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 In conciliation, an independent mediator facilitates discussions to help employer and union reach their own voluntary agreement, whereas in arbitration, an independent third party listens to both sides and decides the settlement. (1 mark)\n\u2022 Conciliation recommendations are non-binding until both parties agree, whereas arbitration decisions are typically agreed in advance to be binding. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5068,7 +5068,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described consultation method, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Works councils: joint committees of elected employee representatives and managers meeting regularly to consult on workplace changes and policies. (1 mark)\n\u2022 Collective bargaining with trade unions: negotiating pay, hours, and conditions openly with union representatives on behalf of the workforce. (1 mark)\n\u2022 Worker directors / Staff surveys: appointing an employee representative to the Board of Directors or running regular staff consultation surveys and briefings. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described consultation method, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5093,7 +5093,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Single-union agreement simplifies collective bargaining because management negotiates with just one union rather than multiple rival unions, saving time and conflict. (1 mark)\n\u2022 Reduces inter-union demarcation disputes over which workers perform specific tasks, improving operational flexibility. (1 mark)\n\u2022 No-strike agreement commits disputes to independent arbitration instead of walkouts, guaranteeing uninterrupted production and reassuring customers. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5117,7 +5117,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid benefit identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Lower staff absenteeism and turnover, saving significant recruitment and cover costs. (1 mark)\n\u2022 Higher employee morale, greater willingness to accept change, and avoidance of costly industrial action. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid benefit identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -5141,7 +5141,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid trade union function identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Collective bargaining with employers to negotiate better pay, working hours, and benefits. (1 mark)\n\u2022 Representing individual members during disciplinary or grievance hearings and providing workplace legal/health-and-safety advice. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid trade union function identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5167,7 +5167,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described form of employee industrial action, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Strike: employees completely withdraw their labour and refuse to work, halting output while losing pay. (1 mark)\n\u2022 Work-to-rule: staff strictly follow every workplace rule and contract minimum, refusing goodwill tasks so efficiency drops while they still get paid. (1 mark)\n\u2022 Overtime ban: workers collectively refuse to work any extra hours beyond basic contracts, disrupting peak-demand output. (1 mark)\n\u2022 Go-slow / Picketing: employees deliberately work at minimum pace to delay orders (go-slow), or stand outside entrances persuading others not to cross (picketing). (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described form of employee industrial action, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5193,7 +5193,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed consequence (both business and employee impacts needed for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Business: Halted production and missed customer orders cause immediate loss of sales revenue and potential contract penalty clauses. (1 mark)\n\u2022 Business: Customers permanently switch to reliable competitors and media coverage damages long-term brand reputation. (1 mark)\n\u2022 Employees: Workers lose daily wages during strikes, creating severe personal financial hardship. (1 mark)\n\u2022 Employees: Prolonged disputes can push the firm into losses or closure, risking job losses and permanent breakdown of workplace trust. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed consequence (both business and employee impacts needed for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5218,7 +5218,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear impact, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Sets clear behavioural expectations and progressive warnings (verbal, written, dismissal), ensuring every employee is treated fairly and consistently. (1 mark)\n\u2022 Demonstrates legal compliance with ACAS guidelines, protecting the organisation from costly unfair dismissal claims at an Employment Tribunal. (1 mark)\n\u2022 Provides a confidential grievance route to resolve staff complaints early before they escalate into resignations or industrial action. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear impact, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5242,7 +5242,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid employer action identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Lock-out: barring employees from entering the workplace and withholding pay until a settlement is reached. (1 mark)\n\u2022 Withdrawal of overtime (cutting extra earnings) or threatening closure/relocation of the plant. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid employer action identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5266,7 +5266,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Employees continue to receive their basic contracted wages, avoiding the personal financial hardship caused by losing pay during a full strike. (1 mark)\n\u2022 It still causes major disruption and missed deadlines for the employer (especially at peak times), pressuring management to negotiate while keeping public sympathy higher. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -5292,7 +5292,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks per legislation accurately described, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Equality Act 2010: Outlaws direct and indirect workplace discrimination across 9 protected characteristics (e.g. age, sex, disability, race, religion) across recruitment, pay, and promotion. (1 mark)\n\u2022 Equality Act 2010 (Equal Pay): Guarantees men and women equal pay and terms for carrying out equal work. (1 mark)\n\u2022 Health and Safety at Work Act 1974: Legally obliges employers to provide safe machinery, protective equipment (PPE), training, and risk assessments, while employees must follow safety rules. (1 mark)\n\u2022 UK GDPR / Data Protection Act 2018: Requires HR to store personal staff/applicant data securely, keep it accurate, and delete it once no longer needed. (1 mark)\n\nSQA Marking Note: Award up to 2 marks per legislation accurately described, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5318,7 +5318,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Widens recruitment to a diverse talent pool based purely on merit, bringing better skills and stronger customer rapport. (1 mark)\n\u2022 Advantage: Higher statutory minimum wages and safe workplaces improve staff morale, lowering absenteeism and costly staff turnover. (1 mark)\n\u2022 Disadvantage: Annual National Living Wage rises significantly increase store payroll expenses, squeezing Profit for the Year. (1 mark)\n\u2022 Disadvantage: Compliance requires continuous HR admin, risk assessments, PPE, and manager training \u2014 with heavy tribunal fines for mistakes. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5344,7 +5344,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation of a distinct HR technology, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 E-recruitment portals & LinkedIn reach global candidates rapidly at far lower cost than print adverts and automate initial CV screening. (1 mark)\n\u2022 Video conferencing (Teams/Zoom) enables remote interviews and global training meetings, saving travel expenses and management time. (1 mark)\n\u2022 E-learning / Learning Management Systems (LMS) deliver consistent, self-paced compliance training to thousands of staff anywhere with automated completion tracking. (1 mark)\n\u2022 HRIS databases centralise payroll, attendance, holiday, and appraisal records, giving managers instant analytics on absenteeism and turnover. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation of a distinct HR technology, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5370,7 +5370,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for two valid protected characteristics and up to 2 marks for developed consequences, max 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Protected characteristics (any two): Age, disability, gender reassignment, marriage/civil partnership, pregnancy/maternity, race, religion/belief, sex, or sexual orientation. (1 mark)\n\u2022 Consequence 1: The victim can take the employer to an Employment Tribunal, resulting in unlimited financial compensation awards and legal fees. (1 mark)\n\u2022 Consequence 2: Public tribunal rulings generate severe negative media publicity, driving away customers and skilled future job applicants. (1 mark)\n\nSQA Marking Note: Award 1 mark for two valid protected characteristics and up to 2 marks for developed consequences, max 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5395,7 +5395,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid discussion point (both sides required for 3 marks), up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Advantage: Delivers standardised training (e.g. food hygiene, GDPR) to hundreds of branches simultaneously with zero travel or venue costs. (1 mark)\n\u2022 Advantage: Staff can complete modules flexibly during quiet shifts at their own pace. (1 mark)\n\u2022 Disadvantage: Lacks hands-on practical interaction and live tutor feedback, and unmotivated staff may click through slides without genuinely learning. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid discussion point (both sides required for 3 marks), up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -5419,7 +5419,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid employee duty identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Take reasonable care of their own health and safety and that of colleagues affected by their actions. (1 mark)\n\u2022 Co-operate with employer safety rules, wear provided PPE properly, and report workplace hazards or faulty machinery immediately. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid employee duty identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5443,7 +5443,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid data-protection principle, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Personal employee data must be kept secure against unauthorised access, hacking, or accidental loss. (1 mark)\n\u2022 Data must be accurate, kept up to date, used only for lawful stated HR purposes, and deleted once no longer necessary. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid data-protection principle, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5469,7 +5469,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Issuing ordinary shares dilutes existing shareholders' ownership and voting control (risking hostile takeover), whereas debentures are long-term debt that preserve existing ownership control. (1 mark)\n\u2022 Share issues carry no fixed interest charges and dividends can be cut in a bad year, whereas debentures legally require fixed annual interest payments even if the Plc makes a loss. (1 mark)\n\u2022 Ordinary share capital is permanent and never needs to be repaid, whereas debentures must be repaid in full on their maturity date. (1 mark)\n\u2022 Debentures are usually secured against company non-current assets (collateral), whereas ordinary shares require no asset security. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5495,7 +5495,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Advantage: Converts unpaid customer invoices into immediate cash (typically 80\u201390% upfront), rapidly solving short-term liquidity deficits. (1 mark)\n\u2022 Advantage: The factoring company chases overdue debtors, saving internal finance staff time and reducing bad-debt admin. (1 mark)\n\u2022 Disadvantage: The factor charges a substantial fee/commission, permanently reducing the wholesaler's Profit for the Year. (1 mark)\n\u2022 Disadvantage: Heavy-handed debt collection by a third-party factor can damage relationships with loyal trade customers and signal financial weakness. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid advantage/disadvantage (both sides required for 4 marks), up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5522,7 +5522,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for suitable sources and up to 2 marks for developed justifications, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identify: Leasing and Hire Purchase (or Retained Profit / Bank Loan). (1 mark)\n\u2022 Justify Leasing: Avoids a \u00a3400,000 upfront cash outflow, preserves working capital, and typically includes maintenance plus easy fleet upgrades. (1 mark)\n\u2022 Justify Hire Purchase: Spreads payments into manageable monthly instalments while allowing the company to own the vans outright after the final payment. (1 mark)\n\u2022 Justify Retained Profit: Uses internal saved profit with zero interest charges and zero dilution of ownership. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for suitable sources and up to 2 marks for developed justifications, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5547,7 +5547,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid discussion point (both sides required for 3 marks), up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Advantage: Provides substantial growth capital to high-risk innovative firms that traditional banks might reject. (1 mark)\n\u2022 Advantage: Venture capitalists bring valuable strategic expertise, industry contacts, and mentoring to accelerate scaling. (1 mark)\n\u2022 Disadvantage: Founders must give up a significant equity stake and share of future profits, plus accept investor interference in strategic decisions. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid discussion point (both sides required for 3 marks), up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5572,7 +5572,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described third-sector source, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Public donations, monthly direct debits, and legacies left in wills providing non-repayable income. (1 mark)\n\u2022 Grants from the National Lottery, local councils, or government bodies awarded for specific community projects (no interest or repayment). (1 mark)\n\u2022 Commercial trading income via charity retail shops, caf\u00e9s, or fundraising events (marathons, galas) reinvested into the cause. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described third-sector source, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -5597,7 +5597,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Under Hire Purchase the business becomes the legal owner after paying the final instalment, whereas under Leasing ownership always remains with the leasing company. (1 mark)\n\u2022 Leasing agreements usually include maintenance and repairs and allow easy upgrades to newer models, whereas under Hire Purchase the business is responsible for ongoing maintenance. (1 mark)\n\u2022 Hire Purchase usually requires an upfront deposit plus instalments, whereas leasing typically involves regular fixed rental payments with minimal initial outlay. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5623,7 +5623,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation with clear financial impact, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Identifies forecasted cash deficits months in advance, giving management time to arrange an overdraft, cut spending, or delay capital purchases before insolvency occurs. (1 mark)\n\u2022 Highlights months with large cash surpluses so idle money can be invested in interest-bearing accounts or used to buy assets. (1 mark)\n\u2022 Sets clear monthly expenditure limits for departments, enabling variance analysis to spot and correct overspending rapidly. (1 mark)\n\u2022 Provides banks and investors with professional financial evidence of repayment ability when applying for expansion loans. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation with clear financial impact, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5649,7 +5649,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed, specific cash-flow solution, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Tighten credit control by chasing overdue trade receivables or offering small early-payment discounts so cash arrives faster. (1 mark)\n\u2022 Negotiate longer trade credit terms (e.g. 60 days instead of 30 days) with suppliers to delay cash outflows. (1 mark)\n\u2022 Lease new machinery/vehicles instead of buying outright, or sell off surplus non-current assets to inject immediate cash. (1 mark)\n\u2022 Arrange a short-term bank overdraft, use debt factoring, or run promotional sales to turn slow-moving inventory into quick cash. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed, specific cash-flow solution, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5674,7 +5674,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation clearly distinguishing profit from cash flow, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 If customers buy on 60\u201390 days' trade credit, sales count immediately as profit on the Income Statement, but cash has not yet entered the bank to pay monthly wages and rent. (1 mark)\n\u2022 Rapid expansion ('overtrading') forces the business to buy huge raw materials and hire staff upfront before customer payments arrive. (1 mark)\n\u2022 Large cash outflows on capital equipment, loan repayments, or high dividends drain the bank account even when trading profit is high. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation clearly distinguishing profit from cash flow, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5699,7 +5699,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described cause, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Poor credit control or customers defaulting (bad debts), meaning expected cash receipts fail to arrive on time. (1 mark)\n\u2022 Overstocking ties up cash in slow-moving warehouse inventory rather than liquid bank funds. (1 mark)\n\u2022 Unexpected spikes in cash payments (such as sudden energy price hikes, tax bills, or emergency machinery repairs) or seasonal dips in sales. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described cause, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5723,7 +5723,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid limitation identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Figures are only future estimates \u2014 unexpected external shocks (lost major client, inflation, interest rate rise) can make forecasts inaccurate. (1 mark)\n\u2022 A cash budget tracks cash timing only and does not measure whether the business is actually making a profit or loss. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid limitation identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -5749,7 +5749,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for accurate calculation (\u2212\u00a35,000 deficit) and up to 2 marks for a developed justified action, max 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Calculation: Total Cash Available = \u00a312,000 + \u00a345,000 = \u00a357,000; Closing Balance = \u00a357,000 \u2212 \u00a362,000 = \u2212\u00a35,000 (a \u00a35,000 cash deficit). (1 mark)\n\u2022 Justify action: Arrange a short-term bank overdraft facility of at least \u00a35,000 so wages and suppliers can be paid on time without bouncing payments. (1 mark)\n\u2022 Alternative justified action: Defer non-essential May capital payments or chase overdue trade receivables so inflows cover the \u00a35,000 shortfall. (1 mark)\n\nSQA Marking Note: Award 1 mark for accurate calculation (\u2212\u00a35,000 deficit) and up to 2 marks for a developed justified action, max 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5774,7 +5774,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per accurate descriptive point using official Higher terminology, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Measures an organisation's trading performance and profitability over a full accounting period (usually 12 months). (1 mark)\n\u2022 Trading section deducts Cost of Sales (Opening Inventory + Purchases \u2212 Closing Inventory) from Sales Revenue to calculate Gross Profit. (1 mark)\n\u2022 Profit section deducts all indirect Operating Expenses (wages, rent, marketing, utilities) from Gross Profit to determine Profit for the Year. (1 mark)\n\nSQA Marking Note: Award 1 mark per accurate descriptive point using official Higher terminology, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5800,7 +5800,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award up to 2 marks for Gross Profit strategies and up to 2 marks for Profit for the Year (overhead) strategies, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Gross Profit: Negotiate bulk-buying discounts or switch to lower-cost suppliers to reduce Cost of Sales without harming quality. (1 mark)\n\u2022 Gross Profit: Increase selling prices on price-inelastic branded lines or boost sales volume through targeted promotion. (1 mark)\n\u2022 Profit for the Year: Reduce indirect operating expenses such as switching to cheaper renewable energy tariffs or subletting unused premises. (1 mark)\n\u2022 Profit for the Year: Improve workforce efficiency (e.g. better rota scheduling or automation) to control store wage and administrative overheads. (1 mark)\n\nSQA Marking Note: Award up to 2 marks for Gross Profit strategies and up to 2 marks for Profit for the Year (overhead) strategies, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5824,7 +5824,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Gross Profit is Sales Revenue minus Cost of Sales (measuring trading profit before overheads), whereas Profit for the Year deducts all indirect operating expenses (rent, wages, utilities) from Gross Profit. (1 mark)\n\u2022 A business can have a healthy Gross Profit yet still make a Loss for the Year if its indirect running expenses are too high. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5850,7 +5850,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for Gross Profit, 1 mark for Profit for the Year, and 1 mark for valid interpretation, max 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Gross Profit = \u00a3500,000 \u2212 \u00a3300,000 = \u00a3200,000. (1 mark)\n\u2022 Profit for the Year = \u00a3200,000 \u2212 \u00a3140,000 = \u00a360,000. (1 mark)\n\u2022 Explanation: The company generates a strong \u00a3200,000 trading profit (40% GP margin), and controls overheads well enough to retain \u00a360,000 bottom-line profit (12%) for tax, dividends, or reinvestment. (1 mark)\n\nSQA Marking Note: Award 1 mark for Gross Profit, 1 mark for Profit for the Year, and 1 mark for valid interpretation, max 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5874,7 +5874,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid operating expense identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Premises rent, local business rates, insurance, or electricity/utility bills. (1 mark)\n\u2022 Administrative salaries, marketing/advertising costs, loan interest, or depreciation. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid operating expense identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -5900,7 +5900,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurately described section using official terminology, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Non-Current Assets: long-term items owned for more than one year to run the business (e.g. premises, machinery, vehicles). (1 mark)\n\u2022 Current Assets: short-term items expected to convert into cash within 12 months (Inventory, Trade Receivables, Bank, Cash). (1 mark)\n\u2022 Current & Non-Current Liabilities: short-term debts due within a year (Trade Payables, Overdraft) and long-term debts over a year (Mortgage, Debentures). (1 mark)\n\u2022 Equity (Financed By): the owners' total capital stake plus retained profits, which must always equal Net Assets. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurately described section using official terminology, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -5924,7 +5924,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative point, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 An Income Statement measures trading performance and profit over a full accounting period (e.g. 12 months), whereas a Statement of Financial Position shows a snapshot of assets, liabilities, and net worth on one specific date. (1 mark)\n\u2022 An Income Statement is used to calculate profitability ratios (GP%, PFY%), whereas a Statement of Financial Position is used to calculate liquidity ratios (Current & Acid Test) and verify solvency. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative point, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -5949,7 +5949,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Working Capital (Current Assets minus Current Liabilities) measures the short-term funds available to run daily operations. (1 mark)\n\u2022 Positive working capital ensures the business can pay wages, suppliers, and utility bills on time, protecting supplier relationships and credit ratings. (1 mark)\n\u2022 Negative working capital signals severe liquidity danger \u2014 the firm may struggle to settle immediate debts and risk insolvency even if it owns valuable buildings. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -5973,7 +5973,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for accurate distinction and 1 mark for valid examples of both, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Non-current assets are long-term resources kept for more than one year to generate income (e.g. factory buildings or machinery), whereas current assets are short-term items converted into cash within one year (e.g. inventory, trade receivables, or bank balance). (1 mark)\n\u2022 Non-current assets are hard to turn into cash rapidly, whereas current assets provide day-to-day liquidity. (1 mark)\n\nSQA Marking Note: Award 1 mark for accurate distinction and 1 mark for valid examples of both, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -5997,7 +5997,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid limitation identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Shows a snapshot on just one day of the year, which may be distorted by seasonal stock or window dressing. (1 mark)\n\u2022 Records non-current assets at historic book value rather than current market value and omits intangible strengths like brand loyalty and skilled staff. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid limitation identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -6024,7 +6024,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each accurate ratio with % unit (3 marks) and 1 mark for developed interpretation, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Gross Profit % = (\u00a3320,000 \u00f7 \u00a3800,000) \u00d7 100 = 40%. (1 mark)\n\u2022 Profit for the Year % = (\u00a396,000 \u00f7 \u00a3800,000) \u00d7 100 = 12%. (1 mark)\n\u2022 Return on Equity Employed (ROEE) = (\u00a396,000 \u00f7 \u00a3480,000) \u00d7 100 = 20%. (1 mark)\n\u2022 Comment: Profitability is strong \u2014 the firm earns 40p gross profit per \u00a31 of sales and delivers an attractive 20% return on shareholders' equity (well above bank savings rates), though expenses consume 28% of sales. (1 mark)\n\nSQA Marking Note: Award 1 mark for each accurate ratio with % unit (3 marks) and 1 mark for developed interpretation, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -6051,7 +6051,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per accurate ratio with :1 format (2 marks) and up to 2 marks for developed interpretation, max 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Current Ratio = \u00a3180,000 \u00f7 \u00a3100,000 = 1.8 : 1. (1 mark)\n\u2022 Acid Test Ratio = (\u00a3180,000 \u2212 \u00a3120,000) \u00f7 \u00a3100,000 = \u00a360,000 \u00f7 \u00a3100,000 = 0.6 : 1. (1 mark)\n\u2022 Explanation: Although the Current Ratio (1.8:1) sits within the ideal 1.5\u20132:1 range, the Acid Test (0.6:1) is well below the 1:1 benchmark. (1 mark)\n\u2022 This reveals the retailer has too much working capital tied up in slow-moving Inventory (\u00a3120,000) and only 60p of liquid assets per \u00a31 of short-term debt, creating urgent cash-flow risk. (1 mark)\n\nSQA Marking Note: Award 1 mark per accurate ratio with :1 format (2 marks) and up to 2 marks for developed interpretation, max 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -6076,7 +6076,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 The Acid Test Ratio removes Inventory from Current Assets before dividing by Current Liabilities. (1 mark)\n\u2022 Inventory is the least liquid current asset \u2014 there is no guarantee stock can be sold quickly at full price in an emergency, especially if perishable or seasonal. (1 mark)\n\u2022 Therefore, the Acid Test reveals whether the firm can settle immediate debts using only cash and trade receivables alone. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -6102,7 +6102,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for accurate calculation with 'times' unit and up to 2 marks for developed improvements, max 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Rate of Inventory Turnover = \u00a31,200,000 \u00f7 \u00a3100,000 = 12 times per year (stock turns over once per month). (1 mark)\n\u2022 Improvement 1: Introduce Just-in-Time (JIT) or lower stockholding levels via EPOS so less average inventory sits idle in warehouses. (1 mark)\n\u2022 Improvement 2: Run targeted sales promotions to clear slow-moving lines and focus shelf space on high-demand bestselling products. (1 mark)\n\nSQA Marking Note: Award 1 mark for accurate calculation with 'times' unit and up to 2 marks for developed improvements, max 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -6127,7 +6127,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed diagnostic point, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 A steady 45% Gross Profit % proves that selling prices and Cost of Sales (supplier costs) remained well controlled. (1 mark)\n\u2022 However, the sharp drop in Profit for the Year % from 18% to 9% proves that indirect Operating Expenses (overheads) doubled as a share of sales. (1 mark)\n\u2022 Management must immediately investigate rising overheads such as store wages, energy bills, rent, marketing spend, or loan interest. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed diagnostic point, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -6151,7 +6151,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 An overly high Current Ratio suggests excess cash is sitting idle in a low-interest current account instead of being invested in growth or machinery. (1 mark)\n\u2022 Alternatively, it may indicate excessive slow-moving inventory (high storage costs) or uncollected overdue trade receivables. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -6175,7 +6175,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid way identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Increase Profit for the Year by raising sales revenue, lowering Cost of Sales, or cutting indirect operating expenses. (1 mark)\n\u2022 Invest equity only in high-return projects or return surplus idle capital to shareholders (e.g. share buyback). (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid way identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -6201,7 +6201,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation linking a named stakeholder to a specific financial decision, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Shareholders / Potential Investors examine ROEE and Profit for the Year to judge dividend prospects and decide whether to buy, hold, or sell shares. (1 mark)\n\u2022 Banks / Lenders inspect liquidity ratios, Profit for the Year, and Non-Current Assets (collateral) to assess loan repayment risk before lending. (1 mark)\n\u2022 Suppliers check the Current and Acid Test ratios to verify short-term liquidity before granting 30\u201360 days' trade credit. (1 mark)\n\u2022 Employees / Trade Unions review Profit for the Year to assess job security and justify pay-rise claims during collective bargaining. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation linking a named stakeholder to a specific financial decision, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -6227,7 +6227,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation of a distinct limitation, up to 4 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 4 marks):\n\u2022 Historic data: Ratios rely on past year-end accounts that may already be months out of date and do not guarantee future performance. (1 mark)\n\u2022 Ignores non-financial factors: Ratios reveal nothing about staff morale, brand reputation, product quality, or upcoming PESTEC threats. (1 mark)\n\u2022 Inflation & accounting differences: Rising inflation distorts multi-year comparisons, and competitors may use different depreciation or stock valuation methods. (1 mark)\n\u2022 Window dressing & seasonal bias: Statement of Financial Position figures reflect one single day and may be artificially boosted before year-end. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation of a distinct limitation, up to 4 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Business-Management_mi_2024.pdf"
     },
     {
@@ -6252,7 +6252,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per developed explanation, up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Built-in formulae (=SUM, =IF) calculate complex cash budgets and final accounts instantly, slashing human arithmetic errors. (1 mark)\n\u2022 'What-if' modelling lets managers test scenarios (e.g. a 10% sales drop or supplier price hike) in seconds to build contingency plans. (1 mark)\n\u2022 Cloud accounting software (Xero/Sage) updates bank feeds, invoices, and KPI dashboards in real time from any location and simplifies HMRC tax filing. (1 mark)\n\nSQA Marking Note: Award 1 mark per developed explanation, up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     },
     {
@@ -6276,7 +6276,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per explicit comparative distinction, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Trend (intra-firm) analysis compares an organisation's own ratios across consecutive years to track improvement or decline, whereas inter-firm comparison compares its ratios against competitors of similar size in the same industry. (1 mark)\n\u2022 Trend analysis highlights internal progress over time, whereas inter-firm comparison reveals competitive standing against industry benchmarks. (1 mark)\n\nSQA Marking Note: Award 1 mark per explicit comparative distinction, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Business-Management_mi_2026.pdf"
     },
     {
@@ -6300,7 +6300,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid benefit identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 Electronic payments (BACS / Faster Payments / Direct Debits) automate payroll and supplier invoices rapidly with lower admin costs. (1 mark)\n\u2022 Online credit-checking databases assess new B2B customers' creditworthiness before granting trade credit, reducing bad debts. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid benefit identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf"
     },
     {
@@ -6325,7 +6325,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark per valid discussion point (both sides required for 3 marks), up to 3 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 3 marks):\n\u2022 Advantage: Finance managers across multiple branches access live bank balances, cash flow, and automated invoicing 24/7. (1 mark)\n\u2022 Advantage: Reduces manual bookkeeping errors, paper storage, and speeds up VAT/tax reporting. (1 mark)\n\u2022 Disadvantage: Exposes sensitive financial accounts to cyberattacks, phishing fraud, and ransomware, requiring heavy investment in cybersecurity and backups. (1 mark)\n\nSQA Marking Note: Award 1 mark per valid discussion point (both sides required for 3 marks), up to 3 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Business-Management_mi_2025.pdf"
     },
     {
@@ -6349,7 +6349,7 @@ window.HIGHER_HUB_DATA = {
       ],
       "markingRule": "Award 1 mark for each valid reason identified, up to 2 marks.",
       "solution": "Qualifications Scotland (SQA) Higher Model Answer (up to 2 marks):\n\u2022 To verify that the correct amount of Corporation Tax has been calculated and paid on Profit for the Year. (1 mark)\n\u2022 To check VAT and payroll tax compliance and detect any accounting errors or tax evasion. (1 mark)\n\nSQA Marking Note: Award 1 mark for each valid reason identified, up to 2 marks.",
-      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
+      "paperUrl": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
       "markingUrl": "https://www.sqa.org.uk/pastpapers/papers/instructions/2023/mi_NH_Business-Management_mi_2023.pdf"
     }
   ],
@@ -7710,11 +7710,11 @@ window.HIGHER_HUB_DATA = {
     "April 2027"
   ],
   "paperUrls": {
-    "2022": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_all_2022.pdf",
-    "2023": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_all_2023.pdf",
-    "2024": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_all_2024.pdf",
-    "2025": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_all_2025.pdf",
-    "2026": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_all_2026.pdf"
+    "2022": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Business-Management_QP_2022.pdf",
+    "2023": "https://www.sqa.org.uk/pastpapers/papers/papers/2023/NH_Business-Management_QP_2023.pdf",
+    "2024": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Business-Management_QP_2024.pdf",
+    "2025": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Business-Management_QP_2025.pdf",
+    "2026": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Business-Management_QP_2026.pdf"
   },
   "markingUrls": {
     "2022": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Business-Management_mi_2022.pdf",

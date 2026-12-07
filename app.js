@@ -4487,8 +4487,9 @@
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <strong style="font-size:14.5px;color:#172554;">🎯 Official Higher 30-Mark Breakdown (Max 2,000 words + 4 A4 pages of appendices)</strong>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://www.sqa.org.uk/sqa/files_ccc/h-cat-business-management.pdf" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">📄 Official Higher CAT &amp; Marking Instructions ↗</a>
-              <a href="https://www.understandingstandards.org.uk/Subjects/BusinessManagement/higher/Assignment" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">🎓 Understanding Standards Examples ↗</a>
+              <a href="https://www.sqa.org.uk/sqa/files_ccc/h-cat-business-management.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">📄 Official Higher CAT &amp; Marking Instructions ↗</a>
+              <a href="https://www.understandingstandards.org.uk/Subjects/BusinessManagement/higher/Assignment" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">🎓 Understanding Standards (Assignment) ↗</a>
+              <a href="https://www.sqa.org.uk/sqa/47919.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:#1d4ed8;color:#1e40af;">📚 Official Higher Course &amp; Template Page ↗</a>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;">
@@ -4929,8 +4930,10 @@
               <summary style="font-weight:700;cursor:pointer;color:var(--text);">Exam information and official SQA course specification</summary>
               <p style="margin:6px 0 0 0;">
                 <strong>2026–27 Higher exam (updated):</strong> 70 marks in 2 hours 15 minutes (78% of grade). Section 1: one 30-mark case study question. Section 2: five 8-mark questions (40 marks). The Higher assignment has 30 raw marks, scaled to 20 (22% of the overall assessment; max 2,000 words + 4 A4 pages of appendices).
-                <a href="https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-bus-management.pdf" target="_blank" rel="noreferrer" style="color:var(--primary);font-weight:600;">Official course specification ↗</a> ·
-                <a href="https://www.sqa.org.uk/sqa/files_ccc/h-sqp-business-management.pdf" target="_blank" rel="noreferrer" style="color:var(--primary);font-weight:600;">2026 specimen paper &amp; marking instructions ↗</a>
+                <a href="https://www.sqa.org.uk/sqa/files_ccc/h-course-spec-bus-management.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">Official course specification ↗</a> ·
+                <a href="https://www.sqa.org.uk/sqa/files_ccc/h-sqp-business-management.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">2026 specimen paper &amp; marking instructions ↗</a> ·
+                <a href="https://www.understandingstandards.org.uk/Subjects/BusinessManagement/higher" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">Understanding Standards (Higher) ↗</a> ·
+                <a href="https://www.sqa.org.uk/pastpapers/findpastpaper.htm?subject=Business+Management&amp;level=NH" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">Official Past Papers Finder ↗</a>
               </p>
             </details>
 
