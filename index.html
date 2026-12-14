@@ -13,17 +13,17 @@
   <meta name="apple-mobile-web-app-title" content="Higher Business" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#1d4ed8" />
-  <link rel="manifest" href="./manifest.json?v=25" />
-  <link rel="icon" type="image/png" href="./higher-app-icon.png?v=25" />
-  <link rel="apple-touch-icon" href="./higher-app-icon.png?v=25" />
-  <link rel="stylesheet" href="./styles.css?v=25" />
+  <link rel="manifest" href="./manifest.json?v=26" />
+  <link rel="icon" type="image/png" href="./higher-app-icon.png?v=26" />
+  <link rel="apple-touch-icon" href="./higher-app-icon.png?v=26" />
+  <link rel="stylesheet" href="./styles.css?v=26" />
 </head>
 <body>
   <div id="app"></div>
-  <script src="./hubData.js?v=25"></script>
-  <script src="./boosterQuizData.js?v=25"></script>
-  <script src="./lessonGuidesData.js?v=25"></script>
-  <script src="./app.js?v=25"></script>
+  <script src="./hubData.js?v=26"></script>
+  <script src="./boosterQuizData.js?v=26"></script>
+  <script src="./lessonGuidesData.js?v=26"></script>
+  <script src="./app.js?v=26"></script>
   <script>
     (function () {
       const appScript = document.querySelector('script[src*="app.js?v="]');
@@ -51,7 +51,7 @@
       }
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.addEventListener("controllerchange", reloadOnce);
-        navigator.serviceWorker.register("./sw.js?v=25", { updateViaCache: "none" }).then(reg => {
+        navigator.serviceWorker.register("./sw.js?v=26", { updateViaCache: "none" }).then(reg => {
           reg.update();
           document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "visible") {
