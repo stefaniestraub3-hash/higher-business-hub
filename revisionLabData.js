@@ -112,24 +112,22 @@
       }
     },
     {
-      id: "break_even",
-      name: "Break-Even Output",
-      category: "Costs & Contribution",
-      formula: "Break-Even = Fixed Costs ÷ (Selling Price − Variable Cost)",
-      unit: "units",
+      id: "working_capital",
+      name: "Working Capital (Net Current Assets)",
+      category: "Statement of Financial Position",
+      formula: "Working Capital = Current Assets − Current Liabilities",
+      unit: "£",
       generate() {
-        const contrib = [10, 15, 20, 25, 40, 50][randInt(0, 5)];
-        const units = randInt(200, 1200, 100);
-        const fc = contrib * units;
-        const vc = randInt(10, 35, 5);
-        const price = vc + contrib;
+        const cl = [20000, 30000, 45000, 60000, 80000][randInt(0, 4)];
+        const wc = randInt(10000, 75000, 5000);
+        const ca = cl + wc;
         return {
-          prompt: `Fixed Costs = £${fc.toLocaleString()}, Selling Price = £${price}, Variable Cost = £${vc} per unit.\nCalculate Break-Even Output (units).`,
-          answer: units,
-          unit: "units",
+          prompt: `A Statement of Financial Position shows Current Assets = £${ca.toLocaleString()} and Current Liabilities = £${cl.toLocaleString()}.\nCalculate the organisation's Working Capital (Net Current Assets) in £.`,
+          answer: wc,
+          unit: "£",
           steps: [
-            `Contribution per Unit = £${price} − £${vc} = £${contrib}`,
-            `Break-Even = £${fc.toLocaleString()} ÷ £${contrib} = ${units} units`
+            `Working Capital = Current Assets − Current Liabilities`,
+            `£${ca.toLocaleString()} − £${cl.toLocaleString()} = £${wc.toLocaleString()}`
           ]
         };
       }
@@ -388,7 +386,7 @@
   window.REVISION_LAB_DATA = {
     level: "Higher",
     scqf: "SCQF Level 6",
-    defaultSim: { price: 40, varCost: 16, fixedCost: 14400, plannedOutput: 800 },
+    defaultSim: { revenue: 400000, cos: 180000, expenses: 140000, curAssets: 90000, inventory: 30000, curLiab: 50000, capEmployed: 320000 },
     calcSkills: HIGHER_CALC_SKILLS,
     gapBuster: HIGHER_GAP_BUSTER,
     fillGaps: HIGHER_FILL_GAPS

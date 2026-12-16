@@ -7460,8 +7460,8 @@
                 </button>
                 <button type="button" class="dash-tile" data-open-revlab="finance">
                   <span class="dash-tile-icon">📈</span>
-                  <span class="dash-tile-title">Break-Even &amp; Calc Gym</span>
-                  <span class="dash-tile-sub">Live chart, ROCE &amp; ratios</span>
+                  <span class="dash-tile-title">Ratio Sim &amp; Calc Gym</span>
+                  <span class="dash-tile-sub">Live ratios, ROCE &amp; 60s sprint</span>
                 </button>
                 <button type="button" class="dash-tile" data-open-revlab="gapbuster">
                   <span class="dash-tile-icon">⚠️</span>

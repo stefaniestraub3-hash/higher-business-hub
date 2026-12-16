@@ -8,9 +8,21 @@
       .replace(/'/g, "&#39;");
   }
 
+  const HIGHER_SIM_DEFAULT = {
+    revenue: 400000,
+    cos: 180000,
+    expenses: 140000,
+    curAssets: 90000,
+    inventory: 30000,
+    curLiab: 50000,
+    capEmployed: 320000
+  };
+
   function ensureLabState(state, LAB) {
     if (!state.revLabSubTab) state.revLabSubTab = "finance";
-    if (!state.simState) state.simState = { ...(LAB.defaultSim || { price: 40, varCost: 16, fixedCost: 14400, plannedOutput: 800 }) };
+    if (!state.simState || typeof state.simState.revenue !== "number") {
+      state.simState = { ...(LAB.defaultSim || HIGHER_SIM_DEFAULT) };
+    }
     if (!state.calcSkillId) state.calcSkillId = "MIXED";
     if (!state.calcMastery || typeof state.calcMastery !== "object") state.calcMastery = {};
     if (!Array.isArray(state.gapBusterSolved)) state.gapBusterSolved = [];
@@ -22,97 +34,61 @@
     if (!state.worksheetModal) state.worksheetModal = null;
   }
 
-  function computeBreakEven(sim) {
-    const price = Math.max(2, Number(sim.price) || 40);
-    const varCost = Math.max(1, Number(sim.varCost) || 16);
-    const fixedCost = Math.max(500, Number(sim.fixedCost) || 14400);
-    const planned = Math.max(50, Number(sim.plannedOutput) || 800);
-    const contrib = price - varCost;
-    const beUnits = contrib > 0 ? Math.ceil(fixedCost / contrib) : null;
-    const beRev = beUnits !== null ? beUnits * price : null;
-    const revenue = planned * price;
-    const totalCost = fixedCost + planned * varCost;
-    const profit = revenue - totalCost;
-    const mos = beUnits !== null ? planned - beUnits : null;
-    return { price, varCost, fixedCost, planned, contrib, beUnits, beRev, revenue, totalCost, profit, mos };
+  function computeHigherRatios(sim) {
+    const revenue = Math.max(50000, Number(sim.revenue) || 400000);
+    const cos = Math.max(10000, Math.min(revenue - 10000, Number(sim.cos) || 180000));
+    const expenses = Math.max(10000, Number(sim.expenses) || 140000);
+    const curAssets = Math.max(20000, Number(sim.curAssets) || 90000);
+    const inventory = Math.max(0, Math.min(curAssets - 5000, Number(sim.inventory) || 30000));
+    const curLiab = Math.max(10000, Number(sim.curLiab) || 50000);
+    const capEmployed = Math.max(50000, Number(sim.capEmployed) || 320000);
+
+    const grossProfit = revenue - cos;
+    const profitYear = grossProfit - expenses;
+    const workingCapital = curAssets - curLiab;
+    const gpm = Number(((grossProfit / revenue) * 100).toFixed(1));
+    const pfym = Number(((profitYear / revenue) * 100).toFixed(1));
+    const roce = Number(((profitYear / capEmployed) * 100).toFixed(1));
+    const currentRatio = Number((curAssets / curLiab).toFixed(2));
+    const acidTest = Number(((curAssets - inventory) / curLiab).toFixed(2));
+
+    return { revenue, cos, expenses, curAssets, inventory, curLiab, capEmployed, grossProfit, profitYear, workingCapital, gpm, pfym, roce, currentRatio, acidTest };
   }
 
-  function buildBreakEvenSvg(sim) {
-    const m = computeBreakEven(sim);
-    const maxUnits = Math.max(1000, m.planned * 1.25, m.beUnits ? m.beUnits * 1.45 : 1000);
-    const niceMaxU = Math.ceil(maxUnits / 200) * 200;
-    const maxMoney = Math.max(m.price * niceMaxU, m.fixedCost + m.varCost * niceMaxU, 5000);
-    const niceMaxM = Math.ceil(maxMoney / 5000) * 5000;
-
+  function buildHigherRatioSvg(sim) {
+    const m = computeHigherRatios(sim);
     const W = 520;
     const H = 290;
-    const padL = 64;
-    const padR = 20;
-    const padT = 18;
-    const padB = 42;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const xOf = u => padL + (u / niceMaxU) * plotW;
-    const yOf = val => padT + plotH - (val / niceMaxM) * plotH;
+    const bars = [
+      { label: "Gross Profit %", val: m.gpm, max: 80, disp: `${m.gpm}%`, color: m.gpm >= 40 ? "#16a34a" : m.gpm >= 25 ? "#f59e0b" : "#dc2626", bench: "Target ~40%+" },
+      { label: "Profit / Year %", val: Math.max(0, m.pfym), max: 50, disp: `${m.pfym}%`, color: m.pfym >= 15 ? "#16a34a" : m.pfym >= 5 ? "#f59e0b" : "#dc2626", bench: "Target ~15%+" },
+      { label: "ROCE %", val: Math.max(0, m.roce), max: 50, disp: `${m.roce}%`, color: m.roce >= 15 ? "#2563eb" : m.roce >= 8 ? "#f59e0b" : "#dc2626", bench: "Beat bank rate" },
+      { label: "Current Ratio", val: Math.min(3.5, m.currentRatio), max: 3.5, disp: `${m.currentRatio}:1`, color: m.currentRatio >= 1.5 && m.currentRatio <= 2.5 ? "#16a34a" : "#f59e0b", bench: "Ideal ~2:1" },
+      { label: "Acid Test Ratio", val: Math.min(2.5, m.acidTest), max: 2.5, disp: `${m.acidTest}:1`, color: m.acidTest >= 1.0 ? "#16a34a" : "#dc2626", bench: "Ideal ~1:1" }
+    ];
 
-    const fcY = yOf(m.fixedCost);
-    const tcEndY = yOf(m.fixedCost + m.varCost * niceMaxU);
-    const trEndY = yOf(m.price * niceMaxU);
-    const planX = xOf(Math.min(m.planned, niceMaxU));
-    const beInRange = m.beUnits !== null && m.beUnits <= niceMaxU;
-    const beX = beInRange ? xOf(m.beUnits) : null;
-    const beY = beInRange ? yOf(m.beUnits * m.price) : null;
-
-    const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
-      const y = padT + plotH * (1 - f);
-      const val = Math.round(niceMaxM * f);
+    const startX = 128;
+    const maxBarW = 265;
+    const rows = bars.map((b, idx) => {
+      const y = 26 + idx * 50;
+      const w = Math.max(6, Math.min(maxBarW, (b.val / b.max) * maxBarW));
       return `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
-        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">£${val >= 1000 ? (val / 1000).toFixed(0) + "k" : val}</text>
-      `;
-    }).join("");
-
-    const xTicks = [0, 0.25, 0.5, 0.75, 1].map(f => {
-      const u = Math.round(niceMaxU * f);
-      const x = xOf(u);
-      return `
-        <line x1="${x.toFixed(1)}" y1="${padT + plotH}" x2="${x.toFixed(1)}" y2="${padT + plotH + 5}" stroke="#94a3b8" stroke-width="1" />
-        <text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="10.5" fill="#64748b">${u}</text>
+        <text x="${startX - 10}" y="${y + 16}" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">${b.label}</text>
+        <rect x="${startX}" y="${y}" width="${maxBarW}" height="24" rx="6" fill="#e2e8f0" opacity="0.45" />
+        <rect x="${startX}" y="${y}" width="${w.toFixed(1)}" height="24" rx="6" fill="${b.color}" />
+        <text x="${startX + maxBarW + 10}" y="${y + 16}" font-size="12" font-weight="800" fill="${b.color}">${b.disp}</text>
+        <text x="${startX + maxBarW + 66}" y="${y + 15}" font-size="10" fill="#64748b">${b.bench}</text>
       `;
     }).join("");
 
     return `
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Interactive Break-Even Chart">
-        ${gridLines}
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.5" />
-        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.5" />
-        ${xTicks}
-        <text x="${padL + plotW / 2}" y="${H - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Output / Sales (Units)</text>
-
-        <!-- Fixed Costs Line -->
-        <line x1="${padL}" y1="${fcY.toFixed(1)}" x2="${W - padR}" y2="${fcY.toFixed(1)}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4" />
-        <!-- Total Costs Line -->
-        <line x1="${padL}" y1="${fcY.toFixed(1)}" x2="${W - padR}" y2="${tcEndY.toFixed(1)}" stroke="#ef4444" stroke-width="2.6" />
-        <!-- Total Revenue Line -->
-        <line x1="${padL}" y1="${yOf(0).toFixed(1)}" x2="${W - padR}" y2="${trEndY.toFixed(1)}" stroke="#16a34a" stroke-width="2.6" />
-
-        <!-- Planned Output Vertical Line -->
-        <line x1="${planX.toFixed(1)}" y1="${padT}" x2="${planX.toFixed(1)}" y2="${padT + plotH}" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4,3" />
-        <text x="${Math.min(W - 60, Math.max(padL + 35, planX))}" y="${padT + 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Planned (${m.planned})</text>
-
-        <!-- Break-Even Point Dot -->
-        ${beInRange ? `
-          <line x1="${beX.toFixed(1)}" y1="${beY.toFixed(1)}" x2="${beX.toFixed(1)}" y2="${padT + plotH}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3" />
-          <circle cx="${beX.toFixed(1)}" cy="${beY.toFixed(1)}" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
-          <text x="${Math.min(W - 70, Math.max(padL + 45, beX + 8))}" y="${Math.max(padT + 26, beY - 10)}" font-size="11" font-weight="800" fill="#b45309">BE: ${m.beUnits}u</text>
-        ` : ""}
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Interactive Higher Financial Ratios Dashboard">
+        ${rows}
       </svg>
       <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;margin-top:6px;justify-content:center;">
-        <span><strong style="color:#16a34a;">━━</strong> Total Revenue</span>
-        <span><strong style="color:#ef4444;">━━</strong> Total Costs</span>
-        <span><strong style="color:#64748b;">╌╌</strong> Fixed Costs</span>
-        <span><strong style="color:#f59e0b;">●</strong> Break-Even Point</span>
-        <span><strong style="color:#1d4ed8;">┆</strong> Planned Output</span>
+        <span><strong>Gross Profit:</strong> £${m.grossProfit.toLocaleString()}</span>
+        <span><strong>Profit for Year:</strong> ${m.profitYear >= 0 ? "" : "−"}£${Math.abs(m.profitYear).toLocaleString()}</span>
+        <span><strong>Working Capital:</strong> ${m.workingCapital >= 0 ? "" : "−"}£${Math.abs(m.workingCapital).toLocaleString()}</span>
       </div>
     `;
   }
@@ -169,70 +145,78 @@
 
   function renderFinanceSubTab(state, LAB) {
     const sim = state.simState;
-    const m = computeBreakEven(sim);
+    const m = computeHigherRatios(sim);
     if (!state.calcCurrentQ) state.calcCurrentQ = pickCalcQuestion(state, LAB);
     const cq = state.calcCurrentQ;
     const sprintActive = Boolean(state.calcSprintRunning);
 
     return `
-      <!-- 1. INTERACTIVE BREAK-EVEN SIMULATOR -->
+      <!-- 1. INTERACTIVE SQA HIGHER RATIO & LIQUIDITY SIMULATOR -->
       <div class="question-card" style="margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <p class="kicker" style="margin:0;">INTERACTIVE FINANCE SIMULATOR</p>
-            <h3 style="margin:2px 0 0 0;font-size:17px;">📈 Live Break-Even Chart &amp; Margin of Safety Explorer</h3>
+            <p class="kicker" style="margin:0;">INTERACTIVE SQA HIGHER FINANCE SIMULATOR</p>
+            <h3 style="margin:2px 0 0 0;font-size:17px;">📈 Live Higher Profitability &amp; Liquidity Ratio Explorer</h3>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" data-sim-preset="cost_rise">📈 Supplier Costs +25%</button>
-            <button type="button" class="btn btn-outline btn-sm" data-sim-preset="price_cut">🏷️ Cut Price £4</button>
-            <button type="button" class="btn btn-outline btn-sm" data-sim-preset="expand">🏭 Larger Premises</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim-preset="cost_rise">📈 Cost of Sales +15%</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim-preset="overstock">📦 Overstock Inventory</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim-preset="cut_overheads">💰 Cut Overheads −15%</button>
             <button type="button" class="btn btn-soft btn-sm" data-sim-preset="reset">↺ Reset</button>
           </div>
         </div>
 
         <div class="breakeven-kpis" id="sim-kpi-strip">
           <div class="breakeven-kpi">
-            <strong id="sim-kpi-be">${m.beUnits !== null ? `${m.beUnits} units` : "Never"}</strong>
-            <span>⚖️ Break-Even Point</span>
+            <strong id="sim-kpi-gpm" style="color:${m.gpm >= 40 ? "#16a34a" : "#d97706"};">${m.gpm}%</strong>
+            <span>📊 Gross Profit Ratio</span>
           </div>
           <div class="breakeven-kpi">
-            <strong id="sim-kpi-contrib" style="color:${m.contrib > 0 ? "#0284c7" : "#dc2626"};">£${m.contrib}</strong>
-            <span>💷 Contribution / Unit</span>
+            <strong id="sim-kpi-roce" style="color:${m.roce >= 15 ? "#2563eb" : "#d97706"};">${m.roce}%</strong>
+            <span>🏦 ROCE (%)</span>
           </div>
           <div class="breakeven-kpi">
-            <strong id="sim-kpi-mos" style="color:${m.mos !== null && m.mos >= 0 ? "#16a34a" : "#dc2626"};">${m.mos !== null ? `${m.mos >= 0 ? "+" : ""}${m.mos} units` : "—"}</strong>
-            <span>🛡️ Margin of Safety</span>
+            <strong id="sim-kpi-cr" style="color:${m.currentRatio >= 1.5 && m.currentRatio <= 2.5 ? "#16a34a" : "#d97706"};">${m.currentRatio}:1</strong>
+            <span>💧 Current Ratio (2:1)</span>
           </div>
           <div class="breakeven-kpi">
-            <strong id="sim-kpi-profit" style="color:${m.profit >= 0 ? "#16a34a" : "#dc2626"};">${m.profit >= 0 ? "+" : "−"}£${Math.abs(m.profit).toLocaleString()}</strong>
-            <span>${m.profit >= 0 ? "📈 Profit" : "📉 Loss"} at Planned Output</span>
+            <strong id="sim-kpi-at" style="color:${m.acidTest >= 1.0 ? "#16a34a" : "#dc2626"};">${m.acidTest}:1</strong>
+            <span>⚡ Acid Test (1:1)</span>
           </div>
         </div>
 
         <div class="breakeven-grid">
           <div class="breakeven-sliders">
             <div class="sim-slider-row">
-              <label for="sim-price"><span>🏷️ Selling Price per Unit</span><strong id="sim-val-price">£${sim.price}</strong></label>
-              <input type="range" id="sim-price" min="5" max="100" step="1" value="${sim.price}" />
+              <label for="sim-revenue"><span>💷 Sales Revenue</span><strong id="sim-val-revenue">£${m.revenue.toLocaleString()}</strong></label>
+              <input type="range" id="sim-revenue" min="150000" max="800000" step="10000" value="${m.revenue}" />
             </div>
             <div class="sim-slider-row">
-              <label for="sim-varcost"><span>📦 Variable Cost per Unit</span><strong id="sim-val-varcost">£${sim.varCost}</strong></label>
-              <input type="range" id="sim-varcost" min="2" max="70" step="1" value="${sim.varCost}" />
+              <label for="sim-cos"><span>🏭 Cost of Sales</span><strong id="sim-val-cos">£${m.cos.toLocaleString()}</strong></label>
+              <input type="range" id="sim-cos" min="40000" max="500000" step="10000" value="${m.cos}" />
             </div>
             <div class="sim-slider-row">
-              <label for="sim-fixed"><span>🏢 Fixed Costs (Rent, Salaries)</span><strong id="sim-val-fixed">£${Number(sim.fixedCost).toLocaleString()}</strong></label>
-              <input type="range" id="sim-fixed" min="1000" max="30000" step="500" value="${sim.fixedCost}" />
+              <label for="sim-expenses"><span>🏢 Operating Expenses</span><strong id="sim-val-expenses">£${m.expenses.toLocaleString()}</strong></label>
+              <input type="range" id="sim-expenses" min="30000" max="350000" step="10000" value="${m.expenses}" />
             </div>
             <div class="sim-slider-row">
-              <label for="sim-output"><span>🎯 Planned Sales Output</span><strong id="sim-val-output">${sim.plannedOutput} units</strong></label>
-              <input type="range" id="sim-output" min="50" max="1500" step="25" value="${sim.plannedOutput}" />
+              <label for="sim-curassets"><span>💧 Current Assets</span><strong id="sim-val-curassets">£${m.curAssets.toLocaleString()}</strong></label>
+              <input type="range" id="sim-curassets" min="30000" max="200000" step="5000" value="${m.curAssets}" />
+            </div>
+            <div class="sim-slider-row">
+              <label for="sim-inventory"><span>📦 Closing Inventory</span><strong id="sim-val-inventory">£${m.inventory.toLocaleString()}</strong></label>
+              <input type="range" id="sim-inventory" min="0" max="120000" step="5000" value="${m.inventory}" />
+            </div>
+            <div class="sim-slider-row">
+              <label for="sim-curliab"><span>🧾 Current Liabilities</span><strong id="sim-val-curliab">£${m.curLiab.toLocaleString()}</strong></label>
+              <input type="range" id="sim-curliab" min="15000" max="150000" step="5000" value="${m.curLiab}" />
             </div>
             <div style="font-size:12px;color:var(--text-secondary);padding:8px 10px;border-radius:9px;background:var(--surface-alt);border:1px dashed var(--border);">
-              💡 <strong>SQA Formula:</strong> Break-Even = Fixed Costs ÷ (Selling Price − Variable Cost)
+              💡 <strong>SQA Higher Tip:</strong> Watch how rising Closing Inventory leaves Current Ratio unchanged while pushing <strong>Acid Test</strong> below 1:1!
             </div>
           </div>
           <div class="breakeven-svg-wrap" id="sim-svg-container">
-            ${buildBreakEvenSvg(sim)}
+            ${buildHigherRatioSvg(sim)}
           </div>
         </div>
       </div>
@@ -521,7 +505,7 @@
         </div>
 
         <div class="revlab-subtabs no-print">
-          <button type="button" class="revlab-subtab-btn ${sub === "finance" ? "active" : ""}" data-revlab-subtab="finance">📈 Break-Even Sim &amp; Calc Gym</button>
+          <button type="button" class="revlab-subtab-btn ${sub === "finance" ? "active" : ""}" data-revlab-subtab="finance">📈 Ratio Sim &amp; Calc Gym</button>
           <button type="button" class="revlab-subtab-btn ${sub === "gapbuster" ? "active" : ""}" data-revlab-subtab="gapbuster">🎯 SQA Gap Buster (${solvedCount}/${totalGaps})</button>
           <button type="button" class="revlab-subtab-btn ${sub === "games" ? "active" : ""}" data-revlab-subtab="games">🧩 Match-Up &amp; Fill-the-Gaps</button>
         </div>
@@ -639,27 +623,24 @@
     });
 
     const updateSimDom = () => {
-      const m = computeBreakEven(state.simState);
+      const m = computeHigherRatios(state.simState);
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setTxt("sim-val-price", `£${m.price}`);
-      setTxt("sim-val-varcost", `£${m.varCost}`);
-      setTxt("sim-val-fixed", `£${m.fixedCost.toLocaleString()}`);
-      setTxt("sim-val-output", `${m.planned} units`);
-      setTxt("sim-kpi-be", m.beUnits !== null ? `${m.beUnits} units` : "Never");
-      const cEl = document.getElementById("sim-kpi-contrib");
-      if (cEl) { cEl.textContent = `£${m.contrib}`; cEl.style.color = m.contrib > 0 ? "#0284c7" : "#dc2626"; }
-      const mosEl = document.getElementById("sim-kpi-mos");
-      if (mosEl) {
-        mosEl.textContent = m.mos !== null ? `${m.mos >= 0 ? "+" : ""}${m.mos} units` : "—";
-        mosEl.style.color = (m.mos !== null && m.mos >= 0) ? "#16a34a" : "#dc2626";
-      }
-      const pEl = document.getElementById("sim-kpi-profit");
-      if (pEl) {
-        pEl.textContent = `${m.profit >= 0 ? "+" : "−"}£${Math.abs(m.profit).toLocaleString()}`;
-        pEl.style.color = m.profit >= 0 ? "#16a34a" : "#dc2626";
-      }
+      setTxt("sim-val-revenue", `£${m.revenue.toLocaleString()}`);
+      setTxt("sim-val-cos", `£${m.cos.toLocaleString()}`);
+      setTxt("sim-val-expenses", `£${m.expenses.toLocaleString()}`);
+      setTxt("sim-val-curassets", `£${m.curAssets.toLocaleString()}`);
+      setTxt("sim-val-inventory", `£${m.inventory.toLocaleString()}`);
+      setTxt("sim-val-curliab", `£${m.curLiab.toLocaleString()}`);
+      const setKpi = (id, text, color) => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = text; el.style.color = color; }
+      };
+      setKpi("sim-kpi-gpm", `${m.gpm}%`, m.gpm >= 40 ? "#16a34a" : "#d97706");
+      setKpi("sim-kpi-roce", `${m.roce}%`, m.roce >= 15 ? "#2563eb" : "#d97706");
+      setKpi("sim-kpi-cr", `${m.currentRatio}:1`, m.currentRatio >= 1.5 && m.currentRatio <= 2.5 ? "#16a34a" : "#d97706");
+      setKpi("sim-kpi-at", `${m.acidTest}:1`, m.acidTest >= 1.0 ? "#16a34a" : "#dc2626");
       const svgWrap = document.getElementById("sim-svg-container");
-      if (svgWrap) svgWrap.innerHTML = buildBreakEvenSvg(state.simState);
+      if (svgWrap) svgWrap.innerHTML = buildHigherRatioSvg(state.simState);
     };
 
     const bindSlider = (id, key) => {
@@ -668,19 +649,21 @@
         updateSimDom();
       });
     };
-    bindSlider("sim-price", "price");
-    bindSlider("sim-varcost", "varCost");
-    bindSlider("sim-fixed", "fixedCost");
-    bindSlider("sim-output", "plannedOutput");
+    bindSlider("sim-revenue", "revenue");
+    bindSlider("sim-cos", "cos");
+    bindSlider("sim-expenses", "expenses");
+    bindSlider("sim-curassets", "curAssets");
+    bindSlider("sim-inventory", "inventory");
+    bindSlider("sim-curliab", "curLiab");
 
     document.querySelectorAll("[data-sim-preset]").forEach(btn => {
       btn.addEventListener("click", () => {
         const p = btn.getAttribute("data-sim-preset");
-        const def = LAB.defaultSim || { price: 40, varCost: 16, fixedCost: 14400, plannedOutput: 800 };
+        const def = LAB.defaultSim || HIGHER_SIM_DEFAULT;
         if (p === "reset") state.simState = { ...def };
-        else if (p === "cost_rise") state.simState.varCost = Math.min(70, Math.round(state.simState.varCost * 1.25));
-        else if (p === "price_cut") state.simState.price = Math.max(5, state.simState.price - 4);
-        else if (p === "expand") { state.simState.fixedCost = Math.min(30000, state.simState.fixedCost + 2500); state.simState.plannedOutput = Math.min(1500, state.simState.plannedOutput + 200); }
+        else if (p === "cost_rise") state.simState.cos = Math.min(500000, Math.round(state.simState.cos * 1.15 / 10000) * 10000);
+        else if (p === "overstock") state.simState.inventory = Math.min(state.simState.curAssets - 5000, state.simState.inventory + 25000);
+        else if (p === "cut_overheads") state.simState.expenses = Math.max(30000, Math.round(state.simState.expenses * 0.85 / 10000) * 10000);
         render();
       });
     });
