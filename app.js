@@ -425,7 +425,11 @@
       notifPromptDismissed: false,
       weakQuizRecentIds: [],
       quizzerStats: { completed: 0, bestPct: 0, bestStreak: 0, totalAnswered: 0, lastDate: "" },
-      dailyFlashcards: { date: "", count: 0 }
+      dailyFlashcards: { date: "", count: 0 },
+      hubDarkMode: false,
+      calcMastery: {},
+      calcSprintBest: 0,
+      gapBusterSolved: []
     };
   }
 
@@ -457,6 +461,7 @@
         hubDyslexiaFont: Boolean(state.hubDyslexiaFont),
         hubSpacing: state.hubSpacing || "normal",
         hubReadingRuler: Boolean(state.hubReadingRuler),
+        hubDarkMode: Boolean(state.hubDarkMode),
         readSpeed: Number(state.readSpeed) || 0.96,
         pendingCloudQueue: Array.isArray(state.pendingCloudQueue) ? state.pendingCloudQueue.slice(-100) : [],
         hwDraftsByPupil: state.hwDraftsByPupil || {},
@@ -465,7 +470,10 @@
         notifPromptDismissed: Boolean(state.notifPromptDismissed),
         weakQuizRecentIds: Array.isArray(state.weakQuizRecentIds) ? state.weakQuizRecentIds.slice(-40) : [],
         quizzerStats: state.quizzerStats || { completed: 0, bestPct: 0, bestStreak: 0, totalAnswered: 0, lastDate: "" },
-        dailyFlashcards: state.dailyFlashcards || { date: "", count: 0 }
+        dailyFlashcards: state.dailyFlashcards || { date: "", count: 0 },
+        calcMastery: state.calcMastery || {},
+        calcSprintBest: Number(state.calcSprintBest) || 0,
+        gapBusterSolved: Array.isArray(state.gapBusterSolved) ? state.gapBusterSolved : []
       }));
     } catch {}
   }
@@ -529,6 +537,12 @@
     hubDyslexiaFont: Boolean(saved.hubDyslexiaFont),
     hubSpacing: saved.hubSpacing || "normal",
     hubReadingRuler: Boolean(saved.hubReadingRuler),
+    hubDarkMode: Boolean(saved.hubDarkMode),
+    revLabSubTab: "finance",
+    calcMastery: (saved.calcMastery && typeof saved.calcMastery === "object") ? saved.calcMastery : {},
+    calcSprintBest: Number(saved.calcSprintBest) || 0,
+    gapBusterSolved: Array.isArray(saved.gapBusterSolved) ? saved.gapBusterSolved : [],
+    worksheetModal: null,
     readSpeed: Number(saved.readSpeed) || 0.96,
     showA11yBar: false,
     // Offline & Auto-Retry Sync Queue
@@ -3064,6 +3078,9 @@
             </button>
             <button type="button" class="btn btn-soft btn-sm" data-drill-topic="${escapeHtml(activeLesson.topic)}">
               ⚡ Drill ${escapeHtml(activeLesson.topic)} Questions
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-open-lesson-worksheet" data-worksheet-lesson="${escapeHtml(activeLesson.title)}" style="background:#0f766e;border-color:#0f766e;">
+              📄 A4 Lesson Worksheet
             </button>
             <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">
               🖨 Print Catch-Up Notes
@@ -6231,6 +6248,10 @@
 
   function syncDyslexiaBodyBg() {
     if (typeof document === "undefined" || !document.body) return;
+    if (state.user && state.hubDarkMode) {
+      document.body.style.backgroundColor = "#0f172a";
+      return;
+    }
     const vars = state.user ? getDyslexiaThemeVars() : null;
     document.body.style.backgroundColor = vars ? vars.bg : "";
   }
@@ -6247,12 +6268,15 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
           <div>
             <p class="kicker">DYSLEXIA-FRIENDLY READING &amp; REVISION TOOLKIT</p>
-            <h2 style="margin:0 0 4px 0;">🧩 Dyslexia-Friendly Settings &amp; Colour Overlays</h2>
+            <h2 style="margin:0 0 4px 0;">🧩 Dyslexia-Friendly Settings, Overlays &amp; Dark Mode</h2>
             <p style="margin:0;color:var(--text-secondary);font-size:14px;">
-              Choose your preferred screen colour, tint strength, text ink, font, and spacing. Every setting applies instantly across the <strong>entire hub</strong> and stays saved on your device.
+              Choose your preferred screen colour, Dark Mode, tint strength, text ink, font, and spacing. Every setting applies instantly across the <strong>entire hub</strong> and stays saved on your device.
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn ${state.hubDarkMode ? "btn-primary" : "btn-outline"} btn-sm" data-toggle-dark="1" style="${state.hubDarkMode ? "background:#0f172a;border-color:#334155;color:#f8fafc;" : ""}">
+              ${state.hubDarkMode ? "☀️ Switch to Light Mode" : "🌙 Dark Mode"}
+            </button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-dyslexia-preset" style="background:#059669;border-color:#059669;">
               ✨ Apply Recommended Dyslexia Mode
             </button>
@@ -7193,14 +7217,14 @@
       : 0;
     const topicsPractisedCount = new Set(getUserAttempts().map(a => a.topic).filter(Boolean)).size;
     const activeTint = state.hubTint || (state.hubCreamMode ? "cream" : "none");
-    const dysVars = getDyslexiaThemeVars();
+    const dysVars = state.hubDarkMode ? null : getDyslexiaThemeVars();
     const shellStyle = dysVars
       ? ` style="--dys-bg:${dysVars.bg};--dys-surface:${dysVars.surface};--dys-border:${dysVars.border};--dys-text:${dysVars.text};"`
       : "";
     const shellClasses = [
       "app-shell",
       state.hubTextSize === "lg" ? "hub-text-lg" : state.hubTextSize === "xl" ? "hub-text-xl" : "",
-      dysVars ? "hub-tinted" : "",
+      state.hubDarkMode ? "hub-dark" : (dysVars ? "hub-tinted" : ""),
       state.hubDyslexiaFont ? "hub-dyslexia-font" : "",
       state.hubSpacing === "relaxed" ? "hub-spacing-relaxed" : state.hubSpacing === "wide" ? "hub-spacing-wide" : ""
     ].filter(Boolean).join(" ");
@@ -7229,6 +7253,9 @@
                 ${getNotifPermissionState() === "granted" ? "🔔 Alerts ON" : "🔔 Enable Alerts"}
               </button>
             ` : ""}
+            <button type="button" class="btn btn-outline btn-sm no-print" data-toggle-dark="1" title="Toggle Dark Mode / Light Mode">
+              ${state.hubDarkMode ? "☀️ Light" : "🌙 Dark"}
+            </button>
             <button type="button" class="btn btn-sm no-print" data-tab="dyslexia" style="background:#0f766e;color:#fff;border:1.5px solid #0f766e;font-weight:700;" title="Open Dyslexia-Friendly Reading Support: Pastel Overlays, Dyslexia Font, Reading Ruler &amp; Read Aloud">
               🧩 Dyslexia Friendly
             </button>
@@ -7258,7 +7285,8 @@
               <button type="button" class="a11y-pill ${state.hubTextSize === "xl" ? "active" : ""}" data-hub-size="xl" aria-pressed="${state.hubTextSize === "xl"}">A++</button>
             </div>
             <div class="a11y-group">
-              <span class="a11y-label">Tint Colour:</span>
+              <span class="a11y-label">Theme / Tint:</span>
+              <button type="button" class="a11y-pill ${state.hubDarkMode ? "active" : ""}" data-toggle-dark="1">${state.hubDarkMode ? "☀️ Light" : "🌙 Dark"}</button>
               ${[
                 ["none", "White", "#ffffff"],
                 ["cream", "Cream", "#fdf6e3"],
@@ -7268,7 +7296,7 @@
                 ["lilac", "Lilac", "#f3e8ff"],
                 ["yellow", "Yellow", "#fef9c3"]
               ].map(([k, lbl, col]) => `
-                <button type="button" class="a11y-pill ${activeTint === k ? "active" : ""}" data-hub-tint="${k}" style="display:inline-flex;align-items:center;gap:4px;">
+                <button type="button" class="a11y-pill ${!state.hubDarkMode && activeTint === k ? "active" : ""}" data-hub-tint="${k}" style="display:inline-flex;align-items:center;gap:4px;">
                   <span style="width:10px;height:10px;border-radius:50%;background:${col};border:1px solid rgba(15,23,42,0.3);display:inline-block;"></span>${lbl}
                 </button>
               `).join("")}
@@ -7325,6 +7353,9 @@
           </button>
           <button type="button" class="nav-tab ${state.activeTab === "quizzer" ? "active" : ""}" data-tab="quizzer">
             🎯 Quizzer
+          </button>
+          <button type="button" class="nav-tab ${state.activeTab === "revlab" ? "active" : ""}" data-tab="revlab">
+            🧮 Revision Lab
           </button>
           <button type="button" class="nav-tab ${state.activeTab === "dyslexia" ? "active" : ""}" data-tab="dyslexia" style="${state.activeTab === "dyslexia" ? "background:#0f766e;border-color:#0f766e;color:#fff;" : "background:#f0fdfa;border-color:#5eead4;color:#0f766e;font-weight:800;"}">
             🧩 Dyslexia Friendly
@@ -7448,6 +7479,32 @@
             </div>
 
             <div class="dash-hub-section">
+              <p class="dash-hub-heading">🧮 Interactive Revision Lab (Sims, Gap Buster &amp; Games)</p>
+              <div class="dash-tile-grid">
+                <button type="button" class="dash-tile" data-open-revlab="finance">
+                  <span class="dash-tile-icon">📈</span>
+                  <span class="dash-tile-title">Break-Even Sim</span>
+                  <span class="dash-tile-sub">Live sliders &amp; profit chart</span>
+                </button>
+                <button type="button" class="dash-tile" data-open-revlab="finance">
+                  <span class="dash-tile-icon">🧮</span>
+                  <span class="dash-tile-title">Ratio &amp; Calc Gym</span>
+                  <span class="dash-tile-sub">ROCE, Acid Test + 60s sprint</span>
+                </button>
+                <button type="button" class="dash-tile" data-open-revlab="gapbuster">
+                  <span class="dash-tile-icon">⚠️</span>
+                  <span class="dash-tile-title">SQA Gap Buster</span>
+                  <span class="dash-tile-sub">Commonly dropped marks</span>
+                </button>
+                <button type="button" class="dash-tile" data-open-revlab="games">
+                  <span class="dash-tile-icon">🧩</span>
+                  <span class="dash-tile-title">Match-Up &amp; Gaps</span>
+                  <span class="dash-tile-sub">Fast interactive games</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="dash-hub-section">
               <p class="dash-hub-heading">📚 Learn &amp; Practise</p>
               <div class="dash-tile-grid">
                 <button type="button" class="dash-tile" data-tab="lessons">
@@ -7547,6 +7604,7 @@
         ${state.activeTab === "flashcards" ? renderFlashcardsTab() : ""}
         ${state.activeTab === "booster" ? renderGradeBoosterTab() : ""}
         ${state.activeTab === "quizzer" ? renderQuizzerTab() : ""}
+        ${state.activeTab === "revlab" && window.RevisionLab ? window.RevisionLab.renderRevisionLabTab(state, DATA) : ""}
         ${state.activeTab === "dyslexia" ? renderDyslexiaFriendlyTab() : ""}
         ${state.activeTab === "assignment" ? renderAssignmentTab() : ""}
         ${state.activeTab === "mock" ? renderFullMockTab() : ""}
@@ -7556,13 +7614,14 @@
           ${isTeacher ? `<button type="button" class="${state.activeTab === "teacher" ? "active" : ""}" data-tab="teacher">🎓<span>Staff</span></button>` : ""}
           <button type="button" class="${state.activeTab === "dashboard" ? "active" : ""}" data-tab="dashboard">🏠<span>Home</span></button>
           <button type="button" class="${state.activeTab === "quizzer" ? "active" : ""}" data-tab="quizzer">🎯<span>Quiz</span></button>
+          <button type="button" class="${state.activeTab === "revlab" ? "active" : ""}" data-tab="revlab">🧮<span>Lab</span></button>
           <button type="button" class="${state.activeTab === "lessons" ? "active" : ""}" data-tab="lessons">▶<span>Learn</span></button>
-          <button type="button" class="${state.activeTab === "drills" ? "active" : ""}" data-tab="drills">⚡<span>Drills</span></button>
           <button type="button" class="${state.activeTab === "homework" ? "active" : ""}" data-tab="homework">📅<span>HW</span></button>
           <button type="button" class="${state.activeTab === "dyslexia" ? "active" : ""}" data-tab="dyslexia">🧩<span>Dyslexia</span></button>
         </nav>
       </div>
       ${renderParentsNightReportModal()}
+      ${window.RevisionLab ? window.RevisionLab.renderLessonWorksheetModal(state, DATA) : ""}
     `;
   }
 
@@ -8315,9 +8374,31 @@
       render();
     });
 
+    document.querySelectorAll("[data-toggle-dark]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.hubDarkMode = !state.hubDarkMode;
+        saveLocalState();
+        syncDyslexiaBodyBg();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-open-revlab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.revLabSubTab = btn.getAttribute("data-open-revlab") || "finance";
+        state.activeTab = "revlab";
+        render();
+      });
+    });
+
+    if (window.RevisionLab && typeof window.RevisionLab.bindRevisionLabEvents === "function") {
+      window.RevisionLab.bindRevisionLabEvents({ state, DATA, saveLocalState, render, touchDailyStreak });
+    }
+
     document.querySelectorAll("[data-hub-tint]").forEach(btn => {
       btn.addEventListener("click", () => {
         const tint = btn.getAttribute("data-hub-tint") || "none";
+        state.hubDarkMode = false;
         state.hubTint = tint;
         state.hubCreamMode = tint === "cream";
         saveLocalState();
@@ -8347,6 +8428,7 @@
     });
 
     document.getElementById("btn-dyslexia-preset")?.addEventListener("click", () => {
+      state.hubDarkMode = false;
       state.hubTint = "cream";
       state.hubCreamMode = true;
       state.hubDyslexiaFont = true;
@@ -8359,6 +8441,7 @@
     document.getElementById("btn-dash-dyslexia-toggle")?.addEventListener("click", () => {
       const curTint = state.hubTint || (state.hubCreamMode ? "cream" : "none");
       const isOn = curTint !== "none" || Boolean(state.hubDyslexiaFont) || state.hubSpacing !== "normal" || Boolean(state.hubReadingRuler);
+      state.hubDarkMode = false;
       if (isOn) {
         state.hubTint = "none";
         state.hubCreamMode = false;
@@ -8380,6 +8463,7 @@
 
     const applyLiveCustomTint = (hexVal, finalize) => {
       if (!hexVal) return;
+      state.hubDarkMode = false;
       state.hubCustomTint = hexVal;
       state.hubTint = "custom";
       state.hubCreamMode = false;
@@ -8390,6 +8474,7 @@
         const vars = getDyslexiaThemeVars();
         const shell = document.querySelector(".app-shell");
         if (vars && shell) {
+          shell.classList.remove("hub-dark");
           shell.classList.add("hub-tinted");
           shell.style.setProperty("--dys-bg", vars.bg);
           shell.style.setProperty("--dys-surface", vars.surface);
@@ -8408,6 +8493,7 @@
 
     document.querySelectorAll("[data-tint-strength]").forEach(btn => {
       btn.addEventListener("click", () => {
+        state.hubDarkMode = false;
         state.hubTintStrength = btn.getAttribute("data-tint-strength") || "medium";
         if (state.hubTint === "none") {
           state.hubTint = "cream";
@@ -8420,6 +8506,7 @@
 
     document.querySelectorAll("[data-text-ink]").forEach(btn => {
       btn.addEventListener("click", () => {
+        state.hubDarkMode = false;
         state.hubTextInk = btn.getAttribute("data-text-ink") || "charcoal";
         if (state.hubTint === "none") {
           state.hubTint = "cream";
@@ -8431,6 +8518,7 @@
     });
 
     document.getElementById("btn-dyslexia-reset")?.addEventListener("click", () => {
+      state.hubDarkMode = false;
       state.hubTint = "none";
       state.hubCreamMode = false;
       state.hubTintStrength = "medium";
